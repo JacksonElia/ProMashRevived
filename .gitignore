@@ -1,0 +1,9 @@
+.tools/
+analysis/ghidra-project/
+analysis/ghidra-user/
+analysis/ghidra-cache/
+analysis/ghidra-temp/
+__pycache__/
+runtime/
+build/
+Saved Recipes/

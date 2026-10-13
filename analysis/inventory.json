@@ -1,0 +1,1021 @@
+{
+  "source": "Promash",
+  "file_count": 174,
+  "counts_by_extension": {
+    ".bjcp": 1,
+    ".bmp": 73,
+    ".brw": 4,
+    ".cnt": 1,
+    ".dat": 11,
+    ".dbm": 1,
+    ".dir": 1,
+    ".dll": 1,
+    ".dpm": 1,
+    ".exe": 1,
+    ".fts": 1,
+    ".gid": 1,
+    ".hlp": 1,
+    ".isr": 1,
+    ".isu": 1,
+    ".msh": 11,
+    ".pms": 2,
+    ".pos": 1,
+    ".rec": 58,
+    ".wtr": 2
+  },
+  "executable": {
+    "machine": "0x14c",
+    "architecture": "x86",
+    "format": "PE32",
+    "has_clr_metadata": false,
+    "imports": [
+      "KERNEL32.dll",
+      "USER32.dll",
+      "GDI32.dll",
+      "comdlg32.dll",
+      "COMCTL32.dll"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_size": 984114,
+        "rva": 4096,
+        "raw_size": 987136,
+        "raw_offset": 4096
+      },
+      {
+        "name": ".rdata",
+        "virtual_size": 6018,
+        "rva": 991232,
+        "raw_size": 8192,
+        "raw_offset": 991232
+      },
+      {
+        "name": ".data",
+        "virtual_size": 688728,
+        "rva": 999424,
+        "raw_size": 98304,
+        "raw_offset": 999424
+      },
+      {
+        "name": ".idata",
+        "virtual_size": 4942,
+        "rva": 1691648,
+        "raw_size": 8192,
+        "raw_offset": 1097728
+      },
+      {
+        "name": ".rsrc",
+        "virtual_size": 235856,
+        "rva": 1699840,
+        "raw_size": 237568,
+        "raw_offset": 1105920
+      },
+      {
+        "name": ".reloc",
+        "virtual_size": 107761,
+        "rva": 1937408,
+        "raw_size": 110592,
+        "raw_offset": 1343488
+      }
+    ],
+    "evidence_strings": [
+      {
+        "file_offset": 995992,
+        "text": "Microsoft Visual C++ Runtime Library"
+      },
+      {
+        "file_offset": 1021220,
+        "text": "Hop IBU Formula Used:   Rager"
+      },
+      {
+        "file_offset": 1021260,
+        "text": "Hop IBU Formula Used:   Garetz"
+      },
+      {
+        "file_offset": 1021300,
+        "text": "Tinseth Concentration Factor: %0.2f"
+      },
+      {
+        "file_offset": 1021344,
+        "text": "Hop IBU Formula Used:   Tinseth"
+      },
+      {
+        "file_offset": 1021384,
+        "text": "Color Formula Used: Morey"
+      },
+      {
+        "file_offset": 1021416,
+        "text": "Color Formula Used: Mosher"
+      },
+      {
+        "file_offset": 1021452,
+        "text": "Color Formula Used: Daniels"
+      },
+      {
+        "file_offset": 1037684,
+        "text": "Hop IBU Formula Used:"
+      },
+      {
+        "file_offset": 1037720,
+        "text": "Hop IBU Formula Used:"
+      },
+      {
+        "file_offset": 1037756,
+        "text": "Tinseth Concentration Factor:"
+      },
+      {
+        "file_offset": 1037800,
+        "text": "Hop IBU Formula Used:"
+      },
+      {
+        "file_offset": 1037836,
+        "text": "Color Formula Used:"
+      },
+      {
+        "file_offset": 1037868,
+        "text": "Color Formula Used:"
+      },
+      {
+        "file_offset": 1037900,
+        "text": "Color Formula Used:"
+      },
+      {
+        "file_offset": 1070932,
+        "text": "ProMash Version 1.5.a"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "010398_RedAle.brw",
+      "bytes": 59757,
+      "sha256": "165c3815415071e3422d9ff3bf78a117e9efa09aaae7506f812970391dddcb95"
+    },
+    {
+      "path": "09-29-2001_Experimental Amber Ale.brw",
+      "bytes": 56946,
+      "sha256": "5753d858e70a669696783f1acdec555c5008e541f28c66910412b1d902d3d376"
+    },
+    {
+      "path": "111597_WinterWhite.brw",
+      "bytes": 59817,
+      "sha256": "6591a3c2cd94b3c0f362d74728987f55099de24f9c19d3e4245c4e23f1dad143"
+    },
+    {
+      "path": "121597_IPA.brw",
+      "bytes": 59757,
+      "sha256": "79d591d57f4ae18103b5916f89b3c90d8f4c658b789487cc002ae0ae183ec989"
+    },
+    {
+      "path": "_DEISREG.ISR",
+      "bytes": 147,
+      "sha256": "1e7c7a10de3e031e57590d566ffc6204fa8226777901212c00bd2fe40b5dd020"
+    },
+    {
+      "path": "_ISREG32.DLL",
+      "bytes": 40960,
+      "sha256": "04cb740602f03beec4386972892bf037a7b1026f700ec1615a3d7f6b0bcbe227"
+    },
+    {
+      "path": "art/cb01.bmp",
+      "bytes": 5176,
+      "sha256": "f8b71b748c3d9a4d1427d84e2bc78f5abdd3042ec732ef6997e1641ed7b1da71"
+    },
+    {
+      "path": "art/cb01_2.bmp",
+      "bytes": 5174,
+      "sha256": "d9b58cc7c5ca8bafc5f20bf15ae8e7fc2e9396f95c48d66f0c412fa6bc0a74aa"
+    },
+    {
+      "path": "art/cb01_3.BMP",
+      "bytes": 5174,
+      "sha256": "dd3296ed44e9a128c7f3685b175f6c587fcbbc3680749d76bd0629ab50d73394"
+    },
+    {
+      "path": "art/cb02.bmp",
+      "bytes": 5176,
+      "sha256": "808739de1e0ce29a37e69cf5dcf275c2dc3ab624a8534a46a74192f2b370bafe"
+    },
+    {
+      "path": "art/cb02_2.bmp",
+      "bytes": 5174,
+      "sha256": "b45e90c5be6210d8bb608f2882a27076de8c674743a9fb6e2eb5b464d521fb6c"
+    },
+    {
+      "path": "art/cb02_3.BMP",
+      "bytes": 5174,
+      "sha256": "fb91db3427a40c68eeab833b1691a2ee56a0a54e30299100378e12320fe02883"
+    },
+    {
+      "path": "art/cb03.bmp",
+      "bytes": 5176,
+      "sha256": "d9bc56466b56e4e35e4c94cc72953e864ec332fffe1f234edc7ccca5c0476cdb"
+    },
+    {
+      "path": "art/cb03_2.bmp",
+      "bytes": 5174,
+      "sha256": "de73b897b6f628c05a23e81273962b5ebd896dc2e70709d0cd22327b1f97c4e6"
+    },
+    {
+      "path": "art/cb04.bmp",
+      "bytes": 5176,
+      "sha256": "0ba60fa8352b202cd38099194123f4edae685f7787e34c2c49ce731d4d0030bc"
+    },
+    {
+      "path": "art/cb04_2.bmp",
+      "bytes": 5174,
+      "sha256": "c94e9bcdf3cba9316d251873445bb1df4c4c62a1584595da83af8b62d30472ec"
+    },
+    {
+      "path": "art/cb04_3.BMP",
+      "bytes": 5174,
+      "sha256": "6cc67fd667df779d591cc28e2c9844cc4aacb7a70d42abde2295771ca6da2d26"
+    },
+    {
+      "path": "art/cb05.bmp",
+      "bytes": 5176,
+      "sha256": "b5aa7265f5bce493ed08799134059bbb7db082f1f3983fe1c384f10d6c3fd915"
+    },
+    {
+      "path": "art/cb05_2.bmp",
+      "bytes": 5174,
+      "sha256": "c76d5bce271b52d13c738af11de5ccbd0082d63114e912b583fb6d6619e2f75d"
+    },
+    {
+      "path": "art/cb05_3.BMP",
+      "bytes": 5174,
+      "sha256": "8b25ee746c6f44e926279addb4791818f699425c1c836008691a3f4446aa8720"
+    },
+    {
+      "path": "art/cb06.bmp",
+      "bytes": 5176,
+      "sha256": "88694752570b0633ddd742288c0527354dba00dd218fe67c7e7454fdedfe4cbd"
+    },
+    {
+      "path": "art/cb06_2.bmp",
+      "bytes": 5174,
+      "sha256": "71e673cc6ea5cf6bc965182c4162acfeada0dda2d22d440f44d13c9827126d42"
+    },
+    {
+      "path": "art/cb06_3.BMP",
+      "bytes": 5174,
+      "sha256": "c0ccae3e75a885f18de49db1a820d15608e4f3cb6ceefbc39fd0b67ec70a4659"
+    },
+    {
+      "path": "art/cb07.bmp",
+      "bytes": 5176,
+      "sha256": "d8e0bb807377c1324d8260b2588d567918d910568edd5ddb30d7f1b754a604ca"
+    },
+    {
+      "path": "art/cb07_2.bmp",
+      "bytes": 5174,
+      "sha256": "6de11a4e7e93a3bfb147c5afaea0fd51f827a9cd777bf9b793aa2301d04a7daf"
+    },
+    {
+      "path": "art/cb07_3.BMP",
+      "bytes": 5174,
+      "sha256": "3b01f7df5c8e9f941d37b4f98508060fec36c3baa2d7e31d7392a06799988a30"
+    },
+    {
+      "path": "art/cb08.bmp",
+      "bytes": 5176,
+      "sha256": "6e01d5452b4860fad46e1370f9e9b438ae50bc819a1efea6ba53988aeeb86b03"
+    },
+    {
+      "path": "art/cb08_2.bmp",
+      "bytes": 5174,
+      "sha256": "74938476f6b857487979515b8fb73675f56261996bf294a0682d361eaefce792"
+    },
+    {
+      "path": "art/cb08_3.BMP",
+      "bytes": 5174,
+      "sha256": "bb7f6035d4bf754ea41f9ccd94ec0026f7fc683ba718684e8801d70540cd88e2"
+    },
+    {
+      "path": "art/cb09.bmp",
+      "bytes": 5176,
+      "sha256": "5bbc6670c49e4bd921726a3a53efd39f0de7ca89946fb4dc8deb3be64f5d8926"
+    },
+    {
+      "path": "art/cb09_2.bmp",
+      "bytes": 5174,
+      "sha256": "598168b5adff6f17c2fbc18cfcb920df27d083904ac38216f9038037aaff344f"
+    },
+    {
+      "path": "art/cb09_3.BMP",
+      "bytes": 5174,
+      "sha256": "ffd03a2738536b49f9bcc1b21e3fa3fb67a010593abc21f84985fc9e691ffda2"
+    },
+    {
+      "path": "art/cb10.bmp",
+      "bytes": 5176,
+      "sha256": "a56666ff098edb15bc278936b36eddeaf604ea28e14bbbd4bc1d3dcfe6571a6a"
+    },
+    {
+      "path": "art/cb10_2.bmp",
+      "bytes": 5174,
+      "sha256": "ddb5929c4ecae91bee784f5716b8be7ddbe87dc091fc108e272378ef04657213"
+    },
+    {
+      "path": "art/cb10_3.BMP",
+      "bytes": 5174,
+      "sha256": "baef667ef581a03a11d0196d47e80f5bc156f10b33bd891bd7ef4672419da2ed"
+    },
+    {
+      "path": "art/cb11.bmp",
+      "bytes": 5176,
+      "sha256": "68aa89fbc4b4792d9944f684df98b337216eaec8da3b417b1b4f6378a45e2250"
+    },
+    {
+      "path": "art/cb11_2.bmp",
+      "bytes": 5174,
+      "sha256": "9fcccde55886c8ea0e2d818bcf3933b3b23231b69ff84fc47c74b94bcdc5f0de"
+    },
+    {
+      "path": "art/cb11_3.BMP",
+      "bytes": 5174,
+      "sha256": "5d2b3be79c9c60185c3468d8ca147bdbc19c72c69c6d7382dda068748d36b52b"
+    },
+    {
+      "path": "art/cb12.bmp",
+      "bytes": 5176,
+      "sha256": "ff69b0f647633020bf9f5beb0dcd00f4a1640ddbcc1b2099ab484f57c2aa0f9b"
+    },
+    {
+      "path": "art/cb12_2.bmp",
+      "bytes": 5176,
+      "sha256": "7512d4061fba85c94bdfc50519fbfb5114fec42c10b3d442fcf7f5cf3f9c376e"
+    },
+    {
+      "path": "art/cb12_3.bmp",
+      "bytes": 5176,
+      "sha256": "4429b4d2c718497c1deb2adec4d7a7a580e0cef910f41d8d8c43dec24c6be235"
+    },
+    {
+      "path": "art/cb13.bmp",
+      "bytes": 5176,
+      "sha256": "644c97f62aa40703f42edd93d201539214d203a883ffb8925fe66e6b43590719"
+    },
+    {
+      "path": "art/cb13_2.bmp",
+      "bytes": 5176,
+      "sha256": "fde1a979f23e9f2acf9e0342cc771b415c116f2f92c272d15a6854ebcbf3179a"
+    },
+    {
+      "path": "art/cb13_3.bmp",
+      "bytes": 5176,
+      "sha256": "f4f72619dd41959fb3222e67998afc92a332b257ff5a7f093bc989604bfff0e7"
+    },
+    {
+      "path": "art/db01.bmp",
+      "bytes": 5176,
+      "sha256": "d84c989a3c6f4746e29da208db6b06238b25dc52f20a7c39910ae34ef0666c8a"
+    },
+    {
+      "path": "art/db01_2.bmp",
+      "bytes": 5174,
+      "sha256": "ee2bc7ef0bfba24c0f2a085efa72bee56b912f175d15a8915eb01bb5a20005da"
+    },
+    {
+      "path": "art/db01_3.BMP",
+      "bytes": 5174,
+      "sha256": "44cd342b9a15f9438778fc6bb6d30b9e4ddc620cacfe97052fcc216dff02560a"
+    },
+    {
+      "path": "art/db02.bmp",
+      "bytes": 5176,
+      "sha256": "8881b647fbda88846863fb5e9dcc85320577df3837d787d26538a34cbe8094e9"
+    },
+    {
+      "path": "art/db02_2.bmp",
+      "bytes": 5174,
+      "sha256": "3c71dac4eb15ad0cbc364c41b32025cf16dede9612d3adbcbebbf5bc05f1b920"
+    },
+    {
+      "path": "art/db02_3.BMP",
+      "bytes": 5174,
+      "sha256": "fc02cf97eb6dd64d3c372b130338b888c29aa753590b34d01e03c76af7db9051"
+    },
+    {
+      "path": "art/db03.bmp",
+      "bytes": 5176,
+      "sha256": "f0ab5a251610d991b60f56e4940a39de2287c0472dc41ffe24cd1601ef295ae7"
+    },
+    {
+      "path": "art/db03_2.bmp",
+      "bytes": 5174,
+      "sha256": "7712e24f0fbc86b04b23e79e80d5fcd8d407b730f7e6dace9b59b860ca0df160"
+    },
+    {
+      "path": "art/db03_3.BMP",
+      "bytes": 5174,
+      "sha256": "905279a20bb44ef0b6ed15ac6be3c2e04d95d4069e83d31053eae30d798ed366"
+    },
+    {
+      "path": "art/db04.bmp",
+      "bytes": 5176,
+      "sha256": "eb09aa249121eaaca9232de3eb851509f9ea4e007b88a69e163674b21dfb3994"
+    },
+    {
+      "path": "art/db04_2.bmp",
+      "bytes": 5174,
+      "sha256": "9a92ba89b0ab9d4f0d592ee33edab714f7dc1c16ebb68d49469d8df3e482ceb1"
+    },
+    {
+      "path": "art/db04_3.BMP",
+      "bytes": 5174,
+      "sha256": "ec4030e7d86ffa706e3e2d7a3d5ab17110ce5354a805773c28b4e1824b88e62e"
+    },
+    {
+      "path": "art/db05.bmp",
+      "bytes": 5176,
+      "sha256": "2239ce89373ea6cfc3651adc9b0ca699d36102adf34516173e35ecb7e7c0a1ff"
+    },
+    {
+      "path": "art/db05_2.bmp",
+      "bytes": 5174,
+      "sha256": "cf5f930dfc64996df6b4b50aede412c4eb79085f842b9caa6a14a4e19db8d739"
+    },
+    {
+      "path": "art/db05_3.BMP",
+      "bytes": 5174,
+      "sha256": "1337f92471e436937c5a0367441dc864d6ee35ef657a9b38db699b7d7b6a5c5d"
+    },
+    {
+      "path": "art/db06.bmp",
+      "bytes": 5176,
+      "sha256": "bb7d86bae62c5df9beba616bc6b2d6e15b324f7336c966d877790b80c037f03f"
+    },
+    {
+      "path": "art/db06_2.bmp",
+      "bytes": 5174,
+      "sha256": "62dab89a08f098f178e0b04aeadf1c4af703db6e133c910c2e331565cca862b6"
+    },
+    {
+      "path": "art/db06_3.BMP",
+      "bytes": 5174,
+      "sha256": "4b5b7517f3835575518f45f887ed9e0bed00d0ae500e36a98cb9b7900cdf133a"
+    },
+    {
+      "path": "art/MASHPRO.BMP",
+      "bytes": 308278,
+      "sha256": "df3bea72563361575a4127837cab70e01d47cf4f3c25c6c9e7fc6194d5cc79b3"
+    },
+    {
+      "path": "art/PMBack.bmp",
+      "bytes": 308278,
+      "sha256": "cb12878578e4d38bd673212b9cba1d0919f9735fa68bf09c5f7e2d97ed32dd95"
+    },
+    {
+      "path": "art/pmback2.bmp",
+      "bytes": 308278,
+      "sha256": "cae756449f7bd8b7304b077bab8cbaaa0b7494cb17b0623f618285c62b87200b"
+    },
+    {
+      "path": "art/pmback3.BMP",
+      "bytes": 308278,
+      "sha256": "a65cd755d0c487ca03181c389d4556f35bb6973f055e0ceba71c1833fb69c2e7"
+    },
+    {
+      "path": "art/rb01.bmp",
+      "bytes": 5176,
+      "sha256": "97aa7ec54acd4ad1a65f23d3ffe0efa90f22148285489b3cd33ca5e0495e0c2d"
+    },
+    {
+      "path": "art/rb01_2.bmp",
+      "bytes": 5174,
+      "sha256": "df50133164c7b74c272f0ce6970bfd4fa35d52c64952eb165f7d4c99d7746264"
+    },
+    {
+      "path": "art/rb01_3.BMP",
+      "bytes": 5174,
+      "sha256": "8160a9e72eee5634a6b7568cbdf4f7f1fe4e10c6277fcd84e73ff2547bb78e8d"
+    },
+    {
+      "path": "art/rb02.bmp",
+      "bytes": 5176,
+      "sha256": "18ed84990e7b8dbeae46c28beee56f484a2525b4f7e76926cbc272c7ecb6a967"
+    },
+    {
+      "path": "art/rb02_2.bmp",
+      "bytes": 5174,
+      "sha256": "ef6eff213120c61fb0d554d15996644f38bb21fe641dd090c97a47a3a1cb50a3"
+    },
+    {
+      "path": "art/rb02_3.BMP",
+      "bytes": 5174,
+      "sha256": "c4bd3755b37f366c69c836863a4a9b681c564c5aecd58df86afeb4b749170f14"
+    },
+    {
+      "path": "art/rb03.bmp",
+      "bytes": 5176,
+      "sha256": "5089e2996f5c3deb6d13fa9d6ada4f2f3655bc9b6e257b0d770be01fd034f07d"
+    },
+    {
+      "path": "art/rb03_2.bmp",
+      "bytes": 5174,
+      "sha256": "0b0a707284c8ba2e747edea3ecf3ea08e25d125172cd24e16e73cbab52eab1f6"
+    },
+    {
+      "path": "art/rb03_3.BMP",
+      "bytes": 5174,
+      "sha256": "432cb4c7248f80c48f51d821e03a6c919263f9bfa5607e141975d305fbf319b5"
+    },
+    {
+      "path": "art/rb04.bmp",
+      "bytes": 5176,
+      "sha256": "1e5610e82c637cc856e9837152c13fa66ddd9c37d13347274af459d12752c551"
+    },
+    {
+      "path": "art/rb04_2.bmp",
+      "bytes": 5174,
+      "sha256": "ed4fa1731603523d0a0d6e4b2ff71ab5738667f3eb8439d3fe52e02d97155e99"
+    },
+    {
+      "path": "art/rb04_3.BMP",
+      "bytes": 5174,
+      "sha256": "ae8491ed0b406b5bbbf751a868cf2104a57a2aa1f1f296ad7f7ed4da58fbc2ff"
+    },
+    {
+      "path": "art/REF2.BMP",
+      "bytes": 308278,
+      "sha256": "ec98505963e4b75f9393273736bfdb6ca08704161e1f2c1bca9b85a7546e5eab"
+    },
+    {
+      "path": "BelgianWhite.rec",
+      "bytes": 31456,
+      "sha256": "e5c2a9a74ad09b3a042f20c9d5a450d674e13b7f9770e416448df40b8c47238b"
+    },
+    {
+      "path": "Bock In The Saddle (Again) - 6 gal.rec",
+      "bytes": 31985,
+      "sha256": "523396aed8a6997dc868747853b5a9f98cf4b44fc73ecfc1335d5218bff50e92"
+    },
+    {
+      "path": "Bock In The Saddle (Again).rec",
+      "bytes": 31456,
+      "sha256": "2f7944880f4d1d879f2c55371ffdc42f90f26f6341131e13f56913d2b987590e"
+    },
+    {
+      "path": "boil.pms",
+      "bytes": 29,
+      "sha256": "30637d87cbc7d308ea6e3fd7249535941f92f432e8a84269568494dcf01644e4"
+    },
+    {
+      "path": "Bourbon Barrel Barleywine.rec",
+      "bytes": 30232,
+      "sha256": "85bf68039485974e34d235ebdb55d185a11d58daa77038ac50c1c1979f2503d1"
+    },
+    {
+      "path": "BPSys.DAT",
+      "bytes": 52,
+      "sha256": "2e3b1dd944daa5db5f4174bf7552be8548517d8198d6dfe836dcc3abf04b7d95"
+    },
+    {
+      "path": "Burton_Marin1.wtr",
+      "bytes": 2713,
+      "sha256": "d78fd9867e891dd6e0aae0bed2ce2db0bf94f925897b9c7de6afbc8fd35b6432"
+    },
+    {
+      "path": "Burton_Marin2.wtr",
+      "bytes": 2713,
+      "sha256": "383daf472edbce170be4a699d0a567a2a7609cf02c8828c0b11d8af56aebc2f4"
+    },
+    {
+      "path": "Cent Ale with Citra (C3PA) - 10 Gallon.rec",
+      "bytes": 31714,
+      "sha256": "ce16786bc8273be922b3f1a7b3a623c33994316ca7612d6ee0d1b794bf7c1cf8"
+    },
+    {
+      "path": "Centennial Ale - 10 Gallon.rec",
+      "bytes": 29809,
+      "sha256": "f2d6b08cc19214693175604adf4c36273f69b12669e1559606b75d56157025ee"
+    },
+    {
+      "path": "Centennial Ale.rec",
+      "bytes": 29809,
+      "sha256": "bf3abe07b434d59b38f3c95ee29d8b8a365b395c932ac16f302c5003994fa7a7"
+    },
+    {
+      "path": "Cherrywood Smoked Porter.rec",
+      "bytes": 32348,
+      "sha256": "cea56e121399ba915d608aee4a2fd58eae7bbe6dd3cc5175052a36d8240e8a92"
+    },
+    {
+      "path": "Chimay Doree Clone.rec",
+      "bytes": 30775,
+      "sha256": "e5d4fa93abae9170f5efffd353fb6bdbfa921d7cbabe55db8baff8768c80905d"
+    },
+    {
+      "path": "Cloudburst DIPA.rec",
+      "bytes": 33407,
+      "sha256": "ff2b9788e3821299f45d9488564ab8e6d35fb4a085c189a387bf86dc5944875f"
+    },
+    {
+      "path": "Cobblestone Kolsch.rec",
+      "bytes": 28645,
+      "sha256": "88a1b77253f7fe48be37a5ce5c756101b901fb4189695bbc06ae93445e10a226"
+    },
+    {
+      "path": "Company1_Red.rec",
+      "bytes": 31396,
+      "sha256": "628e3f693dcdac00c1122eb517b141581250c10a8aa49c5204e0b21db6a57d77"
+    },
+    {
+      "path": "Copper Lager - 10 Gallon NC Edition.rec",
+      "bytes": 31396,
+      "sha256": "748a1f796233759b124b49c9549cd0292e65ada8f9141174de8ac1cfe7aa0ff6"
+    },
+    {
+      "path": "Copper Lager - 10 Gallon.rec",
+      "bytes": 31396,
+      "sha256": "69955b01beaffbfbe2fe655a041dfd5492f88a27921abce2f8b014ecece94db7"
+    },
+    {
+      "path": "Copper Lager.rec",
+      "bytes": 29703,
+      "sha256": "543354e6fe86940e9b00a366ae6b3371be989f93499e6d63586a9695fa0a3979"
+    },
+    {
+      "path": "Coriander Ale - 10 Gallon.rec",
+      "bytes": 31033,
+      "sha256": "15663819a01c1b7fa7a6722ff2e8378e6e52d342acb6e95d36af4ef39155a705"
+    },
+    {
+      "path": "Coriander Ale.rec",
+      "bytes": 31033,
+      "sha256": "0c4229472ae60d2016d7644e2b395b74596ea296388def88f1255792cca8e4c5"
+    },
+    {
+      "path": "Cuvee de Kurt.rec",
+      "bytes": 30020,
+      "sha256": "cc7088a1b730e1d8611e2c10f1da04d993805ef3d9c57c578f4110504e0a5841"
+    },
+    {
+      "path": "Dave_BelgianWhite.msh",
+      "bytes": 14875,
+      "sha256": "ba6e5afeaf436bdfdd78e7c190c6a30e652927e55225965520ee4ff38aa12742"
+    },
+    {
+      "path": "Dave_OatmealStout.msh",
+      "bytes": 14875,
+      "sha256": "4cc2f71228301b40902dd25caebfa650c4608d243861518b59753e866314197a"
+    },
+    {
+      "path": "DeIsL1.isu",
+      "bytes": 7043,
+      "sha256": "e641294630808e420cf3644d7c67d429b84e0b1d43a491ecdb59f2800489a591"
+    },
+    {
+      "path": "dilute.pms",
+      "bytes": 28,
+      "sha256": "ecbcf79e9e5f132a812287661b3904be2e49c80c0e22af278091aa4594e478f9"
+    },
+    {
+      "path": "Dubbel Vision.rec",
+      "bytes": 30020,
+      "sha256": "8f016f1f0729fba055d6796dfb9431cb00cc56d9af3692da7c2358fadd9a310b"
+    },
+    {
+      "path": "Dutch Pilsner - 10 Gallon.rec",
+      "bytes": 29280,
+      "sha256": "353d0c45db6b672cb1639ee1791975f0a91bb86dda435a2c3915470b25b4de9a"
+    },
+    {
+      "path": "Dutch Pilsner.rec",
+      "bytes": 29280,
+      "sha256": "2c08e6e5b164ea00f8d70a3de7ac5f7455f3deb836b78a2b05d1ae6029ea6f93"
+    },
+    {
+      "path": "EXTRA.DAT",
+      "bytes": 577004,
+      "sha256": "5ba05460aa459198a89c3bfa6c09b749411f8993e9f870ce4021f4b269a9ae66"
+    },
+    {
+      "path": "Fix_40_50_60_70.msh",
+      "bytes": 14875,
+      "sha256": "5cf0990367da81bbd9328f399ae0b47786a0b90fe7fd532a2f1256af3ab1b653"
+    },
+    {
+      "path": "Fix_40_60_70.msh",
+      "bytes": 14875,
+      "sha256": "2b44a139185b82a5adf1fd84f9ecb615e0ad30076d3c4b0845b6134d28b980ff"
+    },
+    {
+      "path": "Frambois.rec",
+      "bytes": 26786,
+      "sha256": "8e0b4dde12d74e7f6bb5ca62d2157b8cb5be492bb66e0d67943a10853b6651d9"
+    },
+    {
+      "path": "High Dextrin Infusion.msh",
+      "bytes": 14875,
+      "sha256": "cb53b7a1150d190d9ec3ac319f003c0ebd7d0e26b636e31b8d120729c7d41480"
+    },
+    {
+      "path": "High Fermentability Infusion.msh",
+      "bytes": 14875,
+      "sha256": "c7c6aad513c7a5f2bfc6fbc5af2a20bbeeb1117668a11d6103b0ffb5b17ef3af"
+    },
+    {
+      "path": "Highly Fermentable Wort.msh",
+      "bytes": 14875,
+      "sha256": "388d4f4c496c6170f725ac5b9bbbc855ff9117d5c6947b2f3c8290fbceae0f63"
+    },
+    {
+      "path": "Hop Scotch IPA (AED) - 10 Gallon.rec",
+      "bytes": 35735,
+      "sha256": "db9a9d151fdf746d2f25f876514bc1094c0b940acaf876fdec3fee67e783844e"
+    },
+    {
+      "path": "Hop Scotch IPA - 10 Gallon.rec",
+      "bytes": 33195,
+      "sha256": "87cd4ccc2ccca62e3fcd93f782d3264799af39491a476ad63dfd4247bec1106c"
+    },
+    {
+      "path": "Hop-a-Long IPA.rec",
+      "bytes": 32560,
+      "sha256": "fd8332ea83eb1a9e73190bbfc9ae2b7c946eb0b1e8717b2ca05ba63780a20cd3"
+    },
+    {
+      "path": "HOPS.DAT",
+      "bytes": 614004,
+      "sha256": "d9218a4914827b3a463d882f2cab7caff147b44e7af54d3e787b425e5af5e9bd"
+    },
+    {
+      "path": "Jamil's Best Bitter.rec",
+      "bytes": 30338,
+      "sha256": "ac867627ad3bd297372a54113d9955ae7dd1475074839d41d39e342c1e67300f"
+    },
+    {
+      "path": "Juicy Pale Ale (C3PA-AED) - 10 Gallon.rec",
+      "bytes": 32984,
+      "sha256": "a1e68412374077f6de7f1ddea09214d6f1847dd1361aaed0e2252a4cf0f77168"
+    },
+    {
+      "path": "Kevin's Rogue RIS Clone.rec",
+      "bytes": 29431,
+      "sha256": "c283260fac5d35d7b9eb3756f110c76c88156d01a79dbd2b35c9a56b6265dc8a"
+    },
+    {
+      "path": "Kurt's Standard Infusion.msh",
+      "bytes": 14875,
+      "sha256": "ee7710c688bd5807ca1b28ae632c0282c07a79184603766cf116adf042174903"
+    },
+    {
+      "path": "Lost Cause Brown Ale - 10 Gal.rec",
+      "bytes": 30232,
+      "sha256": "740328624afc16862adc62d905088b0713146eda5483b64716e5da93b12b571e"
+    },
+    {
+      "path": "Lost Cause Brown Ale.rec",
+      "bytes": 30232,
+      "sha256": "29bb32d71bc38c21545576c75e514f089ab9e394405042492ce76d95ac188b1f"
+    },
+    {
+      "path": "MALT.DAT",
+      "bytes": 521004,
+      "sha256": "7f7dfa411345e2e7490b12df1dc2c9d093b1f52a37a073aef6634eb135fa6fca"
+    },
+    {
+      "path": "Midnight Dunkel.rec",
+      "bytes": 29597,
+      "sha256": "dbffbdbb1dacbd51515335729eefc5f5f32133e8db113112ff4ec89dfcd8441e"
+    },
+    {
+      "path": "Munich Dunkel - 10 Gallon.rec",
+      "bytes": 29703,
+      "sha256": "9a2031797721641690da02aa69990eccdeb65fbb2bd62cf85c8ff51127b8dac2"
+    },
+    {
+      "path": "Munich Helles - 10 Gallon.rec",
+      "bytes": 28539,
+      "sha256": "08cccaad3371d50588caffc654663e296d96c11625398b3704fbe6d0083c66d8"
+    },
+    {
+      "path": "NEIPA Mash.msh",
+      "bytes": 14875,
+      "sha256": "fe4d46bc29f5b2f8d384f4ff2a84e1d2c157680ad994ce9bd276b845dd72c7c8"
+    },
+    {
+      "path": "Oatmeal Stout - 10 Gallon.rec",
+      "bytes": 30655,
+      "sha256": "781a7b4ca95563df8539f7610df33629308b576e6b846a2b2f4282fdae3d7d7b"
+    },
+    {
+      "path": "Oatmeal Stout.rec",
+      "bytes": 30655,
+      "sha256": "9bfbd1900dee65319f1a8a3c49b47116bf927c4382ba03af1eb7b7cb4344c5d9"
+    },
+    {
+      "path": "Ol' Yeller Golden Ale.rec",
+      "bytes": 29280,
+      "sha256": "c837f8a6787b0448e4a7bb76123d8283947da3006e6839b9d93ad60fe3a214a3"
+    },
+    {
+      "path": "Old School Munich Dunkel.rec",
+      "bytes": 28479,
+      "sha256": "e00655e8b2532114432634c09c1f7133d013b9b9f637c54c51b6ae280bfc33d2"
+    },
+    {
+      "path": "ProCSys.DAT",
+      "bytes": 2295,
+      "sha256": "b2dba96629f2450c535b6c004504e32b18ad48422f3f3ff32ef60e7a7e608755"
+    },
+    {
+      "path": "ProDir.dir",
+      "bytes": 4096,
+      "sha256": "083e529303d2a8543eee290fdda845628b2a50fa20e564a5bcdf7b4ebce18934"
+    },
+    {
+      "path": "ProMash.cnt",
+      "bytes": 2902,
+      "sha256": "73dc6a68f4ff8c95fdd2bd07a77a0fa16e9083ccc753fc0b5a621b2cf3874903"
+    },
+    {
+      "path": "ProMash.exe",
+      "bytes": 1454143,
+      "sha256": "dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36"
+    },
+    {
+      "path": "PROMASH.FTS",
+      "bytes": 177664,
+      "sha256": "3d19e213fa7494a8ca649916f2aa9d9625dfddee2da64736b3a955c26da9a5e2"
+    },
+    {
+      "path": "PROMASH.GID",
+      "bytes": 17028,
+      "sha256": "5915f73c19ae2c427ca905830aa657bf58520edf592898c191e5f087c5eed02f"
+    },
+    {
+      "path": "ProMash.hlp",
+      "bytes": 3319871,
+      "sha256": "b309a8a23e496ff2031f38a85de1ce8709e7ffc14aee8afc375303deacdba3f5"
+    },
+    {
+      "path": "PROMSYS.DAT",
+      "bytes": 1580,
+      "sha256": "7174b8b10fe126ffab7b22204cfe5f786e40259aba0b4a8ebfea2cf49a37a7e4"
+    },
+    {
+      "path": "ProWin.pos",
+      "bytes": 17,
+      "sha256": "54f0db752a98be9db16c95e73e516aacb4dd940d47937e4c731334967d25496b"
+    },
+    {
+      "path": "REVISED Bock In The Saddle (Again).rec",
+      "bytes": 31456,
+      "sha256": "2572102e6904062fb59a238cf0792b8f3418b8e76c9b7db3a3c6af804b93e4a9"
+    },
+    {
+      "path": "Roast'n Rye Ale - 10 Gallon.rec",
+      "bytes": 30232,
+      "sha256": "21da6dbb4738fd4b7a9b470044a334f48cd996867c14b0e218b53d77b039567a"
+    },
+    {
+      "path": "Roast'n Rye Ale.rec",
+      "bytes": 30821,
+      "sha256": "e5e5508831d55b0f51f9b56a1797c80c4bb31061c81e94ee4da5559ac2465605"
+    },
+    {
+      "path": "Rocky Mountain Amber Ale.rec",
+      "bytes": 29174,
+      "sha256": "c1aee399c01baeb0f5e5b1d3ccd913565750d19423d51d73a689e638bb46f0c7"
+    },
+    {
+      "path": "Rocky Mountain II.rec",
+      "bytes": 29809,
+      "sha256": "9272129e93c05b68cc99d5a40991b15ecc87c46b053237b83368f94fa249b654"
+    },
+    {
+      "path": "Rocky Mountain III.rec",
+      "bytes": 29174,
+      "sha256": "1e14831c4ef4a4295404a538bb907583c7b0679adbaacb19d15b0eb6eab46071"
+    },
+    {
+      "path": "Rocky Mountain IV - 10 Gallon.rec",
+      "bytes": 29174,
+      "sha256": "341565eb82efc6c2ee44a0baaff9effe49eeedf89b5935bce47696bce3e6776f"
+    },
+    {
+      "path": "Rocky Mountain IV.rec",
+      "bytes": 29174,
+      "sha256": "ca498ec617ffa0a67b6e97bcc1fdbfa3c5564fc3da7fe44f8b0c830bf6e19fa7"
+    },
+    {
+      "path": "RPSys.DAT",
+      "bytes": 52,
+      "sha256": "f5db146cc2f4355d164f86eaeb785235ef39a32eb0e3fb90a5be390a07023a64"
+    },
+    {
+      "path": "Sasquatch Actual.rec",
+      "bytes": 30172,
+      "sha256": "9bda872105075b2d08fd1c56166c40c5ef4d19f6c752e4c3f471810c2197c64f"
+    },
+    {
+      "path": "Scandrett_PseudoDecoct.msh",
+      "bytes": 14875,
+      "sha256": "1765f7f0c67a0e5b8cfc0abc24f9c382019effa3a7a7e14bc69d04f5c6f0f114"
+    },
+    {
+      "path": "Scott C's Rauchbier (Adapted to Ale Sept 08).rec",
+      "bytes": 31396,
+      "sha256": "e91a03415145e424829ff79ee750f0c98c1a3eb5018b108e566bec213059d609"
+    },
+    {
+      "path": "Scott C's Rauchbier (Revised Jan 05).rec",
+      "bytes": 30761,
+      "sha256": "e9ec848dde5f7b6ed3a93cd827c821d68133133ed168617d7179d574fefab2bf"
+    },
+    {
+      "path": "Scott C's Rauchbier.rec",
+      "bytes": 30761,
+      "sha256": "60f06a9104c928b101a7f8b3fe9718f58fc457eea967be188b7834b8c3e34527"
+    },
+    {
+      "path": "Slam Dunkel1.rec",
+      "bytes": 30126,
+      "sha256": "7b93b633604c6eb4c6f667381f3cbf6157476cc8d9136957c78c23a7b8c435bb"
+    },
+    {
+      "path": "STYLES.BJCP",
+      "bytes": 1031004,
+      "sha256": "ae6762a8b170164f79169d5e76fa06b485015639d9503c84e7539b98bf43f56d"
+    },
+    {
+      "path": "STYLES.DAT",
+      "bytes": 1031004,
+      "sha256": "1df8dcee25d141b172b9c2ecf715a7ccbeaa367507558073d096cc0161c4b274"
+    },
+    {
+      "path": "STYLES.DBM",
+      "bytes": 1031004,
+      "sha256": "62e2d186b57d3e07f3c3c61673ec661dfa33972453650cb870a8a05dd6da82d9"
+    },
+    {
+      "path": "STYLES.DPM",
+      "bytes": 1031004,
+      "sha256": "2e43cab9be92995b8bd44abd349e7cbf4d7df8d4f21a1534cb57e9a0f0a12a40"
+    },
+    {
+      "path": "Sublimely Self-Righteous Ale Clone.rec",
+      "bytes": 30444,
+      "sha256": "082fddf6fc24c2e522af6b7d060c60fc42d67698f61539efe5a00461c9d88174"
+    },
+    {
+      "path": "Sublimely SRA mash.msh",
+      "bytes": 14875,
+      "sha256": "295d9e7f67d911a8cfbe34e60be1b3cad958805d20f320313fc7799a284edcac"
+    },
+    {
+      "path": "Tabernash Hefeweizen (6 Gal.).rec",
+      "bytes": 28479,
+      "sha256": "0de858b0bdde51388b34e3b966ba84c860af91c53a1f176ac0a31b254daee27f"
+    },
+    {
+      "path": "Tabernash Hefeweizen.rec",
+      "bytes": 29068,
+      "sha256": "15c2ddec74f0e9783be9e7c23ddad62ba6b511ad3c6939542ec7956ecf759ac7"
+    },
+    {
+      "path": "Tarheel Alt.rec",
+      "bytes": 29597,
+      "sha256": "fd9e2d254ac4a1f3f96369644251f2942bb225927eeb162b01e4733ceca5e979"
+    },
+    {
+      "path": "Tejas Oktoberfest - 10 Gallon.rec",
+      "bytes": 30126,
+      "sha256": "4b1dc726f5c4e85677bc3d649d6c51edb4afd77133a04013fdd8232b605571f8"
+    },
+    {
+      "path": "Thai Beer.rec",
+      "bytes": 33660,
+      "sha256": "cfe43e7eac6fd0fa499183e004a17a55a5ade3c3aa24b3529406be2fa0fe5292"
+    },
+    {
+      "path": "Trappist Tripel.rec",
+      "bytes": 29068,
+      "sha256": "7336e6e4a552f58b2bcd766df2386725197a2912b6f8ec16fe0802bb7da11e73"
+    },
+    {
+      "path": "VictoryIPA.rec",
+      "bytes": 31396,
+      "sha256": "60b438512722870599021daf3d978c5c4754b50867336c972819b507bf6d07b1"
+    },
+    {
+      "path": "WATER.DAT",
+      "bytes": 222004,
+      "sha256": "37cfb6ae1816769e03094069d4ac032a7e7181fc1c51ee8f1640d767e990f92c"
+    },
+    {
+      "path": "WATER_USAGE.DAT",
+      "bytes": 60,
+      "sha256": "302f8445ec3441bd576385842dc6685df504744761a5e2e83fad284b34652baf"
+    },
+    {
+      "path": "YEAST.DAT",
+      "bytes": 468004,
+      "sha256": "d44816e390dbd3df3fb68beee9d0f5d8ec731a99f35d07fb6ce61f39fd013091"
+    }
+  ]
+}

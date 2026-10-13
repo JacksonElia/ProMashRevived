@@ -1,0 +1,350 @@
+[
+  {
+    "file": "BelgianWhite.rec",
+    "observed_title": "Jeffrey's Winter White",
+    "bytes": 31456,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Bock In The Saddle (Again) - 6 gal.rec",
+    "observed_title": "Bock In The Saddle (Again) - 6 gal",
+    "bytes": 31985,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Bock In The Saddle (Again).rec",
+    "observed_title": "Bock In The Saddle (Again)",
+    "bytes": 31456,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Bourbon Barrel Barleywine.rec",
+    "observed_title": "Bourbon Barrel Barleywine",
+    "bytes": 30232,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Cent Ale with Citra (C3PA) - 10 Gallon.rec",
+    "observed_title": "Centennial Ale (w/Citra) - 10 Gallon (C3PA w/Galaxy)",
+    "bytes": 31714,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Centennial Ale - 10 Gallon.rec",
+    "observed_title": "Centennial Ale - 10 Gallon",
+    "bytes": 29809,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Centennial Ale.rec",
+    "observed_title": "Centennial Ale",
+    "bytes": 29809,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Cherrywood Smoked Porter.rec",
+    "observed_title": "Cherrywood Smoked Porter",
+    "bytes": 32348,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Chimay Doree Clone.rec",
+    "observed_title": "Chimay Doree Clone",
+    "bytes": 30775,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Cloudburst DIPA.rec",
+    "observed_title": "Cloudburst DIPA",
+    "bytes": 33407,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Cobblestone Kolsch.rec",
+    "observed_title": "Cobblestone Kolsch",
+    "bytes": 28645,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Company1_Red.rec",
+    "observed_title": "Company #1 Red Ale",
+    "bytes": 31396,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Copper Lager - 10 Gallon NC Edition.rec",
+    "observed_title": "Copper Lager - 10 Gal. NC Edition",
+    "bytes": 31396,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Copper Lager - 10 Gallon.rec",
+    "observed_title": "Copper Lager - 10 Gal. Revised",
+    "bytes": 31396,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Copper Lager.rec",
+    "observed_title": "Copper Lager",
+    "bytes": 29703,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Coriander Ale - 10 Gallon.rec",
+    "observed_title": "Coriander Ale (10 Gal)",
+    "bytes": 31033,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Coriander Ale.rec",
+    "observed_title": "Coriander Ale",
+    "bytes": 31033,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Cuvee de Kurt.rec",
+    "observed_title": "Cuvee de Kurt",
+    "bytes": 30020,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Dubbel Vision.rec",
+    "observed_title": "Dubbel Vision",
+    "bytes": 30020,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Dutch Pilsner - 10 Gallon.rec",
+    "observed_title": "Dutch Pilsner - 10 Gallon",
+    "bytes": 29280,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Dutch Pilsner.rec",
+    "observed_title": "Dutch Pilsner",
+    "bytes": 29280,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Frambois.rec",
+    "observed_title": "Frambois",
+    "bytes": 26786,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Hop Scotch IPA (AED) - 10 Gallon.rec",
+    "observed_title": "Hop Scotch IPA - AED Edition (10 Gal.)",
+    "bytes": 35735,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Hop Scotch IPA - 10 Gallon.rec",
+    "observed_title": "Hop Scotch IPA (10 Gal.)",
+    "bytes": 33195,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Hop-a-Long IPA.rec",
+    "observed_title": "Hop-a-Long IPA",
+    "bytes": 32560,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Jamil's Best Bitter.rec",
+    "observed_title": "Jamil's Best Bitter",
+    "bytes": 30338,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Juicy Pale Ale (C3PA-AED) - 10 Gallon.rec",
+    "observed_title": "Juicy Pale Ale (C3PA-AED) - 10 Gallon",
+    "bytes": 32984,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Kevin's Rogue RIS Clone.rec",
+    "observed_title": "Kevin's Rogue RIS Clone",
+    "bytes": 29431,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Lost Cause Brown Ale - 10 Gal.rec",
+    "observed_title": "Lost Cause Brown Ale - 10 gal.",
+    "bytes": 30232,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Lost Cause Brown Ale.rec",
+    "observed_title": "Lost Cause Brown Ale",
+    "bytes": 30232,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Midnight Dunkel.rec",
+    "observed_title": "Midnight Dunkel",
+    "bytes": 29597,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Munich Dunkel - 10 Gallon.rec",
+    "observed_title": "Munich Dunkel - 10 Gallon",
+    "bytes": 29703,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Munich Helles - 10 Gallon.rec",
+    "observed_title": "Munich Helles - 10 Gallon",
+    "bytes": 28539,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Oatmeal Stout - 10 Gallon.rec",
+    "observed_title": "Oatmeal Stout (10 Gal.)",
+    "bytes": 30655,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Oatmeal Stout.rec",
+    "observed_title": "Oatmeal Stout",
+    "bytes": 30655,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Ol' Yeller Golden Ale.rec",
+    "observed_title": "Ol' Yeller Golden Ale",
+    "bytes": 29280,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Old School Munich Dunkel.rec",
+    "observed_title": "Old School Munich Dunkel",
+    "bytes": 28479,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "REVISED Bock In The Saddle (Again).rec",
+    "observed_title": "Bock In The Saddle (Again)",
+    "bytes": 31456,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Roast'n Rye Ale - 10 Gallon.rec",
+    "observed_title": "Roast'n Rye Ale",
+    "bytes": 30232,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Roast'n Rye Ale.rec",
+    "observed_title": "Roast'n Rye Ale",
+    "bytes": 30821,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Rocky Mountain Amber Ale.rec",
+    "observed_title": "Rocky Mountain Amber Ale",
+    "bytes": 29174,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Rocky Mountain II.rec",
+    "observed_title": "Rocky Mountain II",
+    "bytes": 29809,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Rocky Mountain III.rec",
+    "observed_title": "Rocky Mountain III",
+    "bytes": 29174,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Rocky Mountain IV - 10 Gallon.rec",
+    "observed_title": "Rocky Mountain IV - 10 Gallon",
+    "bytes": 29174,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Rocky Mountain IV.rec",
+    "observed_title": "Rocky Mountain IV",
+    "bytes": 29174,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Sasquatch Actual.rec",
+    "observed_title": "Sasquatch Actual",
+    "bytes": 30172,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Scott C's Rauchbier (Adapted to Ale Sept 08).rec",
+    "observed_title": "Rauchbier III - The Ale",
+    "bytes": 31396,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Scott C's Rauchbier (Revised Jan 05).rec",
+    "observed_title": "Rauchbier II",
+    "bytes": 30761,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Scott C's Rauchbier.rec",
+    "observed_title": "Scott C's Rauchbier",
+    "bytes": 30761,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Slam Dunkel1.rec",
+    "observed_title": "Blue Island Slam Dunkel",
+    "bytes": 30126,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Sublimely Self-Righteous Ale Clone.rec",
+    "observed_title": "Sublimely Self-Righteous Ale Clone",
+    "bytes": 30444,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Tabernash Hefeweizen (6 Gal.).rec",
+    "observed_title": "Tabernash Hefeweizen - 6 Gallon",
+    "bytes": 28479,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Tabernash Hefeweizen.rec",
+    "observed_title": "Tabernash Hefeweizen",
+    "bytes": 29068,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Tarheel Alt.rec",
+    "observed_title": "Tarheel Alt",
+    "bytes": 29597,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Tejas Oktoberfest - 10 Gallon.rec",
+    "observed_title": "Tejas Oktoberfest - 10 Gallon",
+    "bytes": 30126,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Thai Beer.rec",
+    "observed_title": "Thai Beer",
+    "bytes": 33660,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "Trappist Tripel.rec",
+    "observed_title": "Trappist Tripel",
+    "bytes": 29068,
+    "status": "title extracted; quantities and semantics not validated"
+  },
+  {
+    "file": "VictoryIPA.rec",
+    "observed_title": "Victory I.P.A.",
+    "bytes": 31396,
+    "status": "title extracted; quantities and semantics not validated"
+  }
+]

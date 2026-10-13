@@ -1,0 +1,67 @@
+:Base PROMASH.HLP
+1 Introduction
+1 Welcome To ProMash=WELCOME
+1 Launch Buttons, Menu Options=LAUNCHBUTTONS
+1 Recipe Formulation VS. Brewing Sessions=RECIPE_VS_BREWING
+1 Printing Recipes and Brewing Sessions=printing_rec_and_brew_sessions
+1 Tutorials
+1 Entering first recipe=Enter_First_Recipe_tutorial_1
+1 Your first brewing session=first_brewing_session
+1 Water Primer=WATER_PRIMER
+1 Recipe Formulation
+1 Recipe Formulation=RECIPE_HELP
+1 Brewing Sessions
+1 Brewing Sessions=BREWING_SESSION_HELP
+1 Stand-Alone Calculators
+1 Unit Conversion Calculator=UNIT_CONVERSION_HELP
+1 Hop Time Degradation Calculator=HOP_TIME_HELP
+1 Hop IBU Calculator=HOP_IBU_HELP
+1 Water Profile Calculator=WATER_PROFILE_HELP
+1 Water Needed Worksheet=WATER_NEEDED_HELP
+1 Dough In Strike Temperature Calculator=STRIKE_TEMP_HELP
+1 Carbonation Calculator=CARBONATE_STANDALONE_HELP
+1 Mash Designer=DETAIL_MASH_HELP
+1 Hydrometer Correction Calculator=HYDROMETER_HELP
+1 Percentage Alcohol Calculator=ALCOHOL_HELP
+1 Dilution Calculator=DILUTION_HELP
+1 Boil Off Calculator=BOIL_OFF
+1 Days Between Dates Calculator=DATE_CALC_HELP
+1 Inventory Analysis
+1 Inventory Controls and Analysis=INVENTORY_HELP
+1 Adding Inventory=ENTERING_INVENTORY
+1 Subtracting Inventory=SUBTRACTING_INVENTORY
+1 Analyzing Inventory=ANALYZING_INVENTORY
+1 Database Maintenence
+1 Styles Database Maintenance List=STYLE_DATALIST_HELP
+1 Style Addition and Editing Dialog=STYLE_ADD_HELP
+1 Grain Database Maintenance List=GRAIN_DATALIST_HELP
+1 Grain/Malt Addition and Editing Dialog=GRAIN_ADD_HELP
+1 Hop Database Maintenance List=HOP_DATALIST_HELP
+1 Hop Addition And Editing Dialog=HOP_ADD_HELP
+1 Yeast Database Maintenance List=YEAST_DATALIST_HELP
+1 Yeast Addition and Editing Dialog=YEAST_ADD_HELP
+1 Water Database Maintenance List=WATER_DATALIST_HELP
+1 Water Addition and Editing Dialog=WATER_ADD_HELP
+1 Extra Ingedient Database Maintenance List=EXTRA_DATALIST_HELP
+1 Extra Ingredient Addition and Editing Dialog=EXTRA_ADD_HELP
+1 System Settings
+1 System Default Settings=SYSTEM_SETTING_HELP
+1 System Settings - Measurements and Sizes=SYSTEMMEASURE
+1 System Settings - Mash System, Color, Evaporation=SYSTEMMASH
+1 System Settings - Hop Calculations, Utilization and Storage=SYSTEMHOP
+1 System Settings - Competition Form Information=COMP_INFORMATION
+1 System Settings - System Colors, Bitmaps, Artwork=SYSTEMCOLOR
+1 System Settings - Printer=SYSTEMPRINTER
+1 References
+1 References=REFERENCES
+1 Additional Topics
+1 First Wort Hoppings=FIRSTDDRYHELP
+1 Dry Hopping=FIRSTDDRYHELP
+1 Color Calculation=COLOR_CALCULATION
+1 IBU's, HBU's and MBU's=IBUs_HBUs_MBUs
+1 Efficiency In ProMash=EFFICIENCY_CALC
+1 Competition Forms=COMPETITION_FORM
+1 ProMash Resources and Web Locations=WEB_RESOURCES
+1 Additional Brewing Resources=OTHER_RESOURCES
+1 ProMash License Agreement=LICENSE
+1 Frequently Asked Questions=FAQ

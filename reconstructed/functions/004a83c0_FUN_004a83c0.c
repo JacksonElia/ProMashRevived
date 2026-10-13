@@ -1,0 +1,139 @@
+/* Address: 004a83c0; Ghidra reconstructed reference code. */
+
+void FUN_004a83c0(void)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  char *pcVar6;
+  char *pcVar7;
+  char *pcVar8;
+  longlong lVar9;
+  undefined4 in_stack_00000100;
+  undefined2 in_stack_00000104;
+  undefined1 in_stack_00000106;
+  int in_stack_00001104;
+  
+  FUN_004e2780();
+  if (DAT_005192e8 == '\0') {
+    iVar5 = 0;
+    if (DAT_005192e0 == 0) {
+      StartPage(DAT_005828b0);
+      do {
+        if ((&DAT_005828e8)[iVar5] != '\0') {
+          in_stack_00000100 = CONCAT22(in_stack_00000100._2_2_,DAT_00506dec);
+          uVar2 = 0xffffffff;
+          pcVar6 = &DAT_005821a0 + iVar5 * 0xff;
+          do {
+            pcVar8 = pcVar6;
+            if (uVar2 == 0) break;
+            uVar2 = uVar2 - 1;
+            pcVar8 = pcVar6 + 1;
+            cVar1 = *pcVar6;
+            pcVar6 = pcVar8;
+          } while (cVar1 != '\0');
+          uVar2 = ~uVar2;
+          iVar3 = -1;
+          pcVar6 = (char *)&stack0x00000100;
+          do {
+            pcVar7 = pcVar6;
+            if (iVar3 == 0) break;
+            iVar3 = iVar3 + -1;
+            pcVar7 = pcVar6 + 1;
+            cVar1 = *pcVar6;
+            pcVar6 = pcVar7;
+          } while (cVar1 != '\0');
+          pcVar6 = pcVar8 + -uVar2;
+          pcVar8 = pcVar7 + -1;
+          for (uVar4 = uVar2 >> 2; uVar4 != 0; uVar4 = uVar4 - 1) {
+            *(undefined4 *)pcVar8 = *(undefined4 *)pcVar6;
+            pcVar6 = pcVar6 + 4;
+            pcVar8 = pcVar8 + 4;
+          }
+          for (uVar2 = uVar2 & 3; uVar2 != 0; uVar2 = uVar2 - 1) {
+            *pcVar8 = *pcVar6;
+            pcVar6 = pcVar6 + 1;
+            pcVar8 = pcVar8 + 1;
+          }
+          if (iVar5 == 0) {
+            SelectObject(DAT_005828b0,DAT_0058218c);
+            uVar2 = 0xffffffff;
+            pcVar6 = (char *)&stack0x00000100;
+            do {
+              if (uVar2 == 0) break;
+              uVar2 = uVar2 - 1;
+              cVar1 = *pcVar6;
+              pcVar6 = pcVar6 + 1;
+            } while (cVar1 != '\0');
+            TabbedTextOutA(DAT_005828b0,0,DAT_005192e0,(LPCSTR)&stack0x00000100,~uVar2 - 1,1,
+                           &DAT_00506da8,0);
+            SelectObject(DAT_005828b0,DAT_00582198);
+            FUN_004e1bce(&stack0x00000000,(byte *)s_Page__d_00506de0);
+            uVar2 = 0xffffffff;
+            pcVar6 = (char *)register0x00000010;
+            do {
+              if (uVar2 == 0) break;
+              uVar2 = uVar2 - 1;
+              cVar1 = *pcVar6;
+              pcVar6 = pcVar6 + 1;
+            } while (cVar1 != '\0');
+            TextOutA(DAT_005828b0,DAT_005828f8,DAT_005192e0,&stack0x00000000,~uVar2 - 1);
+            lVar9 = __ftol();
+            DAT_005192e0 = DAT_005192e0 + (int)lVar9;
+            if (DAT_005192e9 == '\0') {
+              SelectObject(DAT_005828b0,DAT_00582198);
+            }
+            else {
+              SelectObject(DAT_005828b0,DAT_00582184);
+            }
+          }
+          else {
+            uVar2 = 0xffffffff;
+            pcVar6 = (char *)&stack0x00000100;
+            do {
+              if (uVar2 == 0) break;
+              uVar2 = uVar2 - 1;
+              cVar1 = *pcVar6;
+              pcVar6 = pcVar6 + 1;
+            } while (cVar1 != '\0');
+            TabbedTextOutA(DAT_005828b0,0,DAT_005192e0,(LPCSTR)&stack0x00000100,~uVar2 - 1,1,
+                           &DAT_00506da8,0);
+            DAT_005192e0 = DAT_005192e0 + DAT_00506d78;
+          }
+        }
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < 7);
+    }
+    else {
+      in_stack_00000100 = DAT_00506dd8;
+      in_stack_00000104 = DAT_00506ddc;
+      in_stack_00000106 = DAT_00506dde;
+      if (0 < in_stack_00001104) {
+        do {
+          uVar2 = 0xffffffff;
+          pcVar6 = (char *)&stack0x00000100;
+          do {
+            if (uVar2 == 0) break;
+            uVar2 = uVar2 - 1;
+            cVar1 = *pcVar6;
+            pcVar6 = pcVar6 + 1;
+          } while (cVar1 != '\0');
+          TextOutA(DAT_005828b0,0,DAT_005192e0,(LPCSTR)&stack0x00000100,~uVar2 - 1);
+          DAT_005192e0 = DAT_005192e0 + DAT_00506d78;
+          if (DAT_00506d80 * DAT_00506d78 < DAT_005192e0) {
+            DAT_005192e0 = 0;
+            thunk_FUN_004a80f0();
+          }
+          in_stack_00001104 = in_stack_00001104 + -1;
+        } while (in_stack_00001104 != 0);
+      }
+    }
+    SelectObject(DAT_005828b0,DAT_00582198);
+    DAT_005192e9 = '\0';
+  }
+  return;
+}
+

@@ -1,0 +1,106 @@
+/* Address: 00459190; Ghidra reconstructed reference code. */
+
+uint __cdecl FUN_00459190(HWND param_1,undefined4 *param_2)
+
+{
+  char cVar1;
+  BOOL BVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  undefined4 *puVar6;
+  char *pcVar7;
+  tagOFNA *ptVar8;
+  void **ppvVar9;
+  void **ppvVar10;
+  char *pcVar11;
+  char *pcVar12;
+  tagOFNA local_a54 [3];
+  CHAR local_908 [256];
+  void *local_808;
+  undefined2 local_804;
+  
+  FUN_004e1bce(local_908,(byte *)s_Recipe_File____rec__c__rec_c_c_c_00502ce8);
+  local_808 = DAT_00502d10;
+  local_804 = DAT_00502d14;
+  local_a54[0].pvReserved = DAT_00502d10;
+  local_a54[0].dwReserved._0_2_ = DAT_00502d14;
+  ptVar8 = local_a54;
+  for (iVar3 = 0x13; iVar3 != 0; iVar3 = iVar3 + -1) {
+    ptVar8->lStructSize = 0;
+    ptVar8 = (tagOFNA *)&ptVar8->hwndOwner;
+  }
+  local_a54[0].hwndOwner = param_1;
+  local_a54[0].lpstrFile = (LPSTR)&local_808;
+  local_a54[0].lpstrFileTitle = (LPSTR)&local_a54[0].pvReserved;
+  local_a54[0].lStructSize = 0x4c;
+  local_a54[0].nMaxFile = 0x808;
+  local_a54[0].lpstrInitialDir = (LPCSTR)&DAT_00583ce0;
+  local_a54[0].nMaxFileTitle = 0x100;
+  local_a54[0].Flags = 0x806;
+  local_a54[0].lpstrFilter = local_908;
+  BVar2 = GetOpenFileNameA(local_a54);
+  if (BVar2 == 0) {
+    *(undefined1 *)param_2 = 0;
+    return (uint)param_2 & 0xffffff00;
+  }
+  uVar4 = 0xffffffff;
+  ppvVar9 = &local_808;
+  do {
+    ppvVar10 = ppvVar9;
+    if (uVar4 == 0) break;
+    uVar4 = uVar4 - 1;
+    ppvVar10 = (void **)((int)ppvVar9 + 1);
+    cVar1 = *(char *)ppvVar9;
+    ppvVar9 = ppvVar10;
+  } while (cVar1 != '\0');
+  uVar4 = ~uVar4;
+  *(undefined1 *)param_2 = 0;
+  puVar6 = (undefined4 *)((int)ppvVar10 - uVar4);
+  for (uVar5 = uVar4 >> 2; uVar5 != 0; uVar5 = uVar5 - 1) {
+    *param_2 = *puVar6;
+    puVar6 = puVar6 + 1;
+    param_2 = param_2 + 1;
+  }
+  for (uVar4 = uVar4 & 3; uVar4 != 0; uVar4 = uVar4 - 1) {
+    *(undefined1 *)param_2 = *(undefined1 *)puVar6;
+    puVar6 = (undefined4 *)((int)puVar6 + 1);
+    param_2 = (undefined4 *)((int)param_2 + 1);
+  }
+  GetCurrentDirectoryA(0x3fe,(LPSTR)&DAT_00583ce0);
+  uVar4 = 0xffffffff;
+  pcVar7 = &DAT_00502ce0;
+  do {
+    pcVar12 = pcVar7;
+    if (uVar4 == 0) break;
+    uVar4 = uVar4 - 1;
+    pcVar12 = pcVar7 + 1;
+    cVar1 = *pcVar7;
+    pcVar7 = pcVar12;
+  } while (cVar1 != '\0');
+  uVar4 = ~uVar4;
+  iVar3 = -1;
+  pcVar7 = (char *)&DAT_00583ce0;
+  do {
+    pcVar11 = pcVar7;
+    if (iVar3 == 0) break;
+    iVar3 = iVar3 + -1;
+    pcVar11 = pcVar7 + 1;
+    cVar1 = *pcVar7;
+    pcVar7 = pcVar11;
+  } while (cVar1 != '\0');
+  pcVar7 = pcVar12 + -uVar4;
+  pcVar12 = pcVar11 + -1;
+  for (uVar5 = uVar4 >> 2; uVar5 != 0; uVar5 = uVar5 - 1) {
+    *(undefined4 *)pcVar12 = *(undefined4 *)pcVar7;
+    pcVar7 = pcVar7 + 4;
+    pcVar12 = pcVar12 + 4;
+  }
+  for (uVar4 = uVar4 & 3; uVar4 != 0; uVar4 = uVar4 - 1) {
+    *pcVar12 = *pcVar7;
+    pcVar7 = pcVar7 + 1;
+    pcVar12 = pcVar12 + 1;
+  }
+  return 1;
+}
+

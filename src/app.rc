@@ -1,0 +1,32 @@
+#include <windows.h>
+1 VERSIONINFO
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "ProMash Revived - editable reconstruction milestone"
+      VALUE "ProductName", "ProMash Revived"
+      VALUE "ProductVersion", "0.2.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
+
+20001 DIALOGEX 0, 0, 300, 205
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Select ingredient"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT "Choose an entry from the original database:", -1, 8, 8, 280, 10
+  LISTBOX 20002, 8, 23, 284, 152, LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP | LBS_NOINTEGRALHEIGHT
+  DEFPUSHBUTTON "OK", IDOK, 184, 181, 50, 16
+  PUSHBUTTON "Cancel", IDCANCEL, 242, 181, 50, 16
+END

@@ -1,0 +1,1523 @@
+[
+  {
+    "path": [
+      2,
+      "CAL_BITMAP",
+      1033
+    ],
+    "type": "bitmap",
+    "file": "0000_bitmap.bin",
+    "bytes": 1272,
+    "rva": "0x1ced10",
+    "codepage": 0,
+    "sha256": "c514418b04fc3f8ddc440cc0ff70d184fd7ccd5535cb5ca11bf7160491578fe3"
+  },
+  {
+    "path": [
+      2,
+      "FERMENTER_1",
+      1033
+    ],
+    "type": "bitmap",
+    "file": "0001_bitmap.bin",
+    "bytes": 1584,
+    "rva": "0x1cd938",
+    "codepage": 0,
+    "sha256": "2dc2b0118192869aa650deed27d3e70164d5fd53516bccb11658fd060dc61a2b"
+  },
+  {
+    "path": [
+      2,
+      "MASH_BITMAP",
+      1033
+    ],
+    "type": "bitmap",
+    "file": "0002_bitmap.bin",
+    "bytes": 1640,
+    "rva": "0x1cdf68",
+    "codepage": 0,
+    "sha256": "a002c64e38ba0ac7b7dbf9f47818fa3c428580ee71ecfa68152cc956e3aa3fa9"
+  },
+  {
+    "path": [
+      2,
+      "WATER_BITMAP",
+      1033
+    ],
+    "type": "bitmap",
+    "file": "0003_bitmap.bin",
+    "bytes": 1856,
+    "rva": "0x1ce5d0",
+    "codepage": 0,
+    "sha256": "cff1adb55cccc36b31fb081d050c1e3fea9941b79ed15fd920f4be8836752ecf"
+  },
+  {
+    "path": [
+      3,
+      1,
+      1033
+    ],
+    "type": "icon",
+    "file": "0004_icon.bin",
+    "bytes": 744,
+    "rva": "0x1cbbd0",
+    "codepage": 0,
+    "sha256": "5e287350a96f19578bf866d145295b10d744b6de1b2da1ccbf377cf2ecee9788"
+  },
+  {
+    "path": [
+      3,
+      2,
+      1033
+    ],
+    "type": "icon",
+    "file": "0005_icon.bin",
+    "bytes": 3752,
+    "rva": "0x1cbeb8",
+    "codepage": 0,
+    "sha256": "7945d7095d073dc2ec4ee13b0462656aa99aa86e2bdb84fb6be90613277c7137"
+  },
+  {
+    "path": [
+      3,
+      3,
+      1033
+    ],
+    "type": "icon",
+    "file": "0006_icon.bin",
+    "bytes": 2216,
+    "rva": "0x1ccd60",
+    "codepage": 0,
+    "sha256": "16e45197e43fcd697d5368c91029e4231f92d17137bf5cb9da4f4a3b36790311"
+  },
+  {
+    "path": [
+      3,
+      4,
+      1033
+    ],
+    "type": "icon",
+    "file": "0007_icon.bin",
+    "bytes": 744,
+    "rva": "0x1cd638",
+    "codepage": 0,
+    "sha256": "446acb85f4d2f11e8692ab943175d18cf12bb115dfd254b83fdf7b989b7b15cf"
+  },
+  {
+    "path": [
+      4,
+      "BATCHMENU",
+      1033
+    ],
+    "type": "menu",
+    "file": "0008_menu.bin",
+    "bytes": 120,
+    "rva": "0x1a2268",
+    "codepage": 0,
+    "sha256": "20923363f2d5af3df0c13f72f3ba4d9d310890a7ea453583cb254e9da722f5ec"
+  },
+  {
+    "path": [
+      4,
+      "GRAPHICS_MENU",
+      1033
+    ],
+    "type": "menu",
+    "file": "0009_menu.bin",
+    "bytes": 1056,
+    "rva": "0x1a1dd0",
+    "codepage": 0,
+    "sha256": "ab569ea868a01ead2422890e420be6fc5ba06d02871dc3c15693615a0f755d2e"
+  },
+  {
+    "path": [
+      4,
+      "RECIPE_MENU",
+      1033
+    ],
+    "type": "menu",
+    "file": "0010_menu.bin",
+    "bytes": 120,
+    "rva": "0x1a21f0",
+    "codepage": 0,
+    "sha256": "20923363f2d5af3df0c13f72f3ba4d9d310890a7ea453583cb254e9da722f5ec"
+  },
+  {
+    "path": [
+      5,
+      "ABOUTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0011_dialog.bin",
+    "bytes": 68,
+    "rva": "0x1a22e0",
+    "codepage": 0,
+    "sha256": "c6d07a805acfed09b3bd342fb30484476a73c36ab36f46981c811a0dca5fb3bd"
+  },
+  {
+    "path": [
+      5,
+      "ALCOHOLDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0012_dialog.bin",
+    "bytes": 862,
+    "rva": "0x1b9b10",
+    "codepage": 0,
+    "sha256": "32b177c21a07ab5eb628d86ea2d3a63e0cc22a6aa6889184bc9e39fa514c2ce4"
+  },
+  {
+    "path": [
+      5,
+      "BATCH1DIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0013_dialog.bin",
+    "bytes": 4232,
+    "rva": "0x1af248",
+    "codepage": 0,
+    "sha256": "4c90f1975697c04d04c148a5554f4ceb9b6e14cc486fb0ebd28b47e403d55adf"
+  },
+  {
+    "path": [
+      5,
+      "BATCH4DIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0014_dialog.bin",
+    "bytes": 3338,
+    "rva": "0x1ac0a8",
+    "codepage": 0,
+    "sha256": "244ed60669638723d0661f4f58dba8f560e8bdf7735de3a13440a31e04564c15"
+  },
+  {
+    "path": [
+      5,
+      "BATCHBOTTLINGINFO",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0015_dialog.bin",
+    "bytes": 5052,
+    "rva": "0x1c78c8",
+    "codepage": 0,
+    "sha256": "75ecf54dc114ee04e35cd8c79b6eb5058e3ec8a0f18c7e7d02688cb595cf9cfb"
+  },
+  {
+    "path": [
+      5,
+      "BATCHCHEMICALDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0016_dialog.bin",
+    "bytes": 4316,
+    "rva": "0x1bc730",
+    "codepage": 0,
+    "sha256": "3f8515719767282e018d1748bf7b3240d52a3987d785fbd9c5ad0a2ac7cd2196"
+  },
+  {
+    "path": [
+      5,
+      "BATCHDETAILMASHGRAPHDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0017_dialog.bin",
+    "bytes": 530,
+    "rva": "0x1bfb00",
+    "codepage": 0,
+    "sha256": "bdc7c5b4b38d2a177208ff8cd7cb0f3de4a9f1144abe11a2b77472ec570b04fd"
+  },
+  {
+    "path": [
+      5,
+      "BATCHEFFDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0018_dialog.bin",
+    "bytes": 3768,
+    "rva": "0x1c96f8",
+    "codepage": 0,
+    "sha256": "2a326f0547f523d3381406a4206b03aa6b990063f6817d5ae3ae145a961ce8c1"
+  },
+  {
+    "path": [
+      5,
+      "BATCHEFFDIALOG1",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0019_dialog.bin",
+    "bytes": 3390,
+    "rva": "0x1ca738",
+    "codepage": 0,
+    "sha256": "ac9006f47d7ac088b7e517d657c6b5bbb57397a952df454642af17abbaa88fe1"
+  },
+  {
+    "path": [
+      5,
+      "BATCHEXTRADIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0020_dialog.bin",
+    "bytes": 2328,
+    "rva": "0x1b7758",
+    "codepage": 0,
+    "sha256": "8399062bf149ab08706698ed0dbb4b32707278e4ea99f718807c7ef80d8d7154"
+  },
+  {
+    "path": [
+      5,
+      "BATCHFORCEDCARBDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0021_dialog.bin",
+    "bytes": 490,
+    "rva": "0x1b8bc0",
+    "codepage": 0,
+    "sha256": "048a54cf086e2ce11706ed944eb6d5e0ea3b314e123ccd3cc33f4bc02a19bbb1"
+  },
+  {
+    "path": [
+      5,
+      "BATCHHYDROMETERDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0022_dialog.bin",
+    "bytes": 1306,
+    "rva": "0x1bc210",
+    "codepage": 0,
+    "sha256": "74729e39f8313af24d6fc655ab6b7cd132e714a3daa58a81ae607f77f3301ea4"
+  },
+  {
+    "path": [
+      5,
+      "BATCHINVENTORY",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0023_dialog.bin",
+    "bytes": 408,
+    "rva": "0x1b9978",
+    "codepage": 0,
+    "sha256": "05c2474278f9926481f8a6aa69ca6c6699ecbdac3d410c2ed91c68917e478039"
+  },
+  {
+    "path": [
+      5,
+      "BATCHMASHGRAPHDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0024_dialog.bin",
+    "bytes": 530,
+    "rva": "0x1bf8e8",
+    "codepage": 0,
+    "sha256": "1e36d96a6e8c36620f59f411fdea00336120dc06df4cf61a0529dd43821eb97c"
+  },
+  {
+    "path": [
+      5,
+      "BATCHNATURALCARBDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0025_dialog.bin",
+    "bytes": 684,
+    "rva": "0x1b8070",
+    "codepage": 0,
+    "sha256": "9724ff3aeb3787fcc907212cba99639183c6e0a72653187578354dae266762bd"
+  },
+  {
+    "path": [
+      5,
+      "BATCHNOTESDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0026_dialog.bin",
+    "bytes": 726,
+    "rva": "0x1b7480",
+    "codepage": 0,
+    "sha256": "28c3ffbb86e0bdb24e0d71aaa2ac9f213f4089cfa62e32060442f6974bf38c54"
+  },
+  {
+    "path": [
+      5,
+      "BATCHPREBOILDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0027_dialog.bin",
+    "bytes": 1880,
+    "rva": "0x1cb478",
+    "codepage": 0,
+    "sha256": "f8b8d87545dfc835830f08b67d6fe15900857c2b5d447f03f05435c8190ec851"
+  },
+  {
+    "path": [
+      5,
+      "BATCHPREPRINTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0028_dialog.bin",
+    "bytes": 2164,
+    "rva": "0x1c0078",
+    "codepage": 0,
+    "sha256": "fb93e04ceb11b1c2deb575f9ba48522331061c62eb7f0e85d9abd38614e6945b"
+  },
+  {
+    "path": [
+      5,
+      "BATCHRECIPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0029_dialog.bin",
+    "bytes": 4368,
+    "rva": "0x1b2de8",
+    "codepage": 0,
+    "sha256": "dd42a1fb7c284d950bf16195d9734fbc235a6287012b37896933f9b55f3d8032"
+  },
+  {
+    "path": [
+      5,
+      "BATCHSTEPMASHDETAIL",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0030_dialog.bin",
+    "bytes": 3298,
+    "rva": "0x1bdec8",
+    "codepage": 0,
+    "sha256": "7798bdc7845ba73b4158f73624fa366e0c1d45a3deea7abe44dcd02f585b83cd"
+  },
+  {
+    "path": [
+      5,
+      "BATCHWATERNEEDSDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0031_dialog.bin",
+    "bytes": 3088,
+    "rva": "0x1ba360",
+    "codepage": 0,
+    "sha256": "0d62948902066af9c0eb6264635eb7ae4cb1f11c0e44257230f32565eb4ca2d7"
+  },
+  {
+    "path": [
+      5,
+      "BATCHWATERTOTALSDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0032_dialog.bin",
+    "bytes": 1720,
+    "rva": "0x1bd810",
+    "codepage": 0,
+    "sha256": "94f8d672b21cecddca33ef5955c6c0f75e93c40409652528275061b55bbe129f"
+  },
+  {
+    "path": [
+      5,
+      "BATCHYEASTHYDROMETERDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0033_dialog.bin",
+    "bytes": 1308,
+    "rva": "0x1c1328",
+    "codepage": 0,
+    "sha256": "cf3f32cacc38544d842839a9a981b3818beeea1ca0e808acd952adb8b8806b57"
+  },
+  {
+    "path": [
+      5,
+      "BATCHYEASTINFO",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0034_dialog.bin",
+    "bytes": 4600,
+    "rva": "0x1b1bf0",
+    "codepage": 0,
+    "sha256": "d5d32e30e6023407d9d43bf04c4fa664ed863c647d3e2871fcc8ac85520ab964"
+  },
+  {
+    "path": [
+      5,
+      "BOILDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0035_dialog.bin",
+    "bytes": 2844,
+    "rva": "0x1c51c8",
+    "codepage": 0,
+    "sha256": "f80f664fce36643218529681ae44a47d093e4eb166ee4bce5397a68283750a7f"
+  },
+  {
+    "path": [
+      5,
+      "CALC_ALCHOHOL",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0036_dialog.bin",
+    "bytes": 1260,
+    "rva": "0x1a2328",
+    "codepage": 0,
+    "sha256": "3da229b591977b4ebc28dff7f7544c69d23d94999544fd94fa20ef1aa3e2358e"
+  },
+  {
+    "path": [
+      5,
+      "CHEMICALDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0037_dialog.bin",
+    "bytes": 4464,
+    "rva": "0x1a3cc8",
+    "codepage": 0,
+    "sha256": "5daac66029f89393f0022acdd4b5b30b79831443d5ff5ec13fdbee16d3a161d3"
+  },
+  {
+    "path": [
+      5,
+      "COMP_PREPRINTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0038_dialog.bin",
+    "bytes": 880,
+    "rva": "0x1c4e58",
+    "codepage": 0,
+    "sha256": "1d553486fbf24a16462ae9ac432eba117dadcb48a6a3dd28386a6587f405ae39"
+  },
+  {
+    "path": [
+      5,
+      "COMP_PREPRINTDIALOG2",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0039_dialog.bin",
+    "bytes": 900,
+    "rva": "0x1c5ce8",
+    "codepage": 0,
+    "sha256": "2b5e21e18b7711fcb4ed25771260b55e44999bffe69a3da61280269e20174dd3"
+  },
+  {
+    "path": [
+      5,
+      "CONFIRMREPLACE",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0040_dialog.bin",
+    "bytes": 636,
+    "rva": "0x1c3c48",
+    "codepage": 0,
+    "sha256": "a10431b6c71cadf03dc6966698c3f07b454368d91f744bca40bf7f5cdd369f82"
+  },
+  {
+    "path": [
+      5,
+      "DATECALC",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0041_dialog.bin",
+    "bytes": 386,
+    "rva": "0x1ca5b0",
+    "codepage": 0,
+    "sha256": "60f19d4ec5b0b29a0046cf255e02c18d2d1def28063552c816eaf3eea05b505d"
+  },
+  {
+    "path": [
+      5,
+      "DILUTIONDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0042_dialog.bin",
+    "bytes": 3134,
+    "rva": "0x1c3ec8",
+    "codepage": 0,
+    "sha256": "27d0566fd3087aa5fa5c1de881891a043f15eddfbf0ed6cb9beacf78d5659918"
+  },
+  {
+    "path": [
+      5,
+      "DOUGHINDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0043_dialog.bin",
+    "bytes": 1554,
+    "rva": "0x1bba10",
+    "codepage": 0,
+    "sha256": "62c5f9bb11f899e34cd140d20918dbaabc89f4f910a515db367a8705b7bdde5c"
+  },
+  {
+    "path": [
+      5,
+      "EXTRAENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0044_dialog.bin",
+    "bytes": 1612,
+    "rva": "0x1ad8d0",
+    "codepage": 0,
+    "sha256": "13bb2e395565c237dcdadf5f83b046369ea6841543dc18980538fca25f79d92c"
+  },
+  {
+    "path": [
+      5,
+      "EXTRAINVENTORY",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0045_dialog.bin",
+    "bytes": 652,
+    "rva": "0x1b93b8",
+    "codepage": 0,
+    "sha256": "dc9f0d0a047ea4a4ee03b5fa7cb550f3bd495c227d5c4e8f83ed76b3643376b4"
+  },
+  {
+    "path": [
+      5,
+      "EXTRAPICKDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0046_dialog.bin",
+    "bytes": 844,
+    "rva": "0x1ae3e0",
+    "codepage": 0,
+    "sha256": "7e788593f171afdf3ad6be05ed330d56ee49f2f7eae9933fb400a1a0653e3c51"
+  },
+  {
+    "path": [
+      5,
+      "EXTRASHORTEDITDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0047_dialog.bin",
+    "bytes": 544,
+    "rva": "0x1af028",
+    "codepage": 0,
+    "sha256": "bc7c9acef7b139a9721750e91557fe26b3b2e9a41b84df06a88729473cdcab47"
+  },
+  {
+    "path": [
+      5,
+      "EXTRATYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0048_dialog.bin",
+    "bytes": 1214,
+    "rva": "0x1adf20",
+    "codepage": 0,
+    "sha256": "346a6266e3292a6adb424da87d00a0c615e44ed405ea8bdc3023862fb334c07f"
+  },
+  {
+    "path": [
+      5,
+      "GRAINLISTDETAIL",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0049_dialog.bin",
+    "bytes": 1226,
+    "rva": "0x1c1d18",
+    "codepage": 0,
+    "sha256": "3c8546c432d4006c5cf733a16216c39e7cde5f1961646e68ec5ee5478d836064"
+  },
+  {
+    "path": [
+      5,
+      "HOPCHOOSEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0050_dialog.bin",
+    "bytes": 762,
+    "rva": "0x1a90f0",
+    "codepage": 0,
+    "sha256": "abf3e74dacc3768ad47ffac6b4bc815314b811640674121276f4077a5ac4e97e"
+  },
+  {
+    "path": [
+      5,
+      "HOPFORMULATYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0051_dialog.bin",
+    "bytes": 898,
+    "rva": "0x1ad498",
+    "codepage": 0,
+    "sha256": "31029ccb06a07712811df1f5f90034713bd1d992b7fbb59afc318debe527b07c"
+  },
+  {
+    "path": [
+      5,
+      "HOPIBUFROMWIEGHTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0052_dialog.bin",
+    "bytes": 2520,
+    "rva": "0x1a93f0",
+    "codepage": 0,
+    "sha256": "d4a14d80eddc09906874d8bd183a65fe5b556b9846aee299b9704879fff9f881"
+  },
+  {
+    "path": [
+      5,
+      "HOPIBUFROMWIEGHTDIALOG1",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0053_dialog.bin",
+    "bytes": 2304,
+    "rva": "0x1c6ab0",
+    "codepage": 0,
+    "sha256": "9d00b6fc1d8ce773a0588ce40adbe77c106151c3b49c74d2ea0dbcd27c53c0e0"
+  },
+  {
+    "path": [
+      5,
+      "HOPINVENTORY",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0054_dialog.bin",
+    "bytes": 766,
+    "rva": "0x1b90b8",
+    "codepage": 0,
+    "sha256": "a1350c41e367804b10c785f9069b0361a800fe46ab986ca5e0136e115c519820"
+  },
+  {
+    "path": [
+      5,
+      "HOPSHORTEDITDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0055_dialog.bin",
+    "bytes": 1146,
+    "rva": "0x1ab6e8",
+    "codepage": 0,
+    "sha256": "6e737e67192581cac4ef7320f19a060e0c9d65549a8d4e513db0c1ace70d5205"
+  },
+  {
+    "path": [
+      5,
+      "HOPSHORTEDITDIALOG1",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0056_dialog.bin",
+    "bytes": 1298,
+    "rva": "0x1c73b0",
+    "codepage": 0,
+    "sha256": "d6d453bd331ee249228c6bb11251863498ff19b6383f236ce31d2214dc9d4cd8"
+  },
+  {
+    "path": [
+      5,
+      "HOPSHORTTIMEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0057_dialog.bin",
+    "bytes": 1760,
+    "rva": "0x1acdb8",
+    "codepage": 0,
+    "sha256": "77c992b32f8a147ba43f32647267ae21c20e334b48092f22b6ae53147b43666c"
+  },
+  {
+    "path": [
+      5,
+      "HOPTYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0058_dialog.bin",
+    "bytes": 1134,
+    "rva": "0x1a5fc8",
+    "codepage": 0,
+    "sha256": "662356aef340b0acb036c4f0a70b47b2ae2d40ca479e7dfbfdea1d3d8a3a93fa"
+  },
+  {
+    "path": [
+      5,
+      "HOPTYPEENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0059_dialog.bin",
+    "bytes": 2092,
+    "rva": "0x1a6438",
+    "codepage": 0,
+    "sha256": "e31ab5d08985156c794a1a05d20603b03041be2132556e331af524930a6065dc"
+  },
+  {
+    "path": [
+      5,
+      "HYDROMETERDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0060_dialog.bin",
+    "bytes": 1262,
+    "rva": "0x1b9e70",
+    "codepage": 0,
+    "sha256": "b8a9586eabdd692cf1acb328e3865a0043e35d128d024376ce37f0670e3c99af"
+  },
+  {
+    "path": [
+      5,
+      "MALTCHOOSEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0061_dialog.bin",
+    "bytes": 846,
+    "rva": "0x1a9dc8",
+    "codepage": 0,
+    "sha256": "1fca33bef5bbd7d6941f284fab5e0a403847d59cb9cbad57af1d57c1cffd0205"
+  },
+  {
+    "path": [
+      5,
+      "MALTCOARSEGRIND",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0062_dialog.bin",
+    "bytes": 850,
+    "rva": "0x1c6310",
+    "codepage": 0,
+    "sha256": "9ec4077a9166fb0be29be443a501f2527d18dbd6e1b1a6b055aea5d38cb50e6c"
+  },
+  {
+    "path": [
+      5,
+      "MALTFINEGRIND",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0063_dialog.bin",
+    "bytes": 1094,
+    "rva": "0x1c6668",
+    "codepage": 0,
+    "sha256": "31b461106cea0e1ae0adc144a15f32e399a9eb4b59fd8540efc381b5b15d5b84"
+  },
+  {
+    "path": [
+      5,
+      "MALTINVENTORY",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0064_dialog.bin",
+    "bytes": 770,
+    "rva": "0x1b8db0",
+    "codepage": 0,
+    "sha256": "cfaf6a678befa0e85e7bfac00be5f205527f65b076faade8986d274558a9f1af"
+  },
+  {
+    "path": [
+      5,
+      "MALTSHORTEDITDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0065_dialog.bin",
+    "bytes": 738,
+    "rva": "0x1ab400",
+    "codepage": 0,
+    "sha256": "7e8d081c478b72c96c2a8b7d7b3f1e4393151f7982842aa3e4a3ea079192a11e"
+  },
+  {
+    "path": [
+      5,
+      "MALTSTYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0066_dialog.bin",
+    "bytes": 1202,
+    "rva": "0x1a6c68",
+    "codepage": 0,
+    "sha256": "17fd9d2be4eb0f4f95c9aec9ebcc58cbb7710087f67bef9728bd28656ef06c13"
+  },
+  {
+    "path": [
+      5,
+      "MALTTYPEENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0067_dialog.bin",
+    "bytes": 1922,
+    "rva": "0x1a7120",
+    "codepage": 0,
+    "sha256": "da81d9b01a9a06e7400db926149705f9742023df4c07f27a859602718eca19f2"
+  },
+  {
+    "path": [
+      5,
+      "MASHENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0068_dialog.bin",
+    "bytes": 2358,
+    "rva": "0x1b02d0",
+    "codepage": 0,
+    "sha256": "09006f7fc60f5c5a02b6569a2398a769e6d2eb66b6da03f82f8f81e9c6df5cbd"
+  },
+  {
+    "path": [
+      5,
+      "MASHENTRYDIALOG1",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0069_dialog.bin",
+    "bytes": 4072,
+    "rva": "0x1b0c08",
+    "codepage": 0,
+    "sha256": "42bb251a66d8fa0842dcb2c3aafd13916aa69e0519f66c2e08417df448742274"
+  },
+  {
+    "path": [
+      5,
+      "MASHGRAPHDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0070_dialog.bin",
+    "bytes": 530,
+    "rva": "0x1bf6d0",
+    "codepage": 0,
+    "sha256": "bdc7c5b4b38d2a177208ff8cd7cb0f3de4a9f1144abe11a2b77472ec570b04fd"
+  },
+  {
+    "path": [
+      5,
+      "METRICDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0071_dialog.bin",
+    "bytes": 4242,
+    "rva": "0x1a2c30",
+    "codepage": 0,
+    "sha256": "e66ebda1aaac7c94fb518124369353ed7de09ded5965b4a96479ba2ea0b67bc0"
+  },
+  {
+    "path": [
+      5,
+      "NATURALCARBCALCULATE",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0072_dialog.bin",
+    "bytes": 2206,
+    "rva": "0x1b8320",
+    "codepage": 0,
+    "sha256": "ec0ce307bcb65bf442eb1782bb4c570a2899711fac654cb0c00376dc3dda785b"
+  },
+  {
+    "path": [
+      5,
+      "PREBOILDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0073_dialog.bin",
+    "bytes": 1226,
+    "rva": "0x1c1848",
+    "codepage": 0,
+    "sha256": "0ea11ebf6737fdc93782b9f314ab26275a567993146adfc8bb82a55bc2401159"
+  },
+  {
+    "path": [
+      5,
+      "RECIPE4DIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0074_dialog.bin",
+    "bytes": 3302,
+    "rva": "0x1b6798",
+    "codepage": 0,
+    "sha256": "42e7f107b464d813c4faac17051d7666b8023f5f6446a2331f1a2fdc5a01abc7"
+  },
+  {
+    "path": [
+      5,
+      "RECIPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0075_dialog.bin",
+    "bytes": 4326,
+    "rva": "0x1aa118",
+    "codepage": 0,
+    "sha256": "db0ece29e57ab9dc773e91d94886118301208184e7224af0a458ef1239f3dba9"
+  },
+  {
+    "path": [
+      5,
+      "RECIPEEXTRADIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0076_dialog.bin",
+    "bytes": 2292,
+    "rva": "0x1ae730",
+    "codepage": 0,
+    "sha256": "12fb2dbad195979a6ba3b5af788690f59e66df83e17681e35a8fb312829a9e31"
+  },
+  {
+    "path": [
+      5,
+      "RECIPEPREPRINTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0077_dialog.bin",
+    "bytes": 1478,
+    "rva": "0x1c08f0",
+    "codepage": 0,
+    "sha256": "f888bf94116b523eaa7a8ccfdbc7e8cc16cab21ee568bf093f6bbfbc80d63a7c"
+  },
+  {
+    "path": [
+      5,
+      "RECIPESTEPMASHDETAIL",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0078_dialog.bin",
+    "bytes": 2846,
+    "rva": "0x1bebb0",
+    "codepage": 0,
+    "sha256": "62686bd205570b5fc5d2769d13201668497c5204fdb0002fcbfc6b02b206fcd7"
+  },
+  {
+    "path": [
+      5,
+      "REFERENCEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0079_dialog.bin",
+    "bytes": 176,
+    "rva": "0x1ad820",
+    "codepage": 0,
+    "sha256": "57ed34ab1b01066863ae3a8beb10cb15b7d52394e73a74f95ceac00c50719ca3"
+  },
+  {
+    "path": [
+      5,
+      "STEPMASHDETAIL",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0080_dialog.bin",
+    "bytes": 2718,
+    "rva": "0x1baf70",
+    "codepage": 0,
+    "sha256": "6ce5d718de03d68baae594f1818422fbd2ffa984a9aec98083216c974551c279"
+  },
+  {
+    "path": [
+      5,
+      "STEPNAMEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0081_dialog.bin",
+    "bytes": 488,
+    "rva": "0x1bc028",
+    "codepage": 0,
+    "sha256": "27e91b8751d39749f6fed5a770441c4a03835ab534cb7bf04066caeb9f550d5e"
+  },
+  {
+    "path": [
+      5,
+      "STYLEENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0082_dialog.bin",
+    "bytes": 2372,
+    "rva": "0x1a8498",
+    "codepage": 0,
+    "sha256": "6c167dc48b8f7af2435d2b1a5b9b3535cfd9b265187452e40934907ab4f8ea33"
+  },
+  {
+    "path": [
+      5,
+      "STYLEPICKDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0083_dialog.bin",
+    "bytes": 508,
+    "rva": "0x1ab200",
+    "codepage": 0,
+    "sha256": "9401f9853db30ba88e1c7ee51a5505081f6b4bfebf503805cc3acdb2ca658a76"
+  },
+  {
+    "path": [
+      5,
+      "STYLETYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0084_dialog.bin",
+    "bytes": 782,
+    "rva": "0x1a8de0",
+    "codepage": 0,
+    "sha256": "a95d1d205f88c23084c9c98f81d45c3b951aeac512b02ec72520010a2dc0af98"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMCOLORDEFAULTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0085_dialog.bin",
+    "bytes": 2256,
+    "rva": "0x1b5ec8",
+    "codepage": 0,
+    "sha256": "62054bf98b9b360476227f361dd6369a3e1606ea03547d8506d44332bdc6042b"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMCOMPDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0086_dialog.bin",
+    "bytes": 846,
+    "rva": "0x1c4b08",
+    "codepage": 0,
+    "sha256": "d675268f97867b2127676ba06b0c9526290db047b0e3e81235021658c248fd90"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMDEFAULTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0087_dialog.bin",
+    "bytes": 1438,
+    "rva": "0x1b5928",
+    "codepage": 0,
+    "sha256": "54162c74b8bf69a0ed316cfebe1cf5888969995f46a3466155943879d8f876cc"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMHOPDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0088_dialog.bin",
+    "bytes": 2122,
+    "rva": "0x1c21e8",
+    "codepage": 0,
+    "sha256": "9149781164adc7fc519c348c2581515c22b0110a50e0b484838ae4eced94d153"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMMASHDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0089_dialog.bin",
+    "bytes": 2244,
+    "rva": "0x1c3380",
+    "codepage": 0,
+    "sha256": "88330a53ce3fc30b4dea3adb0f893af114f9da49b335cddc9de8d4efd31aa230"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMMEASUREDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0090_dialog.bin",
+    "bytes": 2374,
+    "rva": "0x1c2a38",
+    "codepage": 0,
+    "sha256": "438150f7cbdbf1430faed42d02d4b60d663983738c1a7c734cf8821c95fe56cb"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMPREPRINTDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0091_dialog.bin",
+    "bytes": 830,
+    "rva": "0x1c0eb8",
+    "codepage": 0,
+    "sha256": "04adb4d15861b38114101b1a37f6b25c8995869744301a5738b2afa24507fc25"
+  },
+  {
+    "path": [
+      5,
+      "SYSTEMTINSETHDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0092_dialog.bin",
+    "bytes": 300,
+    "rva": "0x1c11f8",
+    "codepage": 0,
+    "sha256": "463dba12686ce0ce01bd20ba0fb45bd791fde372c6d8491985f95e6d7c4d3219"
+  },
+  {
+    "path": [
+      5,
+      "TIMELINEENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0093_dialog.bin",
+    "bytes": 260,
+    "rva": "0x1bff70",
+    "codepage": 0,
+    "sha256": "a59343bec8328a712a1711934bd4c5d5ec68092cd0c44e5a724696b6bd5a4202"
+  },
+  {
+    "path": [
+      5,
+      "TIMESHEETDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0094_dialog.bin",
+    "bytes": 594,
+    "rva": "0x1bfd18",
+    "codepage": 0,
+    "sha256": "9da1a0b6c134949e52f2e60448a5b4898cddfb0f211c709c69db1feba38d32cf"
+  },
+  {
+    "path": [
+      5,
+      "USERBOTTLEDATEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0095_dialog.bin",
+    "bytes": 268,
+    "rva": "0x1c6148",
+    "codepage": 0,
+    "sha256": "e084977e64b7aaee63fd9d2dc69ac834835e5600d16551951a7cad7aa2e8dfa0"
+  },
+  {
+    "path": [
+      5,
+      "USERDATEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0096_dialog.bin",
+    "bytes": 212,
+    "rva": "0x1c6070",
+    "codepage": 0,
+    "sha256": "8cfd89d3d1a91e9e004a84cf9ac1a8f0232924eb7c3057029be85434ed2339cb"
+  },
+  {
+    "path": [
+      5,
+      "WATERCALCDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0097_dialog.bin",
+    "bytes": 1042,
+    "rva": "0x1a2818",
+    "codepage": 0,
+    "sha256": "0edc887e63b2f2dfcfc7f40dbc65958afbca40b604d3f12ba6f79c8c707ed725"
+  },
+  {
+    "path": [
+      5,
+      "WATERCALCDIALOG2",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0098_dialog.bin",
+    "bytes": 2104,
+    "rva": "0x1b3ef8",
+    "codepage": 0,
+    "sha256": "cf5c58979ada80710541d9508498cb27ee4eca57ae293fb526c148737aec98a3"
+  },
+  {
+    "path": [
+      5,
+      "WATERCALCDIALOG3",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0099_dialog.bin",
+    "bytes": 1246,
+    "rva": "0x1b4730",
+    "codepage": 0,
+    "sha256": "5bbb4833b597e9c38790a2ce384d166c4d3aa1207c25e541f9ce3fc1568d721f"
+  },
+  {
+    "path": [
+      5,
+      "WATERGRAPHDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0100_dialog.bin",
+    "bytes": 184,
+    "rva": "0x1c6258",
+    "codepage": 0,
+    "sha256": "51d512edd499b408df76ad31c8cc877f5bac8d8593d305193d002b82b9b8f8f2"
+  },
+  {
+    "path": [
+      5,
+      "WATERNEEDSDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0101_dialog.bin",
+    "bytes": 3348,
+    "rva": "0x1b4c10",
+    "codepage": 0,
+    "sha256": "db7b1c67a20b80cb660083d57d65c0547f29223031b80d8915b3242eec5a743c"
+  },
+  {
+    "path": [
+      5,
+      "WATERPICKDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0102_dialog.bin",
+    "bytes": 524,
+    "rva": "0x1abb68",
+    "codepage": 0,
+    "sha256": "9a56ca07f88409e858ce05ef7f3591f55cdb3add24ca904608213feab8ee8038"
+  },
+  {
+    "path": [
+      5,
+      "WATERTOTALSDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0103_dialog.bin",
+    "bytes": 1892,
+    "rva": "0x1a5860",
+    "codepage": 0,
+    "sha256": "ef1c9085ff196ce4d5a2fc4b4460da3670c16e5d3339b2c0868c898cf3b04df7"
+  },
+  {
+    "path": [
+      5,
+      "WATERTYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0104_dialog.bin",
+    "bytes": 842,
+    "rva": "0x1a4e38",
+    "codepage": 0,
+    "sha256": "7517e1745696a4269f93781d5923ae732fa2be9fb9bea8103e27a57c6712b09e"
+  },
+  {
+    "path": [
+      5,
+      "WATERTYPEENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0105_dialog.bin",
+    "bytes": 1746,
+    "rva": "0x1a5188",
+    "codepage": 0,
+    "sha256": "727e436efddb5d6018f9841605e6c8276182a3ded0a861f5194d39818258e535"
+  },
+  {
+    "path": [
+      5,
+      "WATER_CACO3",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0106_dialog.bin",
+    "bytes": 504,
+    "rva": "0x1c8c88",
+    "codepage": 0,
+    "sha256": "367f513e3d03f40cb23726ccb2629abf1babc63378e0d8313250355c87dfdb31"
+  },
+  {
+    "path": [
+      5,
+      "WATER_CACO4",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0107_dialog.bin",
+    "bytes": 1352,
+    "rva": "0x1c91b0",
+    "codepage": 0,
+    "sha256": "f709ea4905a3754a94d390e44d568efa358fbd8899047dd41d13524c7a979688"
+  },
+  {
+    "path": [
+      5,
+      "WATER_CAHARD",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0108_dialog.bin",
+    "bytes": 404,
+    "rva": "0x1c8e80",
+    "codepage": 0,
+    "sha256": "993c8be26614d74fc6a7972a83148da550c70e4b958bf149be89f9c45ece831f"
+  },
+  {
+    "path": [
+      5,
+      "WATER_MGHARD",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0109_dialog.bin",
+    "bytes": 404,
+    "rva": "0x1c9018",
+    "codepage": 0,
+    "sha256": "36ba815ef2a62d0543ea1343913908eee0f63b91dcf61f6497423d981fe3f109"
+  },
+  {
+    "path": [
+      5,
+      "YEASTINVENTORY",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0110_dialog.bin",
+    "bytes": 812,
+    "rva": "0x1b9648",
+    "codepage": 0,
+    "sha256": "8486472ed29ae768c9588b26131022c92ecc8fac8a12123ae36ce48907254c35"
+  },
+  {
+    "path": [
+      5,
+      "YEASTPICKDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0111_dialog.bin",
+    "bytes": 812,
+    "rva": "0x1abd78",
+    "codepage": 0,
+    "sha256": "ee8933efdc7c26345a5dcc079bc8c42428f1dc149bef9c1123cc40b7944c0586"
+  },
+  {
+    "path": [
+      5,
+      "YEASTTYPEDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0112_dialog.bin",
+    "bytes": 1182,
+    "rva": "0x1a78a8",
+    "codepage": 0,
+    "sha256": "8242e384c5088937540bf4b4bbd1644b58d2b5457f37bd0f17f744c4ba958587"
+  },
+  {
+    "path": [
+      5,
+      "YEASTTYPEENTRYDIALOG",
+      1033
+    ],
+    "type": "dialog",
+    "file": "0113_dialog.bin",
+    "bytes": 1866,
+    "rva": "0x1a7d48",
+    "codepage": 0,
+    "sha256": "7fe01e427502bb33403e2328d5e2bc96893ddefadfe679351331807d8591dc84"
+  },
+  {
+    "path": [
+      14,
+      "GENICON",
+      1033
+    ],
+    "type": "icon_group",
+    "file": "0114_icon_group.bin",
+    "bytes": 48,
+    "rva": "0x1cd608",
+    "codepage": 0,
+    "sha256": "04f9deddeda00fce1349938df50735a5e560181c523cdacbc25d638d0f8f73a0"
+  },
+  {
+    "path": [
+      14,
+      "SHOW_ICON",
+      1033
+    ],
+    "type": "icon_group",
+    "file": "0115_icon_group.bin",
+    "bytes": 20,
+    "rva": "0x1cd920",
+    "codepage": 0,
+    "sha256": "437eefb07f479ab5d002a5515ae0c3217542f162eae067c3107abf7fca02ad36"
+  },
+  {
+    "path": [
+      16,
+      1,
+      1033
+    ],
+    "type": "version",
+    "file": "0116_version.bin",
+    "bytes": 1160,
+    "rva": "0x1cf208",
+    "codepage": 0,
+    "sha256": "0bf788ee7d061046476cdf49932f94e49c3bfbd96b3ea1ce14ff06a93e2e68d2"
+  }
+]

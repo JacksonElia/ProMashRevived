@@ -1,0 +1,13 @@
+2026-10-10 00:52:57 INFO  ExportProMash.java> EXPORT: 100 functions; 99 decompiled; 1 failed  
+2026-10-10 00:53:10 INFO  ExportProMash.java> EXPORT: 200 functions; 199 decompiled; 1 failed  
+2026-10-10 00:54:19 INFO  ExportProMash.java> EXPORT: 300 functions; 294 decompiled; 6 failed  
+2026-10-10 00:55:26 INFO  ExportProMash.java> EXPORT: 400 functions; 392 decompiled; 8 failed  
+2026-10-10 00:58:22 INFO  ExportProMash.java> EXPORT: 500 functions; 487 decompiled; 13 failed  
+2026-10-10 00:58:26 INFO  ExportProMash.java> EXPORT: 600 functions; 587 decompiled; 13 failed  
+2026-10-10 00:58:38 INFO  ExportProMash.java> EXPORT: 700 functions; 687 decompiled; 13 failed  
+2026-10-10 00:58:51 INFO  ExportProMash.java> EXPORT: 800 functions; 784 decompiled; 16 failed  
+2026-10-10 00:59:23 INFO  ExportProMash.java> EXPORT: 900 functions; 882 decompiled; 18 failed  
+2026-10-10 00:59:25 INFO  ExportProMash.java> EXPORT: 1000 functions; 981 decompiled; 19 failed  
+2026-10-10 00:59:26 INFO  ExportProMash.java> EXPORT: 1100 functions; 1081 decompiled; 19 failed  
+2026-10-10 00:59:28 INFO  ExportProMash.java> EXPORT COMPLETE: 1157 decompiled; 19 failed; 2506 strings  
+2026-10-10 01:01:01 INFO  ExportProMashSupport.java> SUPPORT EXPORT COMPLETE: 441 thunk entries; 19 assembly fallbacks  

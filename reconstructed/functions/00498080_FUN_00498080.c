@@ -1,0 +1,76 @@
+/* Address: 00498080; Ghidra reconstructed reference code. */
+
+void __cdecl FUN_00498080(HWND param_1,int param_2,int param_3)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  char *pcVar5;
+  char *pcVar6;
+  char *pcVar7;
+  char local_208 [256];
+  char local_108 [260];
+  
+  FUN_004e1bce(local_108,(byte *)s__s__s_00503db8);
+  if (*(float *)(param_3 + 0x1fd) <= 0.0) {
+    if (DAT_00517c95 == '\0') {
+      thunk_FUN_004827c0(*(float *)(param_3 + 0xab));
+      thunk_FUN_004828a0(*(float *)(param_3 + 0xa7));
+      pcVar5 = s__7_3f__5_0f____00505ec0;
+    }
+    else {
+      thunk_FUN_004827c0(*(float *)(param_3 + 0xab));
+      thunk_FUN_004828a0(*(float *)(param_3 + 0xa7));
+      pcVar5 = s__7_2f__5_0f____00505ea8;
+    }
+    FUN_004e1bce(local_208,(byte *)pcVar5);
+  }
+  else if (DAT_00517c95 == '\0') {
+    thunk_FUN_004827c0(*(float *)(param_3 + 0xab));
+    thunk_FUN_004828a0(*(float *)(param_3 + 0xa7));
+    FUN_004e1bce(local_208,(byte *)s__7_3f__5_0f__7_2f_00505ef0);
+  }
+  else {
+    thunk_FUN_004827c0(*(float *)(param_3 + 0xab));
+    thunk_FUN_004828a0(*(float *)(param_3 + 0xa7));
+    FUN_004e1bce(local_208,(byte *)s__7_2f__5_0f__7_2f_00505ed8);
+  }
+  uVar2 = 0xffffffff;
+  pcVar5 = local_208;
+  do {
+    pcVar7 = pcVar5;
+    if (uVar2 == 0) break;
+    uVar2 = uVar2 - 1;
+    pcVar7 = pcVar5 + 1;
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar7;
+  } while (cVar1 != '\0');
+  uVar2 = ~uVar2;
+  iVar3 = -1;
+  pcVar5 = local_108;
+  do {
+    pcVar6 = pcVar5;
+    if (iVar3 == 0) break;
+    iVar3 = iVar3 + -1;
+    pcVar6 = pcVar5 + 1;
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar6;
+  } while (cVar1 != '\0');
+  pcVar5 = pcVar7 + -uVar2;
+  pcVar7 = pcVar6 + -1;
+  for (uVar4 = uVar2 >> 2; uVar4 != 0; uVar4 = uVar4 - 1) {
+    *(undefined4 *)pcVar7 = *(undefined4 *)pcVar5;
+    pcVar5 = pcVar5 + 4;
+    pcVar7 = pcVar7 + 4;
+  }
+  for (uVar2 = uVar2 & 3; uVar2 != 0; uVar2 = uVar2 - 1) {
+    *pcVar7 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+    pcVar7 = pcVar7 + 1;
+  }
+  SendDlgItemMessageA(param_1,param_2,0x180,0,(LPARAM)local_108);
+  return;
+}
+

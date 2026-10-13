@@ -1,0 +1,1859 @@
+{
+  "Recipes and brewing sessions": {
+    "00402770": [
+      "This Evalulation version of ProMash will only allow you to create/save/modify 9 brewing sessions.\n\nYou currently have %d remaining sessions to create/save/modify before expiration.\n\nAre you sure you want to save this brewing session?\n"
+    ],
+    "00402a40": [
+      "Some ingredients were not found or there is not enough in stock to complete the session.\n\nDo you want to wait until you have a chance to update inventories before finalizing this brewing session?"
+    ],
+    "004a5f20": [
+      "RECIPEMASHENTRYCLASS",
+      "RECIPEEXTRACLASS",
+      "RECIPEYEASTCLASS",
+      "BATCHRECIPEDIALOGCLASS",
+      "RECIPE_MENU",
+      "RECIPE2CLASS"
+    ],
+    "00405b90": [
+      "Hop MBU's                      Origin          In Recipe     In Stock      Needed\n",
+      "Hop HBU's                      Origin          In Recipe     In Stock      Needed\n",
+      "Yeast                          Recipe  In Stock  Needed\n",
+      "Extras                         Recipe  In Stock  Needed\n",
+      "Hop                            Origin          Recipe kg     kg In Stock    kg Needed\n",
+      "Hop                            Origin          Recipe g      g In Stock     g Needed\n",
+      "Hop                            Origin          Recipe Lbs   Lbs In Stock  Lbs Needed\n",
+      "Hop                            Origin          Recipe Oz     Oz In Stock   Oz Needed\n",
+      "Grain/Malt/Extract/Sugar       Origin          Recipe Kg     Kg In Stock   Kg Needed\n",
+      "Grain/Malt/Extract/Sugar       Origin          Recipe Lbs    Lbs In Stock  Lbs Needed\n",
+      "With the recipe efficiency setting, you should have achieved:\n\n",
+      "Recipe Efficiency Setting: %0.0f %c\n\n\n",
+      "You will need %0.2f hectoliters of water for the complete brewing session.\n",
+      "You will need %0.2f liters of water for the complete brewing session.\n",
+      "You will need %0.2f barrels of water for the complete brewing session.\n",
+      "You will need %0.2f gallons of water for the complete brewing session.\n",
+      "Water Needed For Brewing Session\n",
+      "Recipe Specifics\n",
+      "ProMash Brewing Session - Recipe Details Printout\n",
+      "Recipe:       %s\n\n",
+      "ProMash Brewing Session Printout\n"
+    ],
+    "004b4cd0": [
+      "Recipe Specifics\n",
+      "Recipe : %s\n\n",
+      "ProMash Brewing Session - Recipe Details Printout\n\n",
+      "ProMash Recipe Printout\n\n"
+    ],
+    "004204c0": [
+      "Recipe Specifics\n",
+      "Recipe Name:  %s\n"
+    ],
+    "004b73e0": [
+      "Recipe Specifics\n",
+      "Recipe Name:  %s\n"
+    ],
+    "0040f0a0": [
+      "ProMash Brewing Session Printout",
+      "ProMash Brewing Session Printout",
+      "ProMash Brewing Session Printout",
+      "Recipe Awards",
+      "Recipe Notes",
+      "Hop MBU's\tIn Recipe\tIn Stock\tNeeded",
+      "Hop HBU's\tIn Recipe\tIn Stock\tNeeded",
+      "Yeast\tRecipe\tIn Stock\tNeeded",
+      "Extras\tRecipe\tIn Stock\tNeeded",
+      "Hop\tRecipe kg\tkg In Stock\tkg Needed",
+      "Hop\tRecipe Gr\tGr In Stock\tGr Needed",
+      "Hop\tRecipe Lbs\tLbs In Stock\tLbs Needed",
+      "Hop\tRecipe Oz\tOz In Stock\tOz Needed",
+      "Grain/Malt/Extract/Sugar\tRecipe kg\tkg In Stock\tkg Needed",
+      "Grain/Malt/Extract/Sugar\tRecipe Lbs\tLbs In Stock\tLbs Needed",
+      "With the recipe efficiency setting, you should have achieved:",
+      "Recipe Efficiency Setting:\t%0.0f %c",
+      "You will need %0.2f hectoliters of water for the complete brewing session.",
+      "You will need %0.2f liters of water for the complete brewing session.",
+      "You will need %0.2f barrels of water for the complete brewing session.",
+      "You will need %0.2f gallons of water for the complete brewing session.",
+      "Water Needed For Brewing Session",
+      "Recipe Water Profile",
+      "Recipe Specifics",
+      "Recipe:\t%s",
+      "A ProMash Brewing Session Printout"
+    ],
+    "0041d640": [
+      "Hop MBU's\tIn Recipe\tIn Stock\tNeeded",
+      "Hop HBU's\tIn Recipe\tIn Stock\tNeeded",
+      "Yeast\tRecipe\tIn Stock\tNeeded",
+      "Extras\tRecipe\tIn Stock\tNeeded",
+      "Hop\tRecipe kg\tkg In Stock\tkg Needed",
+      "Hop\tRecipe Lbs\tLbs In Stock\tLbs Needed",
+      "Hop\tRecipe Oz\tOz In Stock\tOz Needed",
+      "Grain/Malt/Extract/Sugar\tRecipe kg\tkg In Stock\tkg Needed",
+      "Grain/Malt/Extract/Sugar\tRecipe Lbs\tLbs In Stock\tLbs Needed",
+      "Recipe:\t%s",
+      "Hop\tRecipe g\tg In Stock\tg Needed",
+      "ProMash Inventory Analysis For Brewing Session"
+    ],
+    "0042aa90": [
+      "Hop MBU's\tIn Recipe\tIn Stock\tNeeded",
+      "Hop HBU's\tIn Recipe\tIn Stock\tNeeded",
+      "Yeast\tRecipe\tIn Stock\tNeeded",
+      "Extras\tRecipe\tIn Stock\tNeeded",
+      "Hops\tRecipe kg\tkg In Stock\tkg Needed",
+      "Hops\tRecipe g\tg In Stock\tg Needed",
+      "Hops\tRecipe Lbs\tLbs In Stock\tLbs Needed",
+      "Hops\tRecipe Oz\tOz In Stock\tOz Needed",
+      "Grain/Malt\tRecipe kg\tkg In Stock\tkg Needed",
+      "Grain/Malt\tRecipe Lbs\tLbs In Stock\tLbs Needed",
+      "Inventory Analysis For Brewing Session"
+    ],
+    "0041f440": [
+      "With the recipe efficiency setting, you should have achieved:",
+      "Recipe Efficiency Setting:\t%0.0f %c",
+      "Recipe:\t%s",
+      "ProMash Brewing Session - Mash Efficiency Details Printout"
+    ],
+    "00465c20": [
+      "You will need %0.2f hectoliters of water for the complete brewing session.",
+      "You will need %0.2f liters of water for the complete brewing session.",
+      "You will need %0.2f barrels of water for the complete brewing session.",
+      "You will need %0.2f gallons of water for the complete brewing session.",
+      "Water Needed For Brewing Session Printout",
+      "ProMash Brewing Session"
+    ],
+    "00465130": [
+      "You will need %0.2f hectoliters of water for the complete brewing session.",
+      "You will need %0.2f liters of water for the complete brewing session.",
+      "You will need %0.2f barrels of water for the complete brewing session.",
+      "You will need %0.2f gallons of water for the complete brewing session."
+    ],
+    "004b99a0": [
+      "Recipe Water Profile",
+      "Recipe Specifics",
+      "Recipe Name:\t%s"
+    ],
+    "004242d0": [
+      "Recipe Water Profile",
+      "Recipe Specifics",
+      "Recipe Name:\t%s"
+    ],
+    "004bc940": [
+      "Recipe Specifics",
+      "ProMash Recipe Formulation",
+      "ProMash Recipe Formulation Printout",
+      "A ProMash Recipe Printout",
+      "ProMash Brewing Session - Recipe Details Printout",
+      "ProMash Brewing Session - Recipe Details Printout",
+      "ProMash Recipe Printout",
+      "We're sorry, recipe printing is not enabled in the ProMash Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com.",
+      "RECIPEPREPRINTDIALOG"
+    ],
+    "00437c40": [
+      "Recipe:\t%s"
+    ],
+    "0041a810": [
+      "Recipe:\t%s",
+      "ProMash Brewing Session - Fermentation Details"
+    ],
+    "004ab800": [
+      "Recipe:\t%s"
+    ],
+    "0041c210": [
+      "Recipe:\t%s",
+      "ProMash Brewing Session - Bottling Details Printout"
+    ],
+    "0041d2a0": [
+      "Recipe:\t%s",
+      "ProMash Brewing Session - Additional Notes"
+    ],
+    "0041b020": [
+      "Recipe       :\t%s",
+      "ProMash Recipe - Mash Details Printout",
+      "ProMash Brewing Session - Mash Details Printout"
+    ],
+    "004b95c0": [
+      "Recipe Name:  %s\n\n"
+    ],
+    "00423f30": [
+      "Recipe Name:  %s\n\n"
+    ],
+    "004bc010": [
+      "Recipe Name:\t%s",
+      "Recipe Name:\t%s"
+    ],
+    "004287d0": [
+      "Recipe Name:\t%s",
+      "Recipe Name:\t%s\tRecipe Name:\t%s\tRecipe Name:\t%s"
+    ],
+    "00439630": [
+      "This Evalulation version of ProMash will only allow you to create/save/modify 3 recipes.\n\nYou currently have %d remaining recipes to create/save/modify before expiration.\n\nAre you sure you want to save this recipe?\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n"
+    ],
+    "004c3390": [
+      "This Evalulation version of ProMash will only allow you to create/save/modify 3 recipes.\n\nYou currently have %d remaining recipes to create/save/modify before expiration.\n\nAre you sure you want to save this recipe?\n"
+    ],
+    "004c3790": [
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "The current recipe has been modified!\nDo you want to save the changes?",
+      "The current recipe has been modified!\nDo you want to save the changes?",
+      "The current recipe has been modified!\nDo you want to save the changes?",
+      "RECIPE4DIALOG",
+      "RECIPESTEPMASHDETAIL",
+      "RECIPEEXTRADIALOG"
+    ],
+    "0043d2d0": [
+      "Really save these settings as the brewing session print defaults?"
+    ],
+    "0043eea0": [
+      "The current recipe has been modified!\nDo you want to save the changes?",
+      "The current recipe has been modified!\nDo you want to save the changes?",
+      "This Brewing Session has already been finalized!\n\nYou may only finalize a brewing session 1 time...",
+      "Do you really want to finalize inventory amounts at this time?\n\nThis will subtract the brewing session ingredient amounts from your current\ningredients database(s).",
+      "BATCHRECIPEDIALOG",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n"
+    ],
+    "00459190": [
+      "Recipe File (*.rec)%c*.rec%c%c%c"
+    ],
+    "00458fb0": [
+      "Recipe File (*.rec)%c*.rec%c%c%c"
+    ],
+    "00459500": [
+      "Brew File (*.brw)%c*.brw%c%c%c"
+    ],
+    "00459320": [
+      "Brew File (*.brw)%c*.brw%c%c%c"
+    ],
+    "0046f5d0": [
+      "ProMash Brewing Session"
+    ],
+    "0046eb50": [
+      "ProMash Brewing Session"
+    ],
+    "00488670": [
+      "You cannot open a brewing session while a recipe is open.\nWould you like to transfer to the currently open recipe?",
+      "You cannot open a recipe while a brewing session is open.\nWould you like to transfer to the currently open brewing session?",
+      "RECIPEDIALOG",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $39.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $39.95.\nFor Ordering information please visit http://www.promash.com .\n"
+    ],
+    "0049d0f0": [
+      "ProMash - Brewing Session Dough In Strike Water Calculation"
+    ],
+    "004c2290": [
+      "Really save these settings as the recipe formulation print defaults?"
+    ]
+  },
+  "Ingredient databases and inventory": {
+    "00405b90": [
+      "Inventory Analysis\n"
+    ],
+    "0040f0a0": [
+      "Inventory Analysis"
+    ],
+    "0041d640": [
+      "ProMash Inventory Analysis For Brewing Session"
+    ],
+    "0042aa90": [
+      "Inventory Analysis For Brewing Session"
+    ],
+    "0043eea0": [
+      "BATCHINVENTORY",
+      "Do you really want to finalize inventory amounts at this time?\n\nThis will subtract the brewing session ingredient amounts from your current\ningredients database(s)."
+    ],
+    "00452a80": [
+      "%sEXTRA.DAT"
+    ],
+    "00452b00": [
+      "%sEXTRA.DAT"
+    ],
+    "00452bf0": [
+      "%sEXTRA.DAT"
+    ],
+    "004532a0": [
+      "Replacing the item will NOT overwrite your existing inventory amounts.\n\nDo you wish to replace this item?",
+      "Replacing the item will NOT overwrite your existing inventory amounts.\n\nDo you wish to replace this item?"
+    ],
+    "004dd160": [
+      "Replacing the item will NOT overwrite your existing inventory amounts.\n\nDo you wish to replace this item?",
+      "Replacing the item will NOT overwrite your existing inventory amounts.\n\nDo you wish to replace this item?"
+    ],
+    "00497a10": [
+      "You are about to set the inventory amount for this item to Zero.\n\nDo you really want to do this?\n"
+    ],
+    "00454bb0": [
+      "You are about to set the inventory amount for this item to Zero.\n\nDo you really want to do this?\n"
+    ],
+    "004def30": [
+      "You are about to set the inventory amount for this item to Zero.\n\nDo you really want to do this?\n"
+    ],
+    "00475100": [
+      "%sHOPS.DAT"
+    ],
+    "00475180": [
+      "%sHOPS.DAT"
+    ],
+    "00475260": [
+      "%sHOPS.DAT"
+    ],
+    "00477ce0": [
+      "Cloning may cause problems with inventory and/or selecting if either the Name, Origin, Alpha or Form is not changed to reflect a unique entry. You may change any of these items after the cloning process.\n\nDo you really want to clone this entry?",
+      "HOPINVENTORY"
+    ],
+    "00480260": [
+      "Replacing the item will NOT overwrite your existing inventory amounts or Alpha/Beta acid levels.\n\nDo you wish to replace this item?",
+      "Replacing the item will NOT overwrite your existing inventory amounts or Alpha/Beta acid levels.\n\nDo you wish to replace this item?"
+    ],
+    "00493640": [
+      "%sMALT.DAT"
+    ],
+    "004936c0": [
+      "%sMALT.DAT"
+    ],
+    "00493880": [
+      "%sMALT.DAT"
+    ],
+    "00493f90": [
+      "Replacing the item will NOT overwrite your existing inventory amounts, Gravity or Color settings.\n\nDo you wish to replace this item?",
+      "Replacing the item will NOT overwrite your existing inventory amounts, Gravity or Color settings.\n\nDo you wish to replace this item?"
+    ],
+    "004984d0": [
+      "Cloning may cause problems with inventory and/or selecting if either the Name, Origin, Color or Gravity is not changed to reflect a unique entry. You may change any of these items after the cloning process.\n\nDo you really want to clone this entry?",
+      "MALTINVENTORY"
+    ],
+    "004dccf0": [
+      "%sYEAST.DAT"
+    ],
+    "004dcd70": [
+      "%sYEAST.DAT"
+    ],
+    "004dce30": [
+      "%sYEAST.DAT"
+    ],
+    "004df700": [
+      "Cloning may cause problems with inventory and/or selecting if either the Lab, Catalog #, Name, Type or Medium is not changed to reflect a unique entry. You may change any of these items after the cloning process.\n\nDo you really want to clone this entry?",
+      "YEASTINVENTORY"
+    ]
+  },
+  "Mash and water": {
+    "004bc940": [
+      "ProMash",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Total Water QTS:\t%0.2f - Before Additional Infusions",
+      "Mash Name:\t%s",
+      "Mash Type: Decoction",
+      "Mash Type: Multi Step",
+      "Mash Type: Single Step",
+      "Mash Type: Partial Mash",
+      "Mash Schedule",
+      "Mash Schedule",
+      "%3d Days(mash) ",
+      "%3d Min.(mash) ",
+      "Mash-out Rest Temp:\t%d\tTime:\t%d",
+      "Total Water hL: %6.2f - After Additional Infusions",
+      "Total Water L: %6.2f - After Additional Infusions",
+      "Total Water bbl: %6.2f - After Additional Infusions",
+      "Total Water GAL: %6.2f - After Additional Infusions",
+      "Total Water QTS: %6.2f - After Additional Infusions",
+      "Total Water hL:\t%0.2f",
+      "Total Water L:\t%0.2f",
+      "Total Water bbl:\t%0.2f",
+      "Total Water GAL:\t%0.2f",
+      "L Water Per kg Grain: %2.2f    Total L: %2.2f",
+      "ProMash Recipe Formulation",
+      "ProMash Recipe Formulation Printout",
+      "Water Profile",
+      "A ProMash Recipe Printout",
+      "ProMash Brewing Session - Recipe Details Printout",
+      "ProMash Brewing Session - Recipe Details Printout",
+      "ProMash Recipe Printout",
+      "We're sorry, recipe printing is not enabled in the ProMash Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com."
+    ],
+    "00404d10": [
+      "ProMash",
+      "ProMash has experienced an error in writing this file.\n\nPossible reasons include:\n\na) The file has somehow been tagged as read-only by the system.\n\nb) The file has become corrupted by other means.\n\nIf the file has been transferred over a network and saved by a \ndifferent program, it is very likely it has been tagged as read-only.\n\nIt is suggested you try and save the file under a different name."
+    ],
+    "0045ad90": [
+      "ProMash",
+      "ProMash",
+      "The Water Database is Full!",
+      "This Water type already exists in the database!"
+    ],
+    "00402a40": [
+      "ProMash"
+    ],
+    "0043eea0": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "BATCHWATERNEEDSDIALOG",
+      "BATCHSTEPMASHDETAIL",
+      "MASHENTRYDIALOG1",
+      "We're sorry, batch session printing is not enabled in the ProMash Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com.",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n"
+    ],
+    "00402770": [
+      "ProMash",
+      "This Evalulation version of ProMash will only allow you to create/save/modify 9 brewing sessions.\n\nYou currently have %d remaining sessions to create/save/modify before expiration.\n\nAre you sure you want to save this brewing session?\n"
+    ],
+    "0045fb60": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "WATERTYPEENTRYDIALOG",
+      "WATERTYPEENTRYDIALOG",
+      "The water profile database has been modified!\nDo you want to save the changes?"
+    ],
+    "004cabf0": [
+      "ProMash",
+      "Dough In Mash Hectoliters",
+      "Dough In Mash Liters",
+      "QTS Water/LBS Grain Ratio",
+      "Dough In Mash Barrels",
+      "Dough In Mash Gallons",
+      "BATCHDETAILMASHGRAPHDIALOG",
+      "L Water/KG Grain Ratio"
+    ],
+    "00488670": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "STEPMASHDETAIL",
+      "WATERCALCDIALOG2",
+      "WATERNEEDSDIALOG",
+      "WATERTYPEDIALOG",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $39.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 9 brewing sessions with the Evaluation Version.\nThe full version of ProMash retails for only $39.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "You cannot modify the System Defaults while other ProMash windows are open. To modify the System Defaults, please close the current work (make sure to save your work if required), then choose System Defaults again.",
+      "%sart/mashpro.bmp",
+      "This Copy Of ProMash has been illegally modified!",
+      "This Copy Of ProMash has been illegally modified!",
+      "%sProMash.hlp"
+    ],
+    "004d1860": [
+      "ProMash",
+      "BATCHMASHGRAPHDIALOG"
+    ],
+    "004dbc30": [
+      "ProMash",
+      "ProMash"
+    ],
+    "0044b200": [
+      "ProMash",
+      "Volume of Water Added (BBL):",
+      "Volume of Water Added (GAL):"
+    ],
+    "00429480": [
+      "ProMash",
+      "This function calculates the bottling date based on the brewing date plus the number of days the beer has been fermenting in primary and secondary fermenters. Unfortunately, you do not have any information in the fermentation details that would allow ProMash to make this calculation.\n\nPlease enter the appropriate information in the fermentation details, then return here to calculate the bottling date.\n"
+    ],
+    "00439630": [
+      "ProMash",
+      "ProMash",
+      "This Evalulation version of ProMash will only allow you to create/save/modify 3 recipes.\n\nYou currently have %d remaining recipes to create/save/modify before expiration.\n\nAre you sure you want to save this recipe?\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n"
+    ],
+    "0043d2d0": [
+      "ProMash"
+    ],
+    "004ae8c0": [
+      "ProMash",
+      "ProMash has experienced an error in writing this file.\n\nPossible reasons include:\n\na) The file has somehow been tagged as read-only by the system.\n\nb) The file has become corrupted by other means.\n\nIf the file has been transferred over a network and saved by a \ndifferent program, it is very likely it has been tagged as read-only.\n\nIt is suggested you try and save the file under a different name."
+    ],
+    "004c2290": [
+      "ProMash"
+    ],
+    "004674e0": [
+      "ProMash",
+      "WATERPICKDIALOG",
+      "WATERPICKDIALOG",
+      "WATERGRAPHDIALOG",
+      "WATERTOTALSDIALOG"
+    ],
+    "0046cbe0": [
+      "ProMash",
+      "Really Overwrite the Default Water Usage Data?",
+      "Hectoliters of Water",
+      "Mash Hectoliters",
+      "Liters of Water",
+      "Mash Liters",
+      "Barrels of Water",
+      "Mash Barrels",
+      "Gallons of Water",
+      "Mash Gallons"
+    ],
+    "004c3390": [
+      "ProMash",
+      "This Evalulation version of ProMash will only allow you to create/save/modify 3 recipes.\n\nYou currently have %d remaining recipes to create/save/modify before expiration.\n\nAre you sure you want to save this recipe?\n"
+    ],
+    "004c3790": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "Sorry, you can only create or modify 3 recipes with the Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com .\n",
+      "RECIPESTEPMASHDETAIL",
+      "MASHENTRYDIALOG"
+    ],
+    "0046ada0": [
+      "ProMash",
+      "Really Overwrite the Default Water Usage Data?",
+      "Hectoliters of Water",
+      "Hectoliters of Water",
+      "Mash Hectoliters",
+      "Mash Hectoliters",
+      "Liters of Water",
+      "Liters of Water",
+      "Mash Liters",
+      "Mash Liters",
+      "Barrels of Water",
+      "Barrels of Water",
+      "Mash Barrels",
+      "Mash Barrels",
+      "Gallons of Water",
+      "Gallons of Water",
+      "Mash Gallons",
+      "Mash Gallons"
+    ],
+    "00480260": [
+      "ProMash",
+      "ProMash"
+    ],
+    "004984d0": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash"
+    ],
+    "00477ce0": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash"
+    ],
+    "004532a0": [
+      "ProMash",
+      "ProMash"
+    ],
+    "004dd160": [
+      "ProMash",
+      "ProMash"
+    ],
+    "0048af60": [
+      "ProMash",
+      "SYSTEMMASHDIALOG"
+    ],
+    "004d6b00": [
+      "ProMash",
+      "ProMash"
+    ],
+    "004df700": [
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash",
+      "ProMash"
+    ],
+    "00493f90": [
+      "ProMash",
+      "ProMash"
+    ],
+    "00497a10": [
+      "ProMash"
+    ],
+    "00454bb0": [
+      "ProMash"
+    ],
+    "004def30": [
+      "ProMash"
+    ],
+    "004a5f20": [
+      "BATCHDETAILMASHGRAPHCLASS",
+      "STRIKETEMPCLASS",
+      "BATCHWATERGRAPHCLASS",
+      "BATCHWATERWORKCLASS",
+      "BATCHWATERNEEDSCLASS",
+      "RECIPEMASHENTRYCLASS",
+      "ProMash Version 1.5.a",
+      "BATCHMASHGRAPHCLASS",
+      "MASHGRAPHCLASS",
+      "WATERGRAPHCLASS",
+      "WATERWORKCLASS",
+      "WATERNEEDSCLASS",
+      "MASHENTRYCLASS1",
+      "WATER_BITMAP",
+      "MASH_BITMAP"
+    ],
+    "00405b90": [
+      "Mash Notes\n",
+      "Actual Mash System Efficiency: %0.0f\n\n\n",
+      "Actual Points From Mash:       %0.2f\n",
+      "Points From Mash:          %0.2f\n",
+      "Points From Mash:          %0.2f\n",
+      "At 100 percent extraction from the maximum mash potential:\n\n",
+      "You will need %0.2f hectoliters of water for the complete brewing session.\n",
+      "You will need %0.2f liters of water for the complete brewing session.\n",
+      "You will need %0.2f barrels of water for the complete brewing session.\n",
+      "You will need %0.2f gallons of water for the complete brewing session.\n",
+      "                                       Top Up Water Added to Kettle:  %6.2f\n",
+      "                                       Top Up Water Added to Kettle:  %6.2f\n",
+      "                         Mash Hectoliters:  %6.2f\n",
+      "                             Mash Barrels:  %6.2f\n",
+      "                              Mash Liters:  %6.2f\n",
+      "                             Mash Gallons:  %6.2f\n",
+      "Total Grain Kg:  %6.2f        Ltr Per Kg:  %6.2f  Total From Mash:  %6.2f\n",
+      "Total Grain LBS: %6.2f       Qts Per LBS:  %6.2f  Total From Mash:  %6.2f\n",
+      "  Sparge Amount: %6.2f  Sparge Deadspace:  %6.2f  Total Into Mash:  %6.2f\n",
+      "Water Needed For Brewing Session\n",
+      "Adjust Sparge Water - %0.2f Hectoliters (%0.2f Liters) with:\n\n",
+      "Adjust Sparge Water - %0.2f Barrels (%0.2f Gallons) with:\n\n",
+      "Adjust Sparge Water - %0.2f Liters (%0.2f Quarts) with:\n\n",
+      "Adjust Sparge Water - %0.2f Gallons (%0.2f Quarts) with:\n\n",
+      "Adjust Mash Water - %0.2f Hectoliters (%0.2f Liters) with:\n\n",
+      "Adjust Mash Water - %0.2f Barrels (%0.2f Gallons) with:\n\n",
+      "Adjust Mash Water - %0.2f Liters (%0.2f Quarts) with:\n\n",
+      "Adjust Mash Water - %0.2f Gallons (%0.2f Quarts) with:\n\n",
+      "Water Adjustment Detail\n",
+      "Your Water:       %7.1f  %7.1f  %7.1f  %7.1f  %7.1f  %7.1f\n",
+      "Your Water:       %7.1f  %7.1f  %7.1f  %7.1f  %7.1f  %7.1f\n",
+      "Target Water:     %7.1f  %7.1f  %7.1f  %7.1f  %7.1f  %7.1f\n\n",
+      "Your Water Name:    %s\n\n",
+      "Profile Water Name: %s\n",
+      "Water Analysis - Regional Matching\n",
+      "Total Water Hectoliters: %6.2f - After Additional Infusions\n",
+      "Total Water Barrels: %6.2f - After Additional Infusions\n",
+      "Total Water Liters: %6.2f - After Additional Infusions\n",
+      "Total Water Liters: %6.2f - After Additional Infusions\n",
+      "Total Water Gallons: %6.2f - After Additional Infusions\n",
+      "Total Water Gallons: %6.2f - After Additional Infusions\n",
+      "Total Water Quarts: %6.2f - After Additional Infusions\n",
+      "Total Water Quarts: %6.2f - After Additional Infusions\n",
+      "Total Water HL:  %8.2f - Before Additional Infusions\n",
+      "Total Water BBL: %8.2f - Before Additional Infusions\n",
+      "Total Water GAL: %8.2f - Before Additional Infusions\n",
+      "Total Water L:   %8.2f - Before Additional Infusions\n",
+      "Total Water L:   %8.2f - Before Additional Infusions\n",
+      "Total Water Gal: %8.2f - Before Additional Infusions\n",
+      "Total Water QTS: %8.2f - Before Additional Infusions\n",
+      "Total Water QTS: %8.2f - Before Additional Infusions\n",
+      "Mash Name:        %s\n",
+      "Mash Out Step:         %8.2f Ltr of",
+      "Mash Out Step:         %8.2f Gal of",
+      "Mash Out Step:         %8.2f Qts of",
+      " %4d Degree Water Added\n",
+      " %4d Degree Water Added\n",
+      " %4d Degree Water Added\n",
+      " %4d Degree Water Added\n",
+      "Mash-out Rest Temp:         %3d  Time: %3d\n",
+      "Ltr Water Per Kg Grain: %2.2f    Total Ltr: %2.2f - Before Additional Infusions",
+      "Ltr Water Per Kg Grain: %2.2f    Total Ltr: %2.2f - Before Additional Infusions",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Mash Schedule\n",
+      "Mash Schedule\n",
+      "Water Profile\n",
+      "  %3d Days(mash) \n",
+      "  %3d Min.(mash) \n",
+      "Water Needed Pre-Boil Gravity:     %6.3f   SG          %0.2f  Plato\n\n",
+      "Water Needed Pre-Boil Wort Size:  %6.2f    hL\n",
+      "Water Needed Pre-Boil Wort Size:  %6.2f    L\n",
+      "Water Needed Pre-Boil Wort Size:  %6.2f    bbl\n",
+      "Water Needed Pre-Boil Wort Size:  %6.2f    Gal\n",
+      "water and evaporation rate recorded in the Water Needed Calculator:\n\n",
+      "water and evaporation rate recorded in the Water Needed Calculator:\n\n",
+      "With sparge water, mash water, additional infusions, vessel losses, top-up\n",
+      "With sparge water, mash water, additional infusions, vessel losses, top-up\n",
+      "Actual Points From Mash:       %0.2f\n\n",
+      "Anticipated Points From Mash:  %0.2f\n",
+      "Actual Mash System Efficiency: %0.0f %c\n",
+      "ProMash Brewing Session - Recipe Details Printout\n",
+      "ProMash Brewing Session Printout\n"
+    ],
+    "004204c0": [
+      "Total Water Hectoliters: %6.2f - After Additional Infusions\n",
+      "Total Water Barrels: %6.2f - After Additional Infusions\n",
+      "Total Water Liters: %6.2f - After Additional Infusions\n",
+      "Total Water Liters: %6.2f - After Additional Infusions\n",
+      "Total Water Gallons: %6.2f - After Additional Infusions\n",
+      "Total Water Gallons: %6.2f - After Additional Infusions\n",
+      "Total Water Quarts: %6.2f - After Additional Infusions\n",
+      "Total Water Quarts: %6.2f - After Additional Infusions\n",
+      "Total Water HL:  %8.2f - Before Additional Infusions\n",
+      "Total Water BBL: %8.2f - Before Additional Infusions\n",
+      "Total Water GAL: %8.2f - Before Additional Infusions\n",
+      "Total Water L:   %8.2f - Before Additional Infusions\n",
+      "Total Water L:   %8.2f - Before Additional Infusions\n",
+      "Total Water Gal: %8.2f - Before Additional Infusions\n",
+      "Total Water QTS: %8.2f - Before Additional Infusions\n",
+      "Total Water QTS: %8.2f - Before Additional Infusions\n",
+      "Mash Name:        %s\n",
+      "Mash Out Step:         %8.2f Ltr of",
+      "Mash Out Step:         %8.2f Gal of",
+      "Mash Out Step:         %8.2f Qts of",
+      " %4d Degree Water Added\n",
+      " %4d Degree Water Added\n",
+      " %4d Degree Water Added\n",
+      " %4d Degree Water Added\n",
+      "Mash-out Rest Temp:         %3d  Time: %3d\n",
+      "Ltr Water Per Kg Grain: %2.2f    Total Ltr: %2.2f - Before Additional Infusions",
+      "Ltr Water Per Kg Grain: %2.2f    Total Ltr: %2.2f - Before Additional Infusions",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Mash Type: Decoction\n",
+      "Mash Type: Multi Step\n",
+      "Mash Type: Single Step\n",
+      "Mash Type: Partial Mash\n",
+      "Mash Schedule\n",
+      "Mash Schedule\n",
+      "Water Profile\n",
+      "  %3d Days(mash) \n",
+      "  %3d Min.(mash) \n",
+      "A ProMash Generated Competition Form.\n",
+      "ProMash Competition Form Printout\n"
+    ],
+    "0040f0a0": [
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "ProMash Brewing Session Printout",
+      "ProMash Brewing Session Printout",
+      "ProMash Brewing Session Printout",
+      "Mash Notes",
+      "Points From Mash:\t%0.2f",
+      "Points From Mash:\t%0.2f",
+      "At 100 %c extraction from the maximum mash potential:",
+      "You will need %0.2f hectoliters of water for the complete brewing session.",
+      "You will need %0.2f liters of water for the complete brewing session.",
+      "You will need %0.2f barrels of water for the complete brewing session.",
+      "You will need %0.2f gallons of water for the complete brewing session.",
+      "Top Up Water Added to Kettle:\t\t%0.2f",
+      "\t\tTop Up Water Added to Kettle:\t\t%0.2f",
+      "\t\tMash Hectoliters:\t%0.2f",
+      "\t\tMash Liters:\t%0.2f",
+      "\t\tMash Barrels:\t%0.2f",
+      "\t\tMash Gallons:\t%0.2f",
+      "Total Grain kg:\t%0.2f\tL Per kg:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Total Grain LBS:\t%0.2f\tQts Per LBS:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Sparge Amount:\t%0.2f\tSparge Deadspace:\t%0.2f\tTotal Into Mash:\t%6.2f",
+      "Water Needed For Brewing Session",
+      "Adjust Sparge Water - %0.2f Hectoliters (%0.2f Liters) with:",
+      "Adjust Sparge Water - %0.2f Barrels (%0.2f Gallons) with:",
+      "Adjust Sparge Water - %0.2f Liters (%0.2f Quarts) with:",
+      "Adjust Sparge Water - %0.2f Gallons (%0.2f Quarts) with:",
+      "Adjust Mash Water - %0.2f Hectoliters (%0.2f Liters) with:",
+      "Adjust Mash Water - %0.2f Barrels (%0.2f Gallons) with:",
+      "Adjust Mash Water - %0.2f Liters (%0.2f Quarts) with:",
+      "Adjust Mash Water - %0.2f Gallons (%0.2f Quarts) with:",
+      "Water Adjustment Detail",
+      "Your Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Your Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Target Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Your Water Name:\t%s",
+      "Profile Water Name:\t%s",
+      "Water Analysis - Regional Matching",
+      "Total Water Hectoliters: %6.2f - After Additional Infusions",
+      "Total Water Barrels: %6.2f - After Additional Infusions",
+      "Total Water Liters: %6.2f - After Additional Infusions",
+      "Total Water Liters: %6.2f - After Additional Infusions",
+      "Total Water Gallons: %6.2f - After Additional Infusions",
+      "Total Water Gallons: %6.2f - After Additional Infusions",
+      "Total Water Quarts: %6.2f - After Additional Infusions",
+      "Total Water Quarts: %6.2f - After Additional Infusions",
+      "Total Water hL:\t%0.2f - Before Additional Infusions",
+      "Total Water bbl:\t%0.2f - Before Additional Infusions",
+      "Total Water GAL:\t%0.2f - Before Additional Infusions",
+      "Total Water L:\t%0.2f - Before Additional Infusions",
+      "Total Water L:\t%0.2f - Before Additional Infusions",
+      "Total Water Gal:\t%0.2f - Before Additional Infusions",
+      "Total Water QTS:\t%0.2f - Before Additional Infusions",
+      "Total Water QTS:\t%0.2f - Before Additional Infusions",
+      "Mash Name:\t%s",
+      "Mash Out Step:\t%6.2f L of\t",
+      "Mash Out Step:\t%6.2f Gal of\t",
+      "Mash Out Step:\t%6.2f Qts of\t",
+      "%4d Degree Water Added",
+      "%4d Degree Water Added",
+      "%4d Degree Water Added",
+      "%4d Degree Water Added",
+      "Mash-out Rest Temp:\t%3d\tTime:\t%3d",
+      " L Water Per kg Grain: %2.2f    Total L: %2.2f - Before Additional Infusions",
+      " L Water Per kg Grain: %2.2f    Total L: %2.2f - Before Additional Infusions",
+      " Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      " Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Mash Schedule",
+      "Mash Schedule",
+      "Recipe Water Profile",
+      "%3d Days(mash) ",
+      "%3d Min.(mash) ",
+      "Water Needed Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\thL",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\tL",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\tbbl",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\tGal",
+      "water and evaporation rate recorded in the Water Needed Calculator:",
+      "water and evaporation rate recorded in the Water Needed Calculator:",
+      "With sparge water, mash water, additional infusions, vessel losses, top-up",
+      "With sparge water, mash water, additional infusions, vessel losses, top-up",
+      "Actual Points From Mash:\t%0.2f",
+      "Actual Points From Mash:\t%0.2f",
+      "Anticipated Points From Mash:\t%0.2f",
+      "Actual Mash System Efficiency:\t%0.0f %c",
+      "Actual Mash System Efficiency:\t%0.0f %c",
+      "A ProMash Brewing Session Printout"
+    ],
+    "004b99a0": [
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Total Water QTS:\t%0.2f - Before Additional Infusions",
+      "Mash Name:\t%s",
+      "Mash Type: Decoction",
+      "Mash Type: Multi Step",
+      "Mash Type: Single Step",
+      "Mash Type: Partial Mash",
+      "Mash Schedule",
+      "Mash Schedule",
+      "Recipe Water Profile",
+      "%3d Days(mash) ",
+      "%3d Min.(mash) ",
+      "Mash-out Rest Temp:\t%d\tTime:\t%d",
+      "A ProMash Generated Competition Form.",
+      "ProMash Competition Form Printout",
+      "Total Water hL: %6.2f - After Additional Infusions",
+      "Total Water L: %6.2f - After Additional Infusions",
+      "Total Water bbl: %6.2f - After Additional Infusions",
+      "Total Water GAL: %6.2f - After Additional Infusions",
+      "Total Water QTS: %6.2f - After Additional Infusions",
+      "Total Water hL:\t%0.2f",
+      "Total Water L:\t%0.2f",
+      "Total Water bbl:\t%0.2f",
+      "Total Water GAL:\t%0.2f",
+      "L Water Per kg Grain: %2.2f    Total L: %2.2f"
+    ],
+    "004242d0": [
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f - Before Additional Infusions",
+      "Total Water Hectoliters: %6.2f - After Additional Infusions",
+      "Total Water Barrels: %6.2f - After Additional Infusions",
+      "Total Water Liters: %6.2f - After Additional Infusions",
+      "Total Water Liters: %6.2f - After Additional Infusions",
+      "Total Water Gallons: %6.2f - After Additional Infusions",
+      "Total Water Gallons: %6.2f - After Additional Infusions",
+      "Total Water Quarts: %6.2f - After Additional Infusions",
+      "Total Water Quarts: %6.2f - After Additional Infusions",
+      "Total Water hL:\t%0.2f - Before Additional Infusions",
+      "Total Water bbl:\t%0.2f - Before Additional Infusions",
+      "Total Water GAL:\t%0.2f - Before Additional Infusions",
+      "Total Water L:\t%0.2f - Before Additional Infusions",
+      "Total Water L:\t%0.2f - Before Additional Infusions",
+      "Total Water Gal:\t%0.2f - Before Additional Infusions",
+      "Total Water QTS:\t%0.2f - Before Additional Infusions",
+      "Total Water QTS:\t%0.2f - Before Additional Infusions",
+      "Mash Name:\t%s",
+      "Mash Out Step:\t%6.2f L of\t",
+      "Mash Out Step:\t%6.2f Gal of\t",
+      "Mash Out Step:\t%6.2f Qts of\t",
+      "%4d Degree Water Added",
+      "%4d Degree Water Added",
+      "%4d Degree Water Added",
+      "%4d Degree Water Added",
+      "Mash-out Rest Temp:\t%3d\tTime:\t%3d",
+      "Mash Type: Decoction",
+      "Mash Type: Multi Step",
+      "Mash Type: Single Step",
+      "Mash Type: Partial Mash",
+      "Mash Schedule",
+      "Mash Schedule",
+      "Recipe Water Profile",
+      "%3d Days(mash) ",
+      "%3d Min.(mash) ",
+      "A ProMash Generated Competition Form.",
+      "L Water Per kg Grain: %2.2f    Total L: %2.2f - Before Additional Infusions",
+      "L Water Per kg Grain: %2.2f    Total L: %2.2f - Before Additional Infusions",
+      "ProMash Competition Form Printout"
+    ],
+    "004b4cd0": [
+      "Mash Schedule\n",
+      "Mash Schedule\n",
+      "Water Profile\n",
+      "  %3d Days(mash) \n",
+      "  %3d Min.(mash) \n",
+      "Total Water hL  : %6.2f - After Additional Infusions\n",
+      "Total Water LTR : %6.2f - After Additional Infusions\n",
+      "Total Water bbl : %6.2f - After Additional Infusions\n",
+      "Total Water GAL : %6.2f - After Additional Infusions\n",
+      "Total Water QTS : %6.2f - After Additional Infusions\n",
+      "Total Water hL  : %5.2f\n",
+      "Total Water LTR : %5.2f\n",
+      "Total Water bbl : %5.2f\n",
+      "Total Water GAL : %5.2f\n",
+      "Total Water QTS : %5.2f - Before Additional Infusions\n",
+      "Mash Name :        %s\n",
+      "Mash-out Rest Temp :         %3d  Time: %3d\n",
+      "Ltr Water Per kg Grain: %2.2f    Total Ltr: %2.2f\n",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f\n",
+      "Mash Type: Decoction\n\n",
+      "Mash Type: Multi Step\n\n",
+      "Mash Type: Single Step\n\n",
+      "Mash Type: Partial Mash\n\n",
+      "ProMash Brewing Session - Recipe Details Printout\n\n",
+      "ProMash Recipe Printout\n\n"
+    ],
+    "004b73e0": [
+      "Mash Schedule\n",
+      "Mash Schedule\n",
+      "Water Profile\n",
+      "  %3d Days(mash) \n",
+      "  %3d Min.(mash) \n",
+      "A ProMash Generated Competition Form.\n",
+      "ProMash Competition Form Printout\n",
+      "Total Water hL  : %6.2f - After Additional Infusions\n",
+      "Total Water LTR : %6.2f - After Additional Infusions\n",
+      "Total Water bbl : %6.2f - After Additional Infusions\n",
+      "Total Water GAL : %6.2f - After Additional Infusions\n",
+      "Total Water QTS : %6.2f - After Additional Infusions\n",
+      "Total Water hL  : %5.2f\n",
+      "Total Water LTR : %5.2f\n",
+      "Total Water bbl : %5.2f\n",
+      "Total Water GAL : %5.2f\n",
+      "Total Water QTS : %5.2f - Before Additional Infusions\n",
+      "Mash Name :        %s\n",
+      "Mash-out Rest Temp :         %3d  Time: %3d\n",
+      "Ltr Water Per kg Grain: %2.2f    Total Ltr: %2.2f\n",
+      "Qts Water Per LBS Grain: %2.2f    Total Qts: %2.2f\n",
+      "Mash Type: Decoction\n\n",
+      "Mash Type: Multi Step\n\n",
+      "Mash Type: Single Step\n\n",
+      "Mash Type: Partial Mash\n\n"
+    ],
+    "0041d2a0": [
+      "Mash Notes",
+      "ProMash Brewing Session - Additional Notes"
+    ],
+    "0041f440": [
+      "Points From Mash:\t%0.2f",
+      "Points From Mash:\t%0.2f",
+      "At 100 %c extraction from the maximum mash potential:",
+      "water and evaporation rate recorded in the Water Needed Calculator:",
+      "With sparge water, mash water, additional infusions, vessel losses, top-up",
+      "Actual Points From Mash:\t%0.2f",
+      "Actual Mash System Efficiency:\t%0.0f %c",
+      "ProMash Brewing Session - Mash Efficiency Details Printout"
+    ],
+    "00465c20": [
+      "You will need %0.2f hectoliters of water for the complete brewing session.",
+      "You will need %0.2f liters of water for the complete brewing session.",
+      "You will need %0.2f barrels of water for the complete brewing session.",
+      "You will need %0.2f gallons of water for the complete brewing session.",
+      "Top Up Water Added to Kettle:\t\t%0.2f",
+      "\t\tTop Up Water Added to Kettle:\t\t%0.2f",
+      "\t\tMash Hectoliters:\t%0.2f",
+      "\t\tMash Liters:\t%0.2f",
+      "\t\tMash Barrels:\t%0.2f",
+      "\t\tMash Gallons:\t%0.2f",
+      "Total Grain kg:\t%0.2f\tL Per kg:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Total Grain LBS:\t%0.2f\tQts Per LBS:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Total Grain LBS:\t%0.2f\tQts Per LBS:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Sparge Amount:\t%0.2f\tSparge Deadspace:\t%0.2f\tTotal Into Mash:\t%6.2f",
+      "Water Needed For Brewing Session Printout",
+      "ProMash Brewing Session"
+    ],
+    "00465130": [
+      "You will need %0.2f hectoliters of water for the complete brewing session.",
+      "You will need %0.2f liters of water for the complete brewing session.",
+      "You will need %0.2f barrels of water for the complete brewing session.",
+      "You will need %0.2f gallons of water for the complete brewing session.",
+      "\t\tTop Up Water Added to Kettle:\t\t%0.2f",
+      "\t\tMash Liters:\t%0.2f",
+      "\t\tMash Barrels:\t%0.2f",
+      "\t\tMash Gallons:\t%0.2f",
+      "Total Grain kg:\t%0.2f\tL Per kg:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Total Grain LBS:\t%0.2f\tQts Per LBS:\t%0.2f\tTotal From Mash:\t%6.2f",
+      "Sparge Amount:\t%0.2f\tSparge Deadspace:\t%0.2f\tTotal Into Mash:\t%6.2f",
+      "\t\tMash hL    :\t%0.2f",
+      "ProMash Water Needed Worksheet"
+    ],
+    "0046eb50": [
+      "Adjust Sparge Water - %0.2f Hectoliters (%0.2f Liters) with:",
+      "Adjust Sparge Water - %0.2f Barrels (%0.2f Gallons) with:",
+      "Adjust Sparge Water - %0.2f Liters (%0.2f Quarts) with:",
+      "Adjust Sparge Water - %0.2f Gallons (%0.2f Quarts) with:",
+      "Adjust Mash Water - %0.2f Hectoliters (%0.2f Liters) with:",
+      "Adjust Mash Water - %0.2f Barrels (%0.2f Gallons) with:",
+      "Adjust Mash Water - %0.2f Liters (%0.2f Quarts) with:",
+      "Adjust Mash Water - %0.2f Gallons (%0.2f Quarts) with:",
+      "ProMash Brewing Session",
+      "Water Adjustment Detail Printout"
+    ],
+    "00462330": [
+      "Adjust Sparge Water - %0.2f Hectoliters (%0.2f Liters) with:",
+      "Adjust Sparge Water - %0.2f Barrels (%0.2f Gallons) with:",
+      "Adjust Sparge Water - %0.2f Liters (%0.2f Quarts) with:",
+      "Adjust Sparge Water - %0.2f Gallons (%0.2f Quarts) with:",
+      "Adjust Mash Water - %0.2f Hectoliters (%0.2f Liters) with:",
+      "Adjust Mash Water - %0.2f Barrels (%0.2f Gallons) with:",
+      "Adjust Mash Water - %0.2f Liters (%0.2f Quarts) with:",
+      "Adjust Mash Water - %0.2f Gallons (%0.2f Quarts) with:",
+      "ProMash Water Adjustment Detail"
+    ],
+    "0046f5d0": [
+      "Your Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Your Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Target Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Your Water Name:\t%s",
+      "Profile Water Name:\t%s",
+      "ProMash Brewing Session",
+      "Water Analysis - Regional Matching Printout"
+    ],
+    "00462da0": [
+      "Your Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Your Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Target Water:\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f\t%0.1f",
+      "Your Water Name:\t%s",
+      "Profile Water Name:\t%s",
+      "ProMash Water Analysis - Regional Matching "
+    ],
+    "004d0b00": [
+      "Mash Name:\t%s",
+      "Initial Water:\t%0.2f Liters",
+      "Initial Water:\t%0.2f Gal",
+      "Initial Water:\t%0.2f QTS",
+      "ProMash Detailed Mash Schedule"
+    ],
+    "0041b020": [
+      "Mash Schedule",
+      "Mash Out Step:\t%0.2f L of\t",
+      "Mash Out Step:\t%0.2f Qts of\t",
+      "Mash Out Step:\t%0.2f Qts of\t",
+      "%d Degree Water Added",
+      "%d Degree Water Added",
+      "%d Degree Water Added",
+      "%0d Degree Water Added",
+      "Mash-out Rest Temp:\t%d\tTime:\t%d",
+      "L Water Per kg Grain:\t%0.2f\tTotal L:\t%2.2f - Before Additional Infusions",
+      "L Water Per kg Grain:\t%0.2f\tTotal L:\t%2.2f - Before Additional Infusions",
+      "Qts Water Per Lbs Grain:\t%0.2f\tTotal Qts:\t%2.2f",
+      "Qts Water Per Lbs Grain:\t%0.2f\tTotal Qts:\t%2.2f",
+      "Qts Water Per Lbs Grain:\t%0.2f\tTotal Qts:\t%2.2f - Before Additional Infusions",
+      "Qts Water Per Lbs Grain:\t%0.2f\tTotal Qts:\t%2.2f - Before Additional Infusions",
+      "Water Qts    :\t%0.2f",
+      "Water Qts    :\t%0.2f",
+      "Water hL     :\t%0.2f",
+      "Water liters :\t%0.2f",
+      "Water liters :\t%0.2f",
+      "Water bbl    :\t%0.2f",
+      "Water Gal    :\t%0.2f",
+      "Water Gal    :\t%0.2f",
+      "Mash Type:\tDecoction",
+      "Mash Type:\tMulti Step",
+      "Mash Type:\tSingle Step",
+      "Mash Type:\tPartial Mash",
+      "ProMash Recipe - Mash Details Printout",
+      "ProMash Brewing Session - Mash Details Printout"
+    ],
+    "00437c40": [
+      "Water Needed Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\thL",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\tL",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\tbbl",
+      "Water Needed Pre-Boil Wort Size:\t%0.2f\tGal",
+      "water and evaporation rate recorded in the Water Needed Calculator:",
+      "With sparge water, mash water, additional infusions, vessel losses, top-up",
+      "ProMash Pre-Boil Calculator"
+    ],
+    "0041a810": [
+      "ProMash Brewing Session - Fermentation Details"
+    ],
+    "0041c210": [
+      "ProMash Brewing Session - Bottling Details Printout"
+    ],
+    "0041d640": [
+      "ProMash Inventory Analysis For Brewing Session"
+    ],
+    "0042ca10": [
+      "Actual Points From Mash:",
+      "Points From Mash:",
+      "Points From Mash:",
+      "The most accurate measure will be taken immediately after sparging ends, after all top-up water, extracts and sugars have been added, and before the boil begins.",
+      "The most accurate measure will be taken immediately after sparging ends, after all top-up water, extracts and sugars have been added, and before the boil begins.",
+      "All losses from the Kettle to the Fermenter are taken from the Water Needed section and added to the recorded volume. Cooling shrinkage is also applied to losses.",
+      "All losses from the Kettle to the Fermenter are taken from the Water Needed section and added to the recorded volume. Cooling shrinkage is also applied to losses."
+    ],
+    "004343d0": [
+      "WATERPICKDIALOG"
+    ],
+    "004c0fb0": [
+      "WATERPICKDIALOG"
+    ],
+    "004ab800": [
+      "ProMash Pre-Boil Calculator"
+    ],
+    "00442c60": [
+      "ProMash Carbonation Calculator"
+    ],
+    "00443090": [
+      "ProMash Hydrometer Correction Calculator"
+    ],
+    "004432e0": [
+      "ProMash % Alcohol Calculator"
+    ],
+    "00449d50": [
+      "Volume of Water Added (BBL):\t%0.2f\tHectoliters:\t%0.2f",
+      "Volume of Water Added (GAL):\t%0.2f\tLiters:\t%0.2f",
+      "Wort Diluted With Water:",
+      "ProMash Generic Dilution Calculator"
+    ],
+    "0044a6e0": [
+      "ProMash Boil Off Calculator"
+    ],
+    "00453510": [
+      "Process In:\tMash",
+      "ProMash Extra Ingredient Detail"
+    ],
+    "00453970": [
+      "ProMash Extra Ingredients - Other Types",
+      "ProMash Extra Ingredients - Fining",
+      "ProMash Extra Ingredients - Coffee",
+      "ProMash Extra Ingredients - Fruits",
+      "ProMash Extra Ingredients - Spices",
+      "ProMash Extra Ingredients - All Types"
+    ],
+    "00459840": [
+      "Mash Schedule File (*.msh)%c*.msh%c%c%c"
+    ],
+    "00459a20": [
+      "Mash Schedule File (*.msh)%c*.msh%c%c%c"
+    ],
+    "00459d90": [
+      "Water Analysis File (*.wtr)%c*.wtr%c%c%c"
+    ],
+    "00459bb0": [
+      "Water Analysis File (*.wtr)%c*.wtr%c%c%c"
+    ],
+    "0045a360": [
+      "Water.wim"
+    ],
+    "0045a8a0": [
+      "%sWATER.DAT"
+    ],
+    "0045a920": [
+      "%sWATER.DAT"
+    ],
+    "0045abb0": [
+      "Water Import File (*.wim)%c*.wim%c%c%c"
+    ],
+    "0045d960": [
+      "=Profile Water : %s",
+      "=Your Water : %s",
+      "ProMash Water Profile Chart"
+    ],
+    "0045c370": [
+      "=Profile Water : %s",
+      "=Your Water : %s",
+      "ProMash Water Profile Chart"
+    ],
+    "0045f0a0": [
+      "ProMash Water Detail"
+    ],
+    "0045f3b0": [
+      "ProMash Water Profiles"
+    ],
+    "004618e0": [
+      "WATER_CAHARD",
+      "WATER_CACO3",
+      "WATER_MGHARD"
+    ],
+    "00466c20": [
+      "%sWATER_USAGE.DAT"
+    ],
+    "00466bb0": [
+      "%sWATER_USAGE.DAT"
+    ],
+    "00475770": [
+      "ProMash Hop Detail"
+    ],
+    "00476d50": [
+      "ProMash Hop List - Pellet Hops",
+      "ProMash Hop List - Plug Hops",
+      "ProMash Hop List - Whole Hops",
+      "ProMash Hop List - All Hops"
+    ],
+    "0047a960": [
+      "ProMash IBU Calculator"
+    ],
+    "0047d990": [
+      "ProMash Hop Time Degradation Chart"
+    ],
+    "004833d0": [
+      "Pro-Mash Measurements And Conversions"
+    ],
+    "00484250": [
+      "ProMash.hlp"
+    ],
+    "00491d70": [
+      "%sart/mashpro.bmp",
+      "ProMash is a trademark of The Sausalito Brewing Co.",
+      "ProMash is a trademark of The Sausalito Brewing Co.",
+      "www.promash.com",
+      "jeffrey@promash.com",
+      "jeffrey@promash.com",
+      "ProMash was conceived and written by Jeffrey Donovan",
+      "ProMash was conceived and written by Jeffrey Donovan",
+      "For sales, licensing and distribution information contact : sales@promash.com",
+      "For sales, licensing and distribution information contact : sales@promash.com",
+      "For technical support email : techsupport@promash.com",
+      "For technical support email : techsupport@promash.com",
+      "ProMash is sold in quality brewing supply shops everywhere.",
+      "ProMash is sold in quality brewing supply shops everywhere.",
+      "ProMash 1.5.a - Limited Evaluation Version.",
+      "ProMash 1.5.a - Limited Evaluation Version.",
+      "ProMash Version 1.5.a",
+      "ProMash Version 1.5.a"
+    ],
+    "00494230": [
+      "Must Mash:\tNo",
+      "Must Mash:\tYes",
+      "ProMash Malt Detail"
+    ],
+    "004972e0": [
+      "Type\tName\t(SG)\tColor\tMash?\tStock",
+      "Type\tName\t(SG)\tColor\tMash?\tStock",
+      "Type\tName\t(PTS)\tColor\tMash?\tStock",
+      "Type\tName\t(PTS)\tColor\tMash?\tStock",
+      "Type\tName\t(HWE)\tColor\tMash?\tStock",
+      "Type\tName\t(HWE)\tColor\tMash?\tStock",
+      "ProMash Malt List - Other",
+      "ProMash Malt List - Sugar",
+      "ProMash Malt List - Extract",
+      "ProMash Malt List - Grain",
+      "ProMash Malt List - All Malt"
+    ],
+    "0049a850": [
+      "%s - ProMash Mash Schedule Chart"
+    ],
+    "004cea70": [
+      "%s - ProMash Mash Schedule Chart",
+      "ProMash Mash Schedule Chart"
+    ],
+    "004c7ee0": [
+      "%s - ProMash Mash Schedule Chart",
+      "ProMash Mash Schedule Chart"
+    ],
+    "0049c010": [
+      "- Mash Out"
+    ],
+    "0049d0f0": [
+      "Initial Dough In Strike Water Temp Shoud Be\t%0.2f\tDegrees Fahrenheit",
+      "Desired Mash Temp:\t%0.2f\tF\t%0.2f\tC",
+      "Water/Grain Ratio:\t%0.2f\t\t%0.2f\t",
+      "Water/Grain Ratio:\t%0.2f\t\t%0.2f\t",
+      "Total Water:\t%0.2f\tGAL\t%0.2f\tLiters",
+      "Total Water:\t%0.2f\tQTS\t%0.2f\tLiters",
+      "ProMash - Dough In Strike Water Calculation",
+      "ProMash - Brewing Session Dough In Strike Water Calculation"
+    ],
+    "0049d760": [
+      "Total Water L",
+      "Total Water GAL",
+      "Total Water QTS"
+    ],
+    "004c91f0": [
+      "ProMash Mash Detail Printout"
+    ],
+    "004ca0c0": [
+      "Total Water hl :\t%6.2f",
+      "Total Water L :\t%6.2f",
+      "Total Water bbl :\t%6.2f",
+      "Total Water GAL :\t%6.2f",
+      "Total Water l :\t%6.2f",
+      "Total Water Gal :\t%6.2f",
+      "Total Water QTS :\t%6.2f",
+      "Total Water QTS :\t%6.2f",
+      "Mash Name :\t%s",
+      "Detailed Mash Schedule Printout          ",
+      "                                 ProMash(tm)"
+    ],
+    "004d6d60": [
+      "ProMash Style List - BJCP Styles",
+      "ProMash Style List - AHA Styles"
+    ],
+    "004d7170": [
+      "ProMash BJCP Style Detail",
+      "ProMash AHA Style Detail"
+    ],
+    "004db0e0": [
+      "ProMash Time Line Detail"
+    ],
+    "004dda30": [
+      "ProMash Yeast Detail"
+    ],
+    "004dde30": [
+      "ProMash Yeast List - Champagne Yeast",
+      "ProMash Yeast List - Wine Yeast",
+      "ProMash Yeast List - Lager Yeast",
+      "ProMash Yeast List - Ale Yeast",
+      "ProMash Yeast List - All Yeast"
+    ]
+  },
+  "Bitterness and hops": {
+    "004b4cd0": [
+      "   Amount     Name                              Form    Alpha  IBU  Boil Time\n",
+      "Hop IBU Formula Used:   Rager\n",
+      "Hop IBU Formula Used:   Garetz\n",
+      "Tinseth Concentration Factor: %0.2f\n",
+      "Hop IBU Formula Used:   Tinseth\n",
+      "Anticipated IBU:     %8.1f\n",
+      "Min IBU: %5.0f   Max IBU: %5.0f\n"
+    ],
+    "004204c0": [
+      "   Amount     Name                              Form    Alpha  IBU  Boil Time\n",
+      "Est. IBU:  %0.1f\n"
+    ],
+    "004b73e0": [
+      "   Amount     Name                              Form    Alpha  IBU  Boil Time\n",
+      "Est. IBU:  %0.1f\n"
+    ],
+    "00405b90": [
+      "   Amount     Name                              Form    Alpha  IBU  Boil Time\n",
+      "Hop IBU Formula Used:   Rager\n",
+      "Hop IBU Formula Used:   Garetz\n",
+      "Tinseth Concentration Factor: %0.2f\n",
+      "Hop IBU Formula Used:   Tinseth\n",
+      "Anticipated IBU:     %8.1f\n",
+      "Min IBU: %5.0f   Max IBU: %5.0f\n"
+    ],
+    "0040f0a0": [
+      "Amount\tName\tForm\tAlpha\tIBU\tBoil Time",
+      "Hop IBU Formula Used:\tRager",
+      "Hop IBU Formula Used:\tGaretz",
+      "Tinseth Concentration Factor:\t%0.2f",
+      "Hop IBU Formula Used:\tTinseth",
+      "Anticipated IBU:\t%0.1f",
+      "Min IBU:\t%0.0f\tMax IBU:\t%0.0f"
+    ],
+    "004bc940": [
+      "Amount\tName\tForm\tAlpha\tIBU\tBoil Time",
+      "Hop IBU Formula Used:\tRager",
+      "Hop IBU Formula Used:\tGaretz",
+      "Tinseth Concentration Factor:\t%0.2f",
+      "Hop IBU Formula Used:\tTinseth",
+      "Anticipated IBU:\t%0.1f",
+      "Min IBU:\t%0.0f\tMax IBU:\t%0.0f"
+    ],
+    "004b99a0": [
+      "Amount\tName\tForm\tAlpha\tIBU\tBoil Time",
+      "Est. IBU:\t%0.1f"
+    ],
+    "004242d0": [
+      "Amount\tName\tForm\tAlpha\tIBU\tBoil Time",
+      "Est. IBU:\t%0.1f"
+    ],
+    "0047a960": [
+      "Hop IBU Formula Used:\tRager",
+      "Hop IBU Formula Used:\tGaretz",
+      "Hop IBU Formula Used:\tTinseth",
+      "The IBU Level obtained will be approx. %0.2f  IBU's",
+      "ProMash IBU Calculator"
+    ],
+    "0047d990": [
+      "ProMash Hop Time Degradation Chart"
+    ],
+    "004d7170": [
+      "IBUs Min-Max:\t%0.2f\t%0.2f"
+    ]
+  },
+  "Color": {
+    "004b4cd0": [
+      "Color Formula Used: Morey\n",
+      "Color Formula Used: Mosher\n",
+      "Color Formula Used: Daniels\n"
+    ],
+    "00405b90": [
+      "Color Formula Used: Morey\n",
+      "Color Formula Used: Mosher\n",
+      "Color Formula Used: Daniels\n"
+    ],
+    "004bc940": [
+      "Color Formula Used:\tMorey",
+      "Color Formula Used:\tMosher",
+      "Color Formula Used:\tDaniels"
+    ],
+    "0040f0a0": [
+      "Color Formula Used:\tMorey",
+      "Color Formula Used:\tMosher",
+      "Color Formula Used:\tDaniels"
+    ]
+  },
+  "Gravity and alcohol": {
+    "00405b90": [
+      "Finishing Gravity: %6.3f SG   %6.2f Plato\n",
+      "Original Gravity:  %6.3f SG   %6.2f Plato\n",
+      "Actual Mash System Efficiency: %0.0f\n\n\n",
+      "With the recipe efficiency setting, you should have achieved:\n\n",
+      "Raw Pre-Boil Targets - only targeted volume/gravity and evaporation\n",
+      "Recipe Efficiency Setting: %0.0f %c\n\n\n",
+      "Efficiency Specifics\n",
+      "   %c     Amount     Name                          Origin        Gravity   EBC\n",
+      "   %c     Amount     Name                          Origin        Gravity   SRM\n",
+      "Water Needed Pre-Boil Gravity:     %6.3f   SG          %0.2f  Plato\n\n",
+      "Pre-Boil Gravity:                  %6.3f   SG          %0.2f  Plato\n\n",
+      "Raw Pre-Boil Amounts - only targeted volume/gravity and evaporation\n",
+      "Actual Mash System Efficiency: %0.0f %c\n",
+      "%c Alcohol, Actual: %5.2f By Weight   %5.2f By Volume - Measured Actuals.\n\n",
+      "%c Alcohol,   Est.: %5.2f By Weight   %5.2f By Volume - Full Attenuation.\n",
+      "System Efficiency:   %8.0f %c\n"
+    ],
+    "004b4cd0": [
+      "   %c     Amount     Name                          Origin        Gravity   EBC\n",
+      "   %c     Amount     Name                          Origin        Gravity   SRM\n",
+      "System Efficiency:   %8.0f %c\n",
+      "Pre-Boil Gravity:     %6.3f    SG          %0.2f  Plato\n\n"
+    ],
+    "004204c0": [
+      "   %c     Amount     Name                          Origin        Gravity   EBC\n",
+      "   %c     Amount     Name                          Origin        Gravity   SRM\n"
+    ],
+    "004b73e0": [
+      "   %c     Amount     Name                          Origin        Gravity   EBC\n",
+      "   %c     Amount     Name                          Origin        Gravity   SRM\n"
+    ],
+    "0041a810": [
+      "Finishing Gravity:\t%6.3f SG\t%6.2f Plato",
+      "Original Gravity:\t%6.3f SG\t%6.2f Plato"
+    ],
+    "0040f0a0": [
+      "Finishing Gravity:\t%6.3f SG\t%6.2f Plato",
+      "Original Gravity:\t%6.3f SG\t%6.2f Plato",
+      "With the recipe efficiency setting, you should have achieved:",
+      "Recipe Efficiency Setting:\t%0.0f %c",
+      "Efficiency Specifics",
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - EBC",
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - SRM",
+      "Water Needed Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Raw Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Raw Pre-Boil Targets - only targeted volume/gravity and evaporation",
+      "Raw Pre-Boil Targets - only targeted volume/gravity and evaporation",
+      "Actual Mash System Efficiency:\t%0.0f %c",
+      "Actual Mash System Efficiency:\t%0.0f %c",
+      "%c Alcohol, Actual:\t%0.2f\tBy Weight\t%0.2f By Volume - Measured Actuals.",
+      "%c Alcohol,   Est.:\t%0.2f\tBy Weight\t%0.2f By Volume - Full Attenuation.",
+      "System Efficiency:\t%0.0f %c"
+    ],
+    "0041f440": [
+      "With the recipe efficiency setting, you should have achieved:",
+      "Recipe Efficiency Setting:\t%0.0f %c",
+      "Raw Pre-Boil Targets - only targeted volume/gravity and evaporation",
+      "Actual Mash System Efficiency:\t%0.0f %c",
+      "ProMash Brewing Session - Mash Efficiency Details Printout"
+    ],
+    "004bc940": [
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - EBC",
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - SRM",
+      "System Efficiency:\t%0.0f %c",
+      "Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato"
+    ],
+    "004b99a0": [
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - EBC",
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - SRM"
+    ],
+    "004242d0": [
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - EBC",
+      "   %\t Amount\tName\tOrigin\tGravity\tColor - SRM"
+    ],
+    "00437c40": [
+      "Water Needed Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Raw Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Raw Pre-Boil Targets - only targeted volume/gravity and evaporation",
+      "End-Of-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato"
+    ],
+    "0042ca10": [
+      "BATCHYEASTHYDROMETERDIALOG"
+    ],
+    "0044b200": [
+      "BATCHYEASTHYDROMETERDIALOG",
+      "BATCHYEASTHYDROMETERDIALOG",
+      "BATCHYEASTHYDROMETERDIALOG"
+    ],
+    "00435480": [
+      "BATCHYEASTHYDROMETERDIALOG",
+      "BATCHYEASTHYDROMETERDIALOG"
+    ],
+    "004ab800": [
+      "End-Of-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato",
+      "Pre-Boil Gravity:\t%0.3f\tSG\t%0.2f\tPlato"
+    ],
+    "00443090": [
+      "(Corrected SG At Hydrometer Calibration Temperature)",
+      "ProMash Hydrometer Correction Calculator"
+    ],
+    "004432e0": [
+      "% Alcohol By Volume:\t%8.2f",
+      "% Alcohol By Weight:\t%8.2f",
+      "ProMash % Alcohol Calculator"
+    ],
+    "0047a960": [
+      "Av. Wort SG:\t%0.3f\tGravity Factor:\t%0.2f",
+      "Wort SG:\t%0.3f\tGravity Factor:\t%0.2f"
+    ],
+    "004833d0": [
+      "Gravity"
+    ],
+    "00488670": [
+      "ALCOHOLDIALOG",
+      "HYDROMETERDIALOG"
+    ],
+    "00493f90": [
+      "Replacing the item will NOT overwrite your existing inventory amounts, Gravity or Color settings.\n\nDo you wish to replace this item?",
+      "Replacing the item will NOT overwrite your existing inventory amounts, Gravity or Color settings.\n\nDo you wish to replace this item?"
+    ],
+    "00494230": [
+      "Gravity (SG per lbs):\t%0.3f",
+      "Gravity (Pts per lbs):\t%0.2f",
+      "Gravity (IOB - HWE):\t%0.2f"
+    ],
+    "004b1a10": [
+      "Gravity (SG per Lbs)",
+      "Gravity (Pts per Lbs)",
+      "Gravity (IOB - HWE)"
+    ],
+    "004972e0": [
+      "\t\tGravity\tEBC\tMust\tKg In",
+      "\t\tGravity\tEBC\tMust\tKg In",
+      "\t\tGravity\tEBC\tMust\tLbs In",
+      "\t\tGravity\tEBC\tMust\tLbs In",
+      "\t\tGravity\tSRM\tMust\tKg In",
+      "\t\tGravity\tSRM\tMust\tKg In",
+      "\t\tGravity\tSRM\tMust\tLbs In",
+      "\t\tGravity\tSRM\tMust\tLbs In"
+    ],
+    "004984d0": [
+      "Cloning may cause problems with inventory and/or selecting if either the Name, Origin, Color or Gravity is not changed to reflect a unique entry. You may change any of these items after the cloning process.\n\nDo you really want to clone this entry?"
+    ],
+    "004cabf0": [
+      "BATCHHYDROMETERDIALOG"
+    ],
+    "004a5f20": [
+      "ALCOHOLCLASS",
+      "HYDROMETERCLASS"
+    ]
+  },
+  "Carbonation and packaging": {
+    "004204c0": [
+      "Amount Kegged:             %0.2f Hectoliters\n",
+      "Amount Kegged:             %0.2f Liters\n",
+      "Amount Kegged:             %0.2f Barrels\n",
+      "Amount Kegged:             %0.2f Gallons\n",
+      "Carbonation Temperature:   %d C\n",
+      "Carbonation Temperature:   %d C\n",
+      "Carbonation Temperature:   %d C\n",
+      "Carbonation Temperature:   %d F\n",
+      "Carbonation Temperature:   %d F\n",
+      "Carbonation Temperature:   %d F\n",
+      "Carbonation Method:        Forced\n",
+      "Carbonation Method:        Forced\n",
+      "Carbonation Method:        Forced\n",
+      "Carbonation Method:        Natural\n",
+      "Carbonation Method:        Natural\n",
+      "Carbonation Method:        Natural\n",
+      "Amount In Bottles:         %0.2f Hectoliters\n",
+      "Amount In Bottles:         %0.2f Liters\n",
+      "Amount In Bottles:         %0.2f Barrels\n",
+      "Amount In Bottles:         %0.2f Gallons\n",
+      "Desired Carbonation Level: %0.2f Volumes CO2\n",
+      "Bottling Date:\t%s\n",
+      "Bottling/Kegging Specifics\n",
+      "biCarbonate (HCO3): %7.1f ppm\n\n"
+    ],
+    "00405b90": [
+      "Amount Kegged:             %0.2f Hectoliters\n",
+      "Amount Kegged:             %0.2f Liters\n",
+      "Amount Kegged:             %0.2f Barrels\n",
+      "Amount Kegged:             %0.2f Gallons\n",
+      "Carbonation Temperature:   %d C\n",
+      "Carbonation Temperature:   %d C\n",
+      "Carbonation Temperature:   %d C\n",
+      "Carbonation Temperature:   %d F\n",
+      "Carbonation Temperature:   %d F\n",
+      "Carbonation Temperature:   %d F\n",
+      "Carbonation Method:        Forced\n",
+      "Carbonation Method:        Forced\n",
+      "Carbonation Method:        Forced\n",
+      "Carbonation Method:        Natural\n",
+      "Carbonation Method:        Natural\n",
+      "Carbonation Method:        Natural\n",
+      "Amount In Bottles:         %0.2f Hectoliters\n",
+      "Amount In Bottles:         %0.2f Liters\n",
+      "Amount In Bottles:         %0.2f Barrels\n",
+      "Amount In Bottles:         %0.2f Gallons\n",
+      "Desired Carbonation Level: %0.2f Volumes CO2\n",
+      "Bottling Date:\t%s\n",
+      "Bottling/Kegging Specifics\n",
+      "biCarbonate(HCO3): %7.1f ppm\n\n"
+    ],
+    "004b4cd0": [
+      "biCarbonate(HCO3): %7.1f ppm\n\n"
+    ],
+    "004b73e0": [
+      "biCarbonate(HCO3): %7.1f ppm\n\n"
+    ],
+    "0040f0a0": [
+      "Amount Kegged:\t%0.2f Hectoliters",
+      "Amount Kegged:\t%0.2f Liters",
+      "Amount Kegged:\t%0.2f Barrels",
+      "Amount Kegged:\t%0.2f Gallons",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tNatural",
+      "Carbonation Method:\tNatural",
+      "Carbonation Method:\tNatural",
+      "Amount In Bottles:\t%0.2f Hectoliters",
+      "Amount In Bottles:\t%0.2f Liters",
+      "Amount In Bottles:\t%0.2f Barrels",
+      "Amount In Bottles:\t%0.2f Gallons",
+      "Desired Carbonation Level:\t%0.2f Volumes CO2",
+      "Bottling Date:\t%s",
+      "Bottling/Kegging Specifics",
+      "biCarbonate (HCO3):\t%7.1f ppm"
+    ],
+    "0041c210": [
+      "Amount Kegged:\t%0.2f Hectoliters",
+      "Amount Kegged:\t%0.2f Liters",
+      "Amount Kegged:\t%0.2f Barrels",
+      "Amount Kegged:\t%0.2f Gallons",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tNatural",
+      "Carbonation Method:\tNatural",
+      "Carbonation Method:\tNatural",
+      "Amount In Bottles:\t%0.2f Hectoliters",
+      "Amount In Bottles:\t%0.2f Liters",
+      "Amount In Bottles:\t%0.2f Barrels",
+      "Amount In Bottles:\t%0.2f Gallons",
+      "Desired Carbonation Level:\t%0.2f Volumes CO2",
+      "Bottling Date:\t%s",
+      "ProMash Brewing Session - Bottling Details Printout"
+    ],
+    "004242d0": [
+      "Amount Kegged:\t%0.2f Hectoliters",
+      "Amount Kegged:\t%0.2f Liters",
+      "Amount Kegged:\t%0.2f Barrels",
+      "Amount Kegged:\t%0.2f Gallons",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d C",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Temperature:\t%d F",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tForced",
+      "Carbonation Method:\tNatural",
+      "Carbonation Method:\tNatural",
+      "Carbonation Method:\tNatural",
+      "Amount In Bottles:\t%0.2f Hectoliters",
+      "Amount In Bottles:\t%0.2f Liters",
+      "Amount In Bottles:\t%0.2f Barrels",
+      "Amount In Bottles:\t%0.2f Gallons",
+      "Desired Carbonation Level:\t%0.2f Volumes CO2",
+      "Bottling Date:\t%s",
+      "Bottling/Kegging Specifics",
+      "biCarbonate (HCO3):\t%7.1f ppm"
+    ],
+    "004bc940": [
+      "biCarbonate (HCO3):\t%7.1f ppm"
+    ],
+    "004b99a0": [
+      "biCarbonate (HCO3):\t%7.1f ppm"
+    ],
+    "00429480": [
+      "This function calculates the bottling date based on the brewing date plus the number of days the beer has been fermenting in primary and secondary fermenters. Unfortunately, you do not have any information in the fermentation details that would allow ProMash to make this calculation.\n\nPlease enter the appropriate information in the fermentation details, then return here to calculate the bottling date.\n"
+    ],
+    "00430090": [
+      "USERBOTTLEDATEDIALOG"
+    ],
+    "0043eea0": [
+      "BATCHBOTTLINGINFO"
+    ],
+    "00442c60": [
+      "Amount of DME Needed For Natural Carbonation:\t%0.2f Oz\t%0.2f Grams",
+      "Amount of Corn Sugar Needed For Natural Carbonation:\t%0.2f Oz\t%0.2f Grams",
+      "Pressure Needed For Forced Carbonation:\t%0.2f Psi\t%0.2f kPa",
+      "Temp During Force Carbonation:\t%0.2f F\t%0.2f C",
+      "Desired Carbonation Level:\t%0.2f CO2 Volumes",
+      "ProMash Carbonation Calculator"
+    ],
+    "0045f0a0": [
+      "biCarbonate (HCO3):\t%0.1f"
+    ],
+    "0046f5d0": [
+      "Chalk:\tCaCO3\t(Calcium   + Carbonate)",
+      "Baking Soda:\tNaHC03\t(Sodium    + Carbonate)"
+    ],
+    "00462da0": [
+      "Chalk:\tCaCO3\t(Calcium   + Carbonate)",
+      "Baking Soda:\tNaHCO3\t(Sodium    + Carbonate)"
+    ],
+    "004a5f20": [
+      "BATCHBOTTLECLASS"
+    ]
+  },
+  "Printing and export": {
+    "00405b90": [
+      "ProMash Brewing Session - Recipe Details Printout\n",
+      "ProMash Brewing Session Printout\n"
+    ],
+    "0040f0a0": [
+      "ProMash Brewing Session Printout",
+      "ProMash Brewing Session Printout",
+      "ProMash Brewing Session Printout",
+      "A ProMash Brewing Session Printout"
+    ],
+    "0041b020": [
+      "ProMash Recipe - Mash Details Printout",
+      "ProMash Brewing Session - Mash Details Printout"
+    ],
+    "0041c210": [
+      "ProMash Brewing Session - Bottling Details Printout"
+    ],
+    "0041f440": [
+      "ProMash Brewing Session - Mash Efficiency Details Printout"
+    ],
+    "004204c0": [
+      "A ProMash Generated Competition Form.\n",
+      "Competition Style: %s\n\n",
+      "ProMash Competition Form Printout\n"
+    ],
+    "004b73e0": [
+      "A ProMash Generated Competition Form.\n",
+      "Competition Style: %s\n\n",
+      "ProMash Competition Form Printout\n"
+    ],
+    "004b95c0": [
+      "Competition Style: %s\n\n"
+    ],
+    "00423f30": [
+      "Competition Style: %s\n\n"
+    ],
+    "004b99a0": [
+      "A ProMash Generated Competition Form.",
+      "Competition Style: %s",
+      "ProMash Competition Form Printout"
+    ],
+    "004242d0": [
+      "A ProMash Generated Competition Form.",
+      "Competition Style: %s",
+      "ProMash Competition Form Printout"
+    ],
+    "004bc010": [
+      "Competition Style: %s",
+      "Competition Style:\t%s"
+    ],
+    "004287d0": [
+      "Competition Style: %s",
+      "Competition Style:\t%s"
+    ],
+    "0043eea0": [
+      "We're sorry, batch session printing is not enabled in the ProMash Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com."
+    ],
+    "00465c20": [
+      "Water Needed For Brewing Session Printout"
+    ],
+    "0046eb50": [
+      "Water Adjustment Detail Printout"
+    ],
+    "0046f5d0": [
+      "Water Analysis - Regional Matching Printout"
+    ],
+    "004b4cd0": [
+      "ProMash Brewing Session - Recipe Details Printout\n\n",
+      "ProMash Recipe Printout\n\n"
+    ],
+    "004bc940": [
+      "ProMash Recipe Formulation Printout",
+      "A ProMash Recipe Printout",
+      "ProMash Brewing Session - Recipe Details Printout",
+      "ProMash Brewing Session - Recipe Details Printout",
+      "ProMash Recipe Printout",
+      "We're sorry, recipe printing is not enabled in the ProMash Evaluation Version.\nThe full version of ProMash retails for only $24.95.\nFor Ordering information please visit http://www.promash.com."
+    ],
+    "004c91f0": [
+      "ProMash Mash Detail Printout"
+    ],
+    "004ca0c0": [
+      "Detailed Mash Schedule Printout          "
+    ]
+  },
+  "Settings and interface": {
+    "00449a10": [
+      "dilute.pms"
+    ],
+    "00449ad0": [
+      "dilute.pms"
+    ],
+    "00449c70": [
+      "boil.pms"
+    ],
+    "00449b90": [
+      "boil.pms"
+    ],
+    "00488670": [
+      "SYSTEMDEFAULTDIALOG"
+    ],
+    "0048af60": [
+      "SYSTEMMEASUREDIALOG",
+      "SYSTEMMASHDIALOG",
+      "SYSTEMHOPDIALOG",
+      "SYSTEMPREPRINTDIALOG",
+      "Really Overwrite the Default Misc. System Settings?",
+      "SYSTEMCOMPDIALOG",
+      "SYSTEMCOLORDEFAULTDIALOG"
+    ]
+  }
+}

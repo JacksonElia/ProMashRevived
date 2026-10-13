@@ -1,0 +1,15 @@
+{
+  "program": "ProMash.exe",
+  "language": "x86:LE:32:default",
+  "compiler_spec": "windows",
+  "image_base": "00400000",
+  "discovered_functions": 1176,
+  "decompiled": 1157,
+  "failed": 19,
+  "skipped_external": 0,
+  "cancelled": false,
+  "defined_strings": 2506,
+  "thunk_entries": 441,
+  "assembly_fallbacks": 19,
+  "executable_sha256": "dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36"
+}

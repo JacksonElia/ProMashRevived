@@ -1,0 +1,97 @@
+/* Address: 00401acd; Ghidra reconstructed reference code. */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __cdecl thunk_FUN_004881a0(char param_1)
+
+{
+  DAT_00517c75 = DAT_00588f01;
+  DAT_00517c76 = DAT_00588f01;
+  if (param_1 != '\0') {
+    DAT_00502380 = DAT_00589004;
+    DAT_00502384 = DAT_00588fdc;
+    DAT_00502390 = DAT_00589008;
+    DAT_00502394 = DAT_00588fe0;
+    DAT_00502388 = DAT_0058900c;
+    DAT_0050238c = DAT_00588fe4;
+    DAT_00502398 = DAT_00589010;
+    DAT_0050239c = DAT_00588fe8;
+    DAT_005023a0 = DAT_00589014;
+    DAT_005023a4 = DAT_00588fec;
+    DAT_005023a8 = DAT_00589018;
+    DAT_005023ac = DAT_00588ff0;
+    DAT_005023b0 = DAT_0058901c;
+    DAT_005023b4 = DAT_00588ff4;
+  }
+  DAT_00519270 = DAT_00588f7c;
+  DAT_00506df2 = (undefined2)DAT_00588f14;
+  DAT_00500870 = DAT_00588f80;
+  if (DAT_00588f84 <= 0.0) {
+    DAT_00588f84 = 1.0;
+  }
+  if (DAT_00588f88 <= 0.0) {
+    DAT_00588f88 = 1.0;
+  }
+  if (DAT_00588f8c <= 0.0) {
+    DAT_00588f8c = 1.0;
+  }
+  if (DAT_00588f90 <= 0.0) {
+    DAT_00588f90 = 5.0;
+  }
+  if (DAT_00588f94 <= 0.0) {
+    DAT_00588f94 = DAT_00588f90;
+  }
+  if (DAT_00588f98 <= 0.0) {
+    DAT_00588f98 = 1.0;
+  }
+  if (DAT_00588f9c <= 0.0) {
+    DAT_00588f9c = 1.0;
+  }
+  DAT_00502660 = DAT_00588fa0;
+  if (DAT_00588fa4 <= 0.0) {
+    DAT_00588fa4 = 0.2;
+  }
+  _DAT_0050266c = DAT_00588fac;
+  DAT_00517c94 = (undefined1)DAT_00588efc;
+  DAT_00517c90._1_1_ = DAT_00588efc._3_1_;
+  DAT_00517c99 = DAT_00588f03;
+  DAT_00517c9b = DAT_00588f08._2_1_;
+  _DAT_00502668 = DAT_00588fa8;
+  DAT_00517c9c = DAT_00588f0c._1_1_;
+  DAT_0051b821 = DAT_00588efb;
+  DAT_00517c9d = DAT_00588f0c._2_1_;
+  _DAT_00502378 = DAT_00588fb0;
+  DAT_0050237c = DAT_00588f0c._3_1_;
+  DAT_00517c90._0_1_ = DAT_00588efc._2_1_;
+  DAT_0051875c = (undefined1)DAT_00588f04;
+  DAT_00513f84 = DAT_00588efc._1_1_;
+  DAT_00517c98 = DAT_00588f02;
+  DAT_00502350 = DAT_00588f04._1_1_;
+  DAT_00517c96 = DAT_00588f00;
+  DAT_0050866a = DAT_00588f00;
+  DAT_005023bc = DAT_00588f00;
+  DAT_00517c9a = DAT_00588f08._1_1_;
+  DAT_00517c71 = DAT_00588f04._2_1_;
+  DAT_0051874c = DAT_00588f00 == '\0';
+  DAT_00517c95 = DAT_00588f08._3_1_;
+  DAT_00502664 = DAT_00588f04._3_1_;
+  DAT_00517c97 = (undefined1)DAT_00588f0c;
+  DAT_00517c72 = (undefined1)DAT_00588f08;
+  DAT_00508669 = (undefined1)DAT_00588f0c;
+  DAT_0050812c = (undefined1)DAT_00588f0c;
+  DAT_0050629c = (undefined1)DAT_00588f0c;
+  if (DAT_0051b7f4 != '\0') {
+    DAT_00518885 = DAT_00588f12;
+    DAT_00518886 = DAT_00588f13;
+  }
+  DAT_00502354 = DAT_00588f84;
+  DAT_00502358 = DAT_00588f88;
+  _DAT_0050235c = DAT_00588f8c;
+  DAT_00502360 = DAT_00588f90;
+  DAT_00502364 = DAT_00588f94;
+  DAT_00502368 = DAT_00588f98;
+  _DAT_005023c0 = DAT_00588fa4;
+  _DAT_00502658 = DAT_00588f9c;
+  return;
+}
+
