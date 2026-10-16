@@ -3,6 +3,7 @@
 #include <commdlg.h>
 #include <shellapi.h>
 #include "recipe.h"
+#include "mash.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -19,7 +20,7 @@ Settings settings;
 HFONT labelFont;
 HBITMAP background;
 std::vector<HBITMAP> bitmaps;
-const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water and notes. Rager IBU; US units. Disabled features are still being restored.";
+const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water, mash schedules and notes. Rager IBU; US units. Disabled features are still being restored.";
 
 std::string fmt(double value, int decimals = 2) {
     char buf[80]; std::snprintf(buf, sizeof buf, "%.*f", decimals, value); return buf;
@@ -49,16 +50,17 @@ void center(HWND w, HWND owner) {
 void disable(HWND w, std::initializer_list<int> ids) { for (int id : ids) EnableWindow(GetDlgItem(w, id), FALSE); }
 void readonly(HWND w, std::initializer_list<int> ids) { for (int id : ids) SendDlgItemMessageA(w, id, EM_SETREADONLY, TRUE, 0); }
 void help(HWND w) {
-    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.2.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; save recipe copies.\n\nYeast and water fields describe the selected database entries, as in the original recipe screen. Cancel discards changes in the yeast/water and extras/notes windows.\n\nRager IBU and color use the supplied settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nBrewing sessions, mash editing, inventory, database editing, alternate IBU formulas, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
+    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.3.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; load/save mash presets; save recipe copies.\n\nYeast and water fields describe the selected database entries, as in the original recipe screen. Cancel discards changes in the yeast/water and extras/notes windows.\n\nRager IBU and color use the supplied settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nBrewing sessions, mash graphs, inventory, database editing, alternate IBU formulas, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
 }
 
-bool chooseFile(HWND w, bool save, fs::path& path) {
+bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false) {
     wchar_t buffer[32768]{};
     if (save) wcscpy_s(buffer, path.filename().c_str());
     std::wstring initial = save ? savedDir.wstring() : (projectDir / L"Promash").wstring();
     OPENFILENAMEW of{}; of.lStructSize = sizeof of; of.hwndOwner = w; of.lpstrFile = buffer; of.nMaxFile = 32768;
-    of.lpstrFilter = L"ProMash recipes (*.rec)\0*.rec\0All files (*.*)\0*.*\0\0"; of.lpstrDefExt = L"rec";
+    of.lpstrFilter = mashFile ? L"ProMash mash schedules (*.msh)\0*.msh\0\0" : L"ProMash recipes (*.rec)\0*.rec\0All files (*.*)\0*.*\0\0"; of.lpstrDefExt = mashFile ? L"msh" : L"rec";
     of.lpstrInitialDir = initial.c_str(); of.lpstrTitle = save ? L"Save an editable recipe copy" : L"Open a ProMash recipe";
+    if(mashFile)of.lpstrTitle=save?L"Save a mash schedule copy":L"Load a ProMash mash schedule";
     of.Flags = OFN_EXPLORER | OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
     if (save ? GetSaveFileNameW(&of) : GetOpenFileNameW(&of)) { path = buffer; return true; }
     if (CommDlgExtendedError()) throw std::runtime_error("The file picker could not open.");
@@ -156,6 +158,7 @@ INT_PTR CALLBACK IngredientProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
 }
 
 struct Document { Recipe recipe; fs::path path; bool dirty = false, filling = false; };
+#include "mash_ui.inc"
 void styleFields(HWND w, const Recipe& r, int mixedId = 8051) {
     set(w, 8036, text(r.header, 126, 55)); set(w, 8035, text(r.header, 181, 55));
     set(w, 8043, r.header[126+1030] ? "BJCP" : "AHA");
@@ -358,7 +361,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             SendDlgItemMessageA(w,8048,EM_LIMITTEXT,84,0);
             readonly(w,{8017,8052,8007,8016,8049,8050});
             for(int menuId:{40027,40004,414})EnableMenuItem(GetMenu(w),menuId,MF_BYCOMMAND|MF_GRAYED);
-            disable(w,{9050,9051,9052,1352,8042,8010,1199,8059,414,8044,8018,8027,8001});
+            disable(w,{9050,9051,9052,1352,8042,8010,1199,414,8044,8018,8027,8001});
             CheckDlgButton(w,1490,BST_CHECKED);disable(w,{1490});set(w,1455,"Pts / Lbs");
             fillRecipe(w,*d);center(w,GetParent(w));return TRUE;
         }
@@ -394,6 +397,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             if(changed){next.recalculate(settings);d->recipe=std::move(next);d->dirty=true;fillRecipe(w,*d);SendDlgItemMessageA(w,list,LB_SETCURSEL,selection,0);}return TRUE;
         }
         if(id==8037){commitHeader(w,*d);Picker p{database(appDir/L"data/STYLES.DAT",1031),true};if(DialogBoxParamA(instance,MAKEINTRESOURCEA(20001),w,PickerProc,reinterpret_cast<LPARAM>(&p))==IDOK){const auto& b=p.records.at(p.selected);std::copy(b.begin(),b.end(),d->recipe.header.begin()+126);d->dirty=true;fillRecipe(w,*d);}return TRUE;}
+        if(id==8059){commitHeader(w,*d);if(editMash(w,d->recipe))d->dirty=true;fillRecipe(w,*d);return TRUE;}
         if(id==8058||id==8100){
             commitHeader(w,*d);Document draft=*d;
             INT_PTR result=DialogBoxParamA(instance,id==8058?"RECIPEEXTRADIALOG":"RECIPE4DIALOG",w,id==8058?NotesProc:YeastWaterProc,reinterpret_cast<LPARAM>(&draft));

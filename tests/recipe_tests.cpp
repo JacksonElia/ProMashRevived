@@ -1,4 +1,5 @@
 #include "recipe.h"
+#include "mash.h"
 #include <cmath>
 #include <iostream>
 #include <set>
@@ -18,6 +19,17 @@ int main(int argc, char** argv) {
             if (entry.path().extension() != ".rec") continue;
             auto bytes = read(entry.path()); auto recipe = Recipe::parse(bytes);
             require(recipe.serialize() == bytes, "Unedited round trip changed original bytes");
+            auto mash=Mash::fromRecipe(recipe);auto unchanged=recipe;mash.apply(unchanged);
+            require(unchanged.serialize()==bytes,"Unchanged mash lost original bytes");
+            put<int32_t>(mash.summary,33,152);mash.apply(unchanged);
+            auto expected=bytes;put<int32_t>(expected,bytes.size()-Recipe::TailSize+Mash::SummaryOffset+33,152);
+            require(unchanged.serialize()==expected,"Simple mash edit changed unrelated bytes");
+            if(mash.count()){
+                auto edited=Recipe::parse(bytes);auto detailed=Mash::fromRecipe(edited);auto s=detailed.step(0);
+                put<int32_t>(s,Mash::Rest,45);detailed.step(0,s);detailed.apply(edited);
+                expected=bytes;put<int32_t>(expected,bytes.size()-Recipe::TailSize+Mash::DetailOffset+Mash::Steps+Mash::Rest,45);
+                require(edited.serialize()==expected,"Detailed mash edit changed unrelated bytes");
+            }
             float storedGravity = recipe.gravity(), storedIbu = recipe.ibu();
             auto beforeTail = recipe.tail; recipe.recalculate(settings);
             require(std::abs(recipe.gravity() - storedGravity) < .00002f, "Gravity differs from original saved result");
@@ -63,9 +75,28 @@ int main(int argc, char** argv) {
         }
         auto malformed=original;const auto untouched=malformed.serialize();
         rejects([&]{malformed.selectYeast(Bytes(4));});rejects([&]{malformed.selectWater(Bytes(4));});require(malformed.serialize()==untouched,"Rejected selection changed recipe");
+        int presets=0;
+        for(const auto& entry:std::filesystem::directory_iterator(root))if(entry.path().extension()==".msh"){
+            const auto bytes=read(entry.path());auto m=Mash::fromRecipe(original);
+            put<float>(m.summary,57,get<float>(bytes,12));m.loadPreset(bytes);
+            require(m.preset(get<float>(bytes,4))==bytes,"Mash preset round trip changed bytes");
+            auto bad=bytes;bad.pop_back();rejects([&]{m.loadPreset(bad);});bad=bytes;put<uint32_t>(bad,0,51);rejects([&]{m.loadPreset(bad);});
+            require(m.preset(get<float>(bytes,4))==bytes,"Rejected mash load changed data");++presets;
+        }
+        require(presets==11,"Expected 11 mash presets");
+        auto m=Mash::fromRecipe(original);put<uint32_t>(m.detail,Mash::Count,0);put<int32_t>(m.detail,Mash::GrainTemperature,68);put<float>(m.detail,Mash::ThermalMass,0);put<float>(m.summary,57,15);
+        m.insert(0,"First rest");auto step=m.step(0);put<int32_t>(step,Mash::Start,150);put<int32_t>(step,Mash::Stop,148);m.step(0,step);m.recalculate(10);
+        require(get<int32_t>(m.step(0),Mash::Infuse)==160&&get<float>(m.step(0),Mash::Ratio)==1.5f,"Strike calculation differs from recovered arithmetic");
+        m.insert(1,"Second rest");step=m.step(1);put<int32_t>(step,Mash::Start,158);put<int32_t>(step,Mash::Stop,158);put<int32_t>(step,Mash::Infuse,210);m.step(1,step);m.recalculate(10);
+        require(std::abs(get<float>(m.step(1),Mash::Amount)-170.f/52)<.00001f,"Infusion calculation differs from recovered arithmetic");
+        auto beforeInvalid=m.detail;step=m.step(1);put<int32_t>(step,Mash::Infuse,158);m.step(1,step);const auto invalid=m.detail;rejects([&]{m.recalculate(10);});require(m.detail==invalid,"Failed mash calculation partially changed the schedule");
+        m.detail=beforeInvalid;rejects([&]{m.recalculate(0);});require(m.detail==beforeInvalid,"Zero-grain rejection changed schedule");
+        m.insert(1,"Middle");require(text(m.step(2),0,255)=="Second rest","Mash insertion lost following step");m.erase(1);require(text(m.step(1),0,255)=="Second rest","Mash deletion lost following step");
+        while(m.count()<50)m.insert(m.count(),"Capacity");rejects([&]{m.insert(50,"Too many");});require(m.count()==50,"Step capacity check failed");
         std::cout << count << " recipes: byte-identical unedited round trips; saved gravity regression; edited preservation; invalid-file rejection passed.\n";
         std::cout << "IBU diagnostic: " << ibuMatch << "/" << count << " match current supplied Rager settings within 0.02 IBU; maximum difference " << worstIbu << ". Historical files may use other settings.\n";
         std::cout << "124 yeast / 14 water / 26 extra database selections, edited persistence and unaffected-field preservation passed.\n";
+        std::cout << "58 recipe mash preservation / 11 exact preset round trips / strike and infusion arithmetic / invalid input / insertion and deletion checks passed.\n";
         return 0;
     } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
 }

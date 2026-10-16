@@ -18,7 +18,7 @@ All 58 supplied `.rec` lengths exactly match this layout. This is evidence for t
 | 1157 | hop records (635 bytes each), then grain records (529), then extras (589) |
 | variable | 23,936-byte tail |
 
-The tail contains yeast (473), water (222), mash summary (62), notes (4028), awards (4028), a text field (255), three 4-byte fields, 50 mash-step records (292 each), mash name (255), and a final flag (1). The rebuild selects yeast/water records and edits notes/awards; it preserves the rest. Notes/awards control mappings were checked against `004bfee0`.
+The tail contains yeast (473), water (222), mash summary (62), notes (4028), awards (4028), a text field (255), three 4-byte fields, 50 mash-step records (292 each), mash name (255), and a final flag (1). The rebuild selects yeast/water records and edits notes/awards and mash schedules; unexposed fields are preserved. Notes/awards control mappings were checked against `004bfee0`.
 
 ## Ingredient fields
 
@@ -49,7 +49,8 @@ Original grain/hop databases start with a uint32 count and have 1000 allocated r
 |---|---|---|
 | Yeast | 0, 55, 110 | name (55), lab (55), catalog (25) |
 | Yeast | 135, 136 | type and medium bytes |
-| Yeast | 455, 459, 463 | attenuation low/high and temperature Fahrenheit (floats) |
+| Yeast | 455, 459 | attenuation low/high (int32) |
+| Yeast | 463 | temperature Fahrenheit (float) |
 | Yeast | 467 | flocculation: 0 high, 1 medium, 2 low |
 | Water | 0 | name (27) |
 | Water | 27, 31, 35 | calcium, magnesium, sodium (floats) |

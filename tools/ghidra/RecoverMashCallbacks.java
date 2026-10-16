@@ -7,7 +7,9 @@ public class RecoverMashCallbacks extends GhidraScript {
     public void run() throws Exception {
         Path out = Paths.get(getScriptArgs()[0]); Files.createDirectories(out);
         DecompInterface decompiler = new DecompInterface(); decompiler.openProgram(currentProgram);
-        for (String value : new String[]{"0049f830", "004c9d60"}) {
+        String[] args = getScriptArgs();
+        String[] targets = args.length > 1 ? java.util.Arrays.copyOfRange(args, 1, args.length) : new String[]{"0049f830", "004c9d60"};
+        for (String value : targets) {
             var address = toAddr(value);
             Function function = getFunctionAt(address);
             if (function == null) { disassemble(address); function = createFunction(address, "RecoveredMash_" + value); }
