@@ -20,7 +20,11 @@ Settings settings;
 HFONT labelFont;
 HBITMAP background;
 std::vector<HBITMAP> bitmaps;
-const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water, mash schedules and notes. Rager IBU; US units. Disabled features are still being restored.";
+const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water, mash schedules, graphs and notes. Three IBU formulas; US units. Disabled features are still being restored.";
+
+const char* ibuFormulaName(int formula) {
+    return formula==1 ? "Garetz" : formula==2 ? "Tinseth" : "Rager";
+}
 
 std::string fmt(double value, int decimals = 2) {
     char buf[80]; std::snprintf(buf, sizeof buf, "%.*f", decimals, value); return buf;
@@ -50,7 +54,7 @@ void center(HWND w, HWND owner) {
 void disable(HWND w, std::initializer_list<int> ids) { for (int id : ids) EnableWindow(GetDlgItem(w, id), FALSE); }
 void readonly(HWND w, std::initializer_list<int> ids) { for (int id : ids) SendDlgItemMessageA(w, id, EM_SETREADONLY, TRUE, 0); }
 void help(HWND w) {
-    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.3.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; load/save mash presets; save recipe copies.\n\nYeast and water fields describe the selected database entries, as in the original recipe screen. Cancel discards changes in the yeast/water and extras/notes windows.\n\nRager IBU and color use the supplied settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nBrewing sessions, mash graphs, inventory, database editing, alternate IBU formulas, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
+    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.4.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Formula choices apply to subsequent calculations for this app run only; restarting reloads the supplied settings. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nBrewing sessions, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
 }
 
 bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false) {
@@ -192,7 +196,7 @@ void fillRecipe(HWND w, Document& d) {
     }
     SendDlgItemMessageA(w, 8026, LB_SETCURSEL, grainSel >= 0 ? std::min(grainSel, static_cast<int>(r.grains.size())-1) : 0, 0);
     SendDlgItemMessageA(w, 8025, LB_SETCURSEL, hopSel >= 0 ? std::min(hopSel, static_cast<int>(r.hops.size())-1) : 0, 0);
-    SetWindowTextA(w, ("ProMash Revived - " + r.name() + (d.dirty ? " *" : "") + " (Rager)").c_str());
+    SetWindowTextA(w, ("ProMash Revived - " + r.name() + (d.dirty ? " *" : "") + " (" + ibuFormulaName(settings.ibuFormula) + ")").c_str());
     d.filling = false;
 }
 bool commitHeader(HWND w, Document& d) {
@@ -214,6 +218,76 @@ bool commitHeader(HWND w, Document& d) {
     // Renaming alone does not invalidate saved calculation results.
     if (!std::equal(r.header.begin()+85,r.header.end(),d.recipe.header.begin()+85)) r.recalculate(settings);
     d.recipe = std::move(r); d.dirty = true; return true;
+}
+
+INT_PTR CALLBACK IbuFormulaProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
+    auto* draft=reinterpret_cast<Settings*>(GetWindowLongPtrA(w,DWLP_USER));
+    if(msg==WM_INITDIALOG){
+        draft=reinterpret_cast<Settings*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);
+        CheckRadioButton(w,808,810,808+draft->ibuFormula);
+        HWND selected=GetDlgItem(w,808+draft->ibuFormula);
+        SetWindowLongPtrA(selected,GWL_STYLE,GetWindowLongPtrA(selected,GWL_STYLE)|WS_TABSTOP);
+        center(w,GetParent(w));SetFocus(selected);return FALSE;
+    }
+    if(msg==WM_CLOSE){EndDialog(w,IDCANCEL);return TRUE;}
+    if(msg==WM_COMMAND&&draft){
+        const int id=LOWORD(wp);
+        if(id==IDCANCEL){EndDialog(w,IDCANCEL);return TRUE;}
+        if(id==IDOK){
+            draft->ibuFormula=IsDlgButtonChecked(w,810)==BST_CHECKED?2:IsDlgButtonChecked(w,809)==BST_CHECKED?1:0;
+            EndDialog(w,IDOK);return TRUE;
+        }
+    }
+    return FALSE;
+}
+INT_PTR CALLBACK TinsethProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
+    auto* draft=reinterpret_cast<Settings*>(GetWindowLongPtrA(w,DWLP_USER));
+    try{
+        if(msg==WM_INITDIALOG){
+            draft=reinterpret_cast<Settings*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);
+            number(w,1317,draft->tinsethVolumeFactor,2);SendDlgItemMessageA(w,1317,EM_LIMITTEXT,12,0);
+            center(w,GetParent(w));return TRUE;
+        }
+        if(msg==WM_CLOSE){EndDialog(w,IDCANCEL);return TRUE;}
+        if(!draft)return FALSE;
+        if(msg==WM_VSCROLL&&GetDlgCtrlID(reinterpret_cast<HWND>(lp))==1318){
+            const int action=LOWORD(wp);
+            if(action==SB_LINEUP||action==SB_LINEDOWN||action==SB_PAGEUP||action==SB_PAGEDOWN){
+                const double step=(action==SB_LINEUP||action==SB_LINEDOWN)?.01:.1;
+                const double delta=(action==SB_LINEUP||action==SB_PAGEUP)?step:-step;
+                number(w,1317,std::clamp(input(w,1317,1,100,"Tinseth concentration factor")+delta,1.0,100.0),2);
+            }
+            return TRUE;
+        }
+        if(msg==WM_COMMAND){
+            const int id=LOWORD(wp);
+            if(id==IDCANCEL){EndDialog(w,IDCANCEL);return TRUE;}
+            if(id==IDOK){
+                const double entered=input(w,1317,1,100,"Tinseth concentration factor");
+                if(field(w,1317)!=fmt(draft->tinsethVolumeFactor,2))draft->tinsethVolumeFactor=static_cast<float>(entered);
+                if(draft->tinsethVolumeFactor<1||draft->tinsethVolumeFactor>100)
+                    throw std::runtime_error("Tinseth concentration factor must be between 1 and 100.");
+                EndDialog(w,IDOK);return TRUE;
+            }
+        }
+    }catch(const std::exception& e){error(w,e);return TRUE;}
+    return FALSE;
+}
+void chooseIbuFormula(HWND w,Document& d) {
+    auto draftSettings=settings;
+    auto result=DialogBoxParamA(instance,"HOPFORMULATYPEDIALOG",w,IbuFormulaProc,reinterpret_cast<LPARAM>(&draftSettings));
+    if(result==-1)throw std::runtime_error("The IBU formula dialog could not be opened.");
+    if(result!=IDOK)return;
+    if(draftSettings.ibuFormula==2){
+        result=DialogBoxParamA(instance,"SYSTEMTINSETHDIALOG",w,TinsethProc,reinterpret_cast<LPARAM>(&draftSettings));
+        if(result==-1)throw std::runtime_error("The Tinseth adjustment dialog could not be opened.");
+        if(result!=IDOK)return;
+    }
+    Document next=d;commitHeader(w,next);
+    next.recipe.recalculate(draftSettings);
+    const bool changed=next.recipe.serialize()!=d.recipe.serialize();
+    settings=draftSettings;d.recipe=std::move(next.recipe);d.dirty=d.dirty||changed;
+    fillRecipe(w,d);
 }
 
 void fillYeastWater(HWND w, const Recipe& r) {
@@ -361,6 +435,8 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             SendDlgItemMessageA(w,8048,EM_LIMITTEXT,84,0);
             readonly(w,{8017,8052,8007,8016,8049,8050});
             for(int menuId:{40027,40004,414})EnableMenuItem(GetMenu(w),menuId,MF_BYCOMMAND|MF_GRAYED);
+            if(!AppendMenuA(GetMenu(w),MF_STRING,20010,"&IBU Formula..."))throw std::runtime_error("Could not add the IBU formula menu.");
+            DrawMenuBar(w);
             disable(w,{9050,9051,9052,1352,8042,8010,1199,414,8044,8018,8027,8001});
             CheckDlgButton(w,1490,BST_CHECKED);disable(w,{1490});set(w,1455,"Pts / Lbs");
             fillRecipe(w,*d);center(w,GetParent(w));return TRUE;
@@ -372,6 +448,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         if(d->filling)return FALSE;
         if(id==IDCANCEL || id==10060){closeDocument(w,*d);return TRUE;}
         if(id==415){help(w);return TRUE;}
+        if(id==20010){chooseIbuFormula(w,*d);return TRUE;}
         if(id==8004||id==40037){saveDocument(w,*d);return TRUE;}
         if(event==EN_KILLFOCUS && (id==8048||id==8028||id==8000||id==8019||id==8045)) {if(commitHeader(w,*d))fillRecipe(w,*d);return TRUE;}
         const bool grain = id==8024||id==8023||id==8020||id==8022||id==8021||(id==8026&&event==LBN_DBLCLK);

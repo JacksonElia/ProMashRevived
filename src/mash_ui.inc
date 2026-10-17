@@ -6,6 +6,7 @@ constexpr int DetailControls[]={1179,702,707,705,711};
 constexpr size_t DetailOffsets[]={Mash::Start,Mash::Stop,Mash::Infuse,Mash::Rest,Mash::Ramp};
 
 int whole(HWND w,int id,int high,const char* label){double value=input(w,id,0,high,label);if(value!=std::floor(value))throw std::runtime_error(std::string(label)+" must be a whole number.");return static_cast<int>(value);}
+#include "mash_graph_ui.inc"
 void mashWaterFields(HWND w,const MashDialog& d){
     number(w,1070,d.mash.quarts()/4,2);number(w,1006,d.mash.quarts(),2);
     number(w,1020,d.grain>0?d.mash.quarts()/d.grain:0,2);EnableWindow(GetDlgItem(w,1020),d.grain>0);
@@ -60,18 +61,27 @@ bool commitMash(HWND w,MashDialog& d){
     if(next.detail==d.mash.detail&&next.summary==d.mash.summary)return false;
     if(next.complex())next.recalculate(d.grain);next.validate();d.mash=std::move(next);return true;
 }
+struct MashNameDialog {Bytes next;HBRUSH ramp=nullptr,rest=nullptr;};
 INT_PTR CALLBACK MashNameProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
-    auto* s=reinterpret_cast<Bytes*>(GetWindowLongPtrA(w,DWLP_USER));
+    auto* d=reinterpret_cast<MashNameDialog*>(GetWindowLongPtrA(w,DWLP_USER));
     try{
-        if(msg==WM_INITDIALOG){s=reinterpret_cast<Bytes*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);set(w,1182,text(*s,0,255));SendDlgItemMessageA(w,1182,EM_LIMITTEXT,254,0);disable(w,{1184,1185,1186,1132});center(w,GetParent(w));return TRUE;}
+        if(msg==WM_INITDIALOG){d=reinterpret_cast<MashNameDialog*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);set(w,1182,text(d->next,0,255));SendDlgItemMessageA(w,1182,EM_LIMITTEXT,254,0);readonly(w,{1186,1132});d->ramp=CreateSolidBrush(get<uint32_t>(d->next,Mash::RampColor)&0xffffff);d->rest=CreateSolidBrush(get<uint32_t>(d->next,Mash::RestColor)&0xffffff);center(w,GetParent(w));return TRUE;}
+        if(!d)return FALSE;
+        if(msg==WM_DESTROY){DeleteObject(d->ramp);DeleteObject(d->rest);d->ramp=d->rest=nullptr;return TRUE;}
+        if(msg==WM_CTLCOLORSTATIC||msg==WM_CTLCOLOREDIT){int id=GetDlgCtrlID(reinterpret_cast<HWND>(lp));if(id==1186||id==1132){SetBkColor(reinterpret_cast<HDC>(wp),get<uint32_t>(d->next,id==1186?Mash::RampColor:Mash::RestColor)&0xffffff);return reinterpret_cast<INT_PTR>(id==1186?d->ramp:d->rest);}}
         if(msg==WM_CLOSE||(msg==WM_COMMAND&&LOWORD(wp)==IDCANCEL)){EndDialog(w,IDCANCEL);return TRUE;}
-        if(msg==WM_COMMAND&&LOWORD(wp)==10060){auto name=field(w,1182);if(name.empty())throw std::runtime_error("Enter a mash step name.");text(*s,0,255,name);EndDialog(w,IDOK);return TRUE;}
+        if(msg==WM_COMMAND&&(LOWORD(wp)==1184||LOWORD(wp)==1185)){
+            bool ramp=LOWORD(wp)==1184;size_t offset=ramp?Mash::RampColor:Mash::RestColor;
+            static COLORREF custom[16]{};CHOOSECOLORA choice{};choice.lStructSize=sizeof(choice);choice.hwndOwner=w;choice.rgbResult=get<uint32_t>(d->next,offset)&0xffffff;choice.lpCustColors=custom;choice.Flags=CC_FULLOPEN|CC_RGBINIT;
+            if(ChooseColorA(&choice)){put<uint32_t>(d->next,offset,choice.rgbResult);HBRUSH& brush=ramp?d->ramp:d->rest;DeleteObject(brush);brush=CreateSolidBrush(choice.rgbResult);InvalidateRect(GetDlgItem(w,ramp?1186:1132),nullptr,TRUE);}return TRUE;
+        }
+        if(msg==WM_COMMAND&&LOWORD(wp)==10060){auto name=field(w,1182);if(name.empty())throw std::runtime_error("Enter a mash step name.");text(d->next,0,255,name);EndDialog(w,IDOK);return TRUE;}
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
 }
 INT_PTR CALLBACK MashProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
     auto* d=reinterpret_cast<MashDialog*>(GetWindowLongPtrA(w,DWLP_USER));
     try{
-        if(msg==WM_INITDIALOG){d=reinterpret_cast<MashDialog*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);disable(w,{414,418,5002});readonly(w,{709,713});
+        if(msg==WM_INITDIALOG){d=reinterpret_cast<MashDialog*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);disable(w,{414});readonly(w,{709,713});
             if(auto graph=GetDlgItem(w,5002)){SetWindowLongPtrA(graph,GWL_STYLE,(GetWindowLongPtrA(graph,GWL_STYLE)&~(BS_TYPEMASK|BS_BITMAP|BS_ICON))|BS_PUSHBUTTON);set(w,5002,"Graph");}
             const int tabs[]={90,115,140,165,195,235,265,298};SendDlgItemMessageA(w,1189,LB_SETTABSTOPS,8,reinterpret_cast<LPARAM>(tabs));SendDlgItemMessageA(w,714,EM_LIMITTEXT,254,0);
             fillMash(w,*d);center(w,GetParent(w));return TRUE;}
@@ -89,6 +99,7 @@ INT_PTR CALLBACK MashProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(msg!=WM_COMMAND)return FALSE;const int id=LOWORD(wp),event=HIWORD(wp);
         if(id==IDCANCEL){EndDialog(w,IDCANCEL);return TRUE;}
         if(id==415){help(w);return TRUE;}
+        if(id==418||id==5002){commitMash(w,*d);fillMash(w,*d);showMashGraph(w,d->mash);return TRUE;}
         if(id==10060||id==999){commitMash(w,*d);EndDialog(w,IDOK);return TRUE;}
         if(event==EN_KILLFOCUS&&GetFocus()!=GetDlgItem(w,IDCANCEL)){
             if(commitMash(w,*d))fillMash(w,*d);return TRUE;
@@ -102,9 +113,13 @@ INT_PTR CALLBACK MashProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             commitMash(w,*d);auto next=d->mash;int selected=d->selected;
             if(id==10062){if(selected>=0){next.erase(selected);next.recalculate(d->grain);d->mash=std::move(next);}fillMash(w,*d);return TRUE;}
             Bytes s=id==10061?Bytes(Mash::StepSize):next.step(selected);
-            if(DialogBoxParamA(instance,"STEPNAMEDIALOG",w,MashNameProc,reinterpret_cast<LPARAM>(&s))!=IDOK)return TRUE;
-            if(id==10061){selected=std::max(0,selected+1);next.insert(selected,text(s,0,255));}else next.step(selected,s);
-            next.recalculate(d->grain);d->mash=std::move(next);d->selected=selected;fillMash(w,*d);return TRUE;
+            if(id==10061){put<uint32_t>(s,Mash::RampColor,255);put<uint32_t>(s,Mash::RestColor,65535);}
+            MashNameDialog name{s};
+            if(DialogBoxParamA(instance,"STEPNAMEDIALOG",w,MashNameProc,reinterpret_cast<LPARAM>(&name))!=IDOK)return TRUE;
+            s=std::move(name.next);
+            if(id==10061){selected=std::max(0,selected+1);next.insert(selected,text(s,0,255));auto added=next.step(selected);put<uint32_t>(added,Mash::RampColor,get<uint32_t>(s,Mash::RampColor));put<uint32_t>(added,Mash::RestColor,get<uint32_t>(s,Mash::RestColor));next.step(selected,added);}else next.step(selected,s);
+            // Renaming/recoloring does not alter cached infusion calculations.
+            if(id==10061)next.recalculate(d->grain);next.validate();d->mash=std::move(next);d->selected=selected;fillMash(w,*d);return TRUE;
         }
         if(id==10065||id==10063){commitMash(w,*d);fs::path path=L"Mash schedule.msh";
             if(chooseFile(w,id==10063,path,true)){

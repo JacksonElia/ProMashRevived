@@ -18,7 +18,15 @@ All offsets below are relative to the 23,936-byte recipe tail.
 
 Simple summary: byte 0 is type (2 single, 3 multi, 4 decoction); bytes 1–8 retain unexposed data. Six pairs of int32 temperature F / minutes begin at offsets 9, 17, 25, 33, 41, 49, corresponding to acid, protein, intermediate, saccharification, mash-out and sparge. Float quarts is at offset 57; the final byte is retained. Single mode disables the first three displayed rests without clearing their stored data. The recipe editor copies the stored summary at original `00581de0` to working buffer `00581900`.
 
-Detailed record offsets: name 0 (255 bytes); heating byte 255 (0 infusion, 1 direct); int32 start F 256, stop F 260, infusion F 264, rest minutes 268, ramp minutes 272; float ratio 276 and infusion quarts 280; graph colors 284 and 288. Graph colors are preserved but not yet editable. The first step is infusion. New steps insert after selection. The recovered list has `LBS_SORT`; use `LB_INSERTSTRING` to retain schedule order, as the original does.
+Detailed record offsets: name 0 (255 bytes); heating byte 255 (0 infusion, 1 direct); int32 start F 256, stop F 260, infusion F 264, rest minutes 268, ramp minutes 272; float ratio 276 and infusion quarts 280; graph colors 284 and 288 (Windows COLORREF, ramp and rest). Double-click a step to edit its name and colors; Cancel discards that dialog's edits. A color/name-only edit preserves cached physical calculations. The first step is infusion. New steps insert after selection. The recovered list has `LBS_SORT`; use `LB_INSERTSTRING` to retain schedule order, as the original does.
+
+## Graph reconstruction
+
+`0049b260` and `004c8940` provide the static references in `reconstructed/mash/` for simple and detailed rendering. Detailed steps include ramp and rest durations, a ramp from the previous rest endpoint, and cooling from Start to Stop during the rest. The initial ramp starts at the lower graph bound. A zero-duration rest leaves the endpoint at Start. Temperature bounds include all Start/Stop values with a 10 F margin. The portable graph model leaves recipe bytes untouched.
+
+The simple graph includes the reserved dough-in pair at summary offsets 1/5. It slopes from the dough-in temperature to the first enabled rest. Single infusion skips the three disabled early rests. Later transitions occupy the first five minutes of the following rest. The rebuild clamps transitions to shorter rest durations to avoid reversed time segments; this is a deliberate boundary difference. Simple colors are currently a fixed provisional palette, pending system-color settings integration.
+
+Both original graph dialogs now support minute spacing, Fahrenheit/Celsius labels, solid fill, and the original two-degree-Fahrenheit fine grid. Display preferences last only for that graph window. All 50 steps are plotted; the legend shows the first 12 plus a remaining count. Printing remains disabled. Native rendering is newly written GDI code, not a pixel-identical recreation of the original plotter; original-runtime comparison is still outstanding.
 
 ## Presets
 

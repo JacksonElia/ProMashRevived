@@ -90,4 +90,55 @@ Bytes Mash::preset(float grainPounds) const {
     put<int32_t>(b,8,get<int32_t>(detail,GrainTemperature));put<float>(b,12,quarts());put<float>(b,16,get<float>(detail,ThermalMass));
     b.insert(b.end(),detail.begin()+Steps,detail.begin()+Active);return b;
 }
+MashGraph MashGraph::fromMash(const Mash& mash) {
+    mash.validate();MashGraph graph;
+    auto range=[&](double temperature){
+        if(graph.legend.empty()){graph.minimumF=temperature-10;graph.maximumF=temperature+10;}
+        else{graph.minimumF=std::min(graph.minimumF,temperature-10);graph.maximumF=std::max(graph.maximumF,temperature+10);}
+    };
+    if(mash.complex()){
+        // Bounds and initial baseline: 004c7bb0 and 004c8940.
+        for(size_t i=0;i<mash.count();++i){auto step=mash.step(i);
+            range(get<int32_t>(step,Mash::Start));
+            graph.legend.push_back({text(step,0,255),get<uint32_t>(step,Mash::RestColor)&0xffffff});
+            range(get<int32_t>(step,Mash::Stop));
+        }
+        double previous=graph.minimumF;
+        for(size_t i=0;i<mash.count();++i){auto step=mash.step(i);
+            double start=get<int32_t>(step,Mash::Start),stop=get<int32_t>(step,Mash::Stop);
+            double ramp=get<int32_t>(step,Mash::Ramp),rest=get<int32_t>(step,Mash::Rest);
+            graph.segments.push_back({graph.minutes,graph.minutes+ramp,previous,start,get<uint32_t>(step,Mash::RampColor)&0xffffff});
+            graph.minutes+=ramp;previous=start;
+            // A zero-length rest leaves the pen at Start, not Stop (004c8d2a).
+            if(rest>0){graph.segments.push_back({graph.minutes,graph.minutes+rest,start,stop,get<uint32_t>(step,Mash::RestColor)&0xffffff});graph.minutes+=rest;previous=stop;}
+        }
+    }else{
+        constexpr const char* names[]={"Dough in","Acid rest","Protein rest","Intermediate","Saccharification","Mash out","Sparge"};
+        constexpr uint32_t colors[]={0x00a0ff,0x00ffff,0x80c080,0xffb080,0x00d0ff,0xc080ff,0xffff80};
+        struct Rest {size_t index;double temperature,minutes;};std::vector<Rest> rests;
+        for(size_t i=0;i<7;++i){
+            if(mash.summary[0]==2&&i>=1&&i<=3)continue;
+            int temperature=get<int32_t>(mash.summary,1+i*8),minutes=get<int32_t>(mash.summary,5+i*8);
+            if(temperature<0||temperature>10000||minutes<0||minutes>10000)throw std::runtime_error("Invalid simple mash graph temperature or time.");
+            if(!temperature||!minutes)continue;
+            range(temperature);graph.legend.push_back({names[i],colors[i]});rests.push_back({i,static_cast<double>(temperature),static_cast<double>(minutes)});
+        }
+        double previous=rests.empty()?0:rests.front().temperature;
+        for(size_t i=0;i<rests.size();++i){const auto& rest=rests[i];
+            // 0049bc21..0049bc78 draws the reserved dough-in interval from its
+            // temperature to the first enabled rest. A lone dough-in stays flat.
+            if(rest.index==0){double target=rests.size()>1?rests[1].temperature:rest.temperature;
+                graph.segments.push_back({graph.minutes,graph.minutes+rest.minutes,rest.temperature,target,colors[0]});
+                graph.minutes+=rest.minutes;previous=target;continue;
+            }
+            // Original 0049b260 includes a five-minute transition in the NEXT rest.
+            // Clamp short rests so their graph never runs backwards in time.
+            double ramp=i?std::min(5.0,rest.minutes):0;
+            if(ramp>0)graph.segments.push_back({graph.minutes,graph.minutes+ramp,previous,rest.temperature,colors[rest.index]});
+            graph.segments.push_back({graph.minutes+ramp,graph.minutes+rest.minutes,rest.temperature,rest.temperature,colors[rest.index]});
+            graph.minutes+=rest.minutes;previous=rest.temperature;
+        }
+    }
+    return graph;
+}
 }

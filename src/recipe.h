@@ -42,7 +42,9 @@ struct Settings {
     int ibuFormula = 0, colorFormula = 0;
     bool formAdjustment = true;
     float utilization = 1, plugBonus = .02f, pelletBonus = .10f;
+    float tinsethVolumeFactor = 1;
     int firstWortPercent = 5;
+    void validate() const;
     static Settings load(const std::filesystem::path&);
 };
 

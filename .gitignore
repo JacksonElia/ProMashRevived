@@ -7,3 +7,7 @@ __pycache__/
 runtime/
 build/
 Saved Recipes/
+analysis/rea-setup-plan.json
+analysis/rea-setup-result.json
+analysis/rea-*-snapshot.json
+analysis/rea-rager.json

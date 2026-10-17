@@ -1,0 +1,2718 @@
+[
+  {
+    "file": "BelgianWhite.rec",
+    "stored": 16.32033348083496,
+    "rager": 18.934825,
+    "delta": 2.614491519165039,
+    "batch": 5.0,
+    "wort": 5.0,
+    "points": 48.93744659423828,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Hallertauer",
+        "time": 60,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.0,
+        "stored": 7.507641315460205,
+        "rager": 8.9544,
+        "stored_to_rager": 0.8384304158246455
+      },
+      {
+        "name": "Crystal",
+        "time": 60,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 3.25,
+        "stored": 6.099958896636963,
+        "rager": 7.275449999999999,
+        "stored_to_rager": 0.8384304608837891
+      },
+      {
+        "name": "Hallertauer",
+        "time": 5,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.0,
+        "stored": 1.4966802597045898,
+        "rager": 1.4924,
+        "stored_to_rager": 1.0028680378615584
+      },
+      {
+        "name": "Crystal",
+        "time": 5,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 3.25,
+        "stored": 1.216052770614624,
+        "rager": 1.2125750000000002,
+        "stored_to_rager": 1.0028680870169877
+      }
+    ]
+  },
+  {
+    "file": "Bock In The Saddle (Again) - 6 gal.rec",
+    "stored": 68.31947326660156,
+    "rager": 68.3194737159102,
+    "delta": 4.493086436241356e-07,
+    "batch": 6.699999809265137,
+    "wort": 6.699999809265137,
+    "points": 83.10447692871094,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.600000023841858,
+        "alpha": 9.600000381469727,
+        "stored": 48.43563461303711,
+        "rager": 48.43563696430866,
+        "stored_to_rager": 0.9999999514557525
+      },
+      {
+        "name": "Perle",
+        "time": 40,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 7.800000190734863,
+        "stored": 13.085188865661621,
+        "rager": 13.085189430830916,
+        "stored_to_rager": 0.9999999568084744
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 40,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 4.199999809265137,
+        "stored": 5.032764911651611,
+        "rager": 5.032764899791252,
+        "stored_to_rager": 1.000000002356629
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 4.199999809265137,
+        "stored": 1.7658822536468506,
+        "rager": 1.7658824209793866,
+        "stored_to_rager": 0.9999999052414056
+      }
+    ]
+  },
+  {
+    "file": "Bock In The Saddle (Again).rec",
+    "stored": 68.0114517211914,
+    "rager": 68.0114441437079,
+    "delta": -7.577483501108873e-06,
+    "batch": 5.25,
+    "wort": 5.25,
+    "points": 79.73576354980469,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.340000033378601,
+        "alpha": 7.800000190734863,
+        "stored": 42.678653717041016,
+        "rager": 42.678651794444924,
+        "stored_to_rager": 1.0000000450481918
+      },
+      {
+        "name": "Perle",
+        "time": 40,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 5.400000095367432,
+        "stored": 16.757863998413086,
+        "rager": 16.757862745092186,
+        "stored_to_rager": 1.0000000747900206
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 40,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.5,
+        "stored": 6.347675323486328,
+        "rager": 6.347675161529027,
+        "stored_to_rager": 1.000000025514428
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.5,
+        "stored": 2.2272543907165527,
+        "rager": 2.227254442641764,
+        "stored_to_rager": 0.9999999766864485
+      }
+    ]
+  },
+  {
+    "file": "Bourbon Barrel Barleywine.rec",
+    "stored": 57.55144119262695,
+    "rager": 57.551438706786094,
+    "delta": -2.4858408593786407e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 101.4603500366211,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 75,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 14.399999618530273,
+        "stored": 51.867210388183594,
+        "rager": 51.86720689751503,
+        "stored_to_rager": 1.0000000673001068
+      },
+      {
+        "name": "Fuggle",
+        "time": 20,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 5.0,
+        "stored": 5.684232234954834,
+        "rager": 5.68423180927106,
+        "stored_to_rager": 1.0000000748885316
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 6.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Cent Ale with Citra (C3PA) - 10 Gallon.rec",
+    "stored": 14.324005126953125,
+    "rager": 14.324004100595218,
+    "delta": -1.026357907107922e-06,
+    "batch": 11.800000190734863,
+    "wort": 11.800000190734863,
+    "points": 48.43644332885742,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 9.899999618530273,
+        "stored": 8.263849258422852,
+        "rager": 8.263848495893216,
+        "stored_to_rager": 1.0000000922729448
+      },
+      {
+        "name": "Centennial",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.100000023841858,
+        "alpha": 9.899999618530273,
+        "stored": 6.060155391693115,
+        "rager": 6.060155604702002,
+        "stored_to_rager": 0.9999999648509212
+      },
+      {
+        "name": "Galaxy",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.5,
+        "alpha": 16.299999237060547,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Citra",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.5,
+        "alpha": 13.199999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Cascade",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 7.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Citra",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 12.800000190734863,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Galaxy",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 17.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Centennial Ale - 10 Gallon.rec",
+    "stored": 34.41984558105469,
+    "rager": 34.419848851812205,
+    "delta": 3.2707575172707948e-06,
+    "batch": 11.399999618530273,
+    "wort": 11.399999618530273,
+    "points": 47.66667175292969,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.8999999761581421,
+        "alpha": 9.899999618530273,
+        "stored": 19.246068954467773,
+        "rager": 19.246068366015095,
+        "stored_to_rager": 1.000000030575215
+      },
+      {
+        "name": "Centennial",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.7999999523162842,
+        "alpha": 9.899999618530273,
+        "stored": 10.264569282531738,
+        "rager": 10.26456979520805,
+        "stored_to_rager": 0.9999999500537945
+      },
+      {
+        "name": "Cascade",
+        "time": 5,
+        "form": 0,
+        "ounces": 2.0,
+        "alpha": 7.5,
+        "stored": 4.909210681915283,
+        "rager": 4.909210690589058,
+        "stored_to_rager": 0.9999999982331631
+      },
+      {
+        "name": "Cascade",
+        "time": -5,
+        "form": 0,
+        "ounces": 2.0,
+        "alpha": 7.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Centennial Ale.rec",
+    "stored": 34.50533676147461,
+    "rager": 34.50533721906228,
+    "delta": 4.575876673129642e-07,
+    "batch": 5.699999809265137,
+    "wort": 5.699999809265137,
+    "points": 47.66667175292969,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 9.600000381469727,
+        "stored": 20.736507415771484,
+        "rager": 20.736506809133626,
+        "stored_to_rager": 1.000000029254583
+      },
+      {
+        "name": "Centennial",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 9.399999618530273,
+        "stored": 8.663250923156738,
+        "rager": 8.663251166868344,
+        "stored_to_rager": 0.9999999718683436
+      },
+      {
+        "name": "Cascade",
+        "time": 5,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 7.800000190734863,
+        "stored": 5.105579376220703,
+        "rager": 5.105579243060305,
+        "stored_to_rager": 1.0000000260813497
+      },
+      {
+        "name": "Cascade",
+        "time": -5,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 7.800000190734863,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Cherrywood Smoked Porter.rec",
+    "stored": 31.04460334777832,
+    "rager": 31.044607789844566,
+    "delta": 4.442066245502474e-06,
+    "batch": 11.199999809265137,
+    "wort": 11.199999809265137,
+    "points": 65.50975799560547,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.100000023841858,
+        "alpha": 11.899999618530273,
+        "stored": 26.708765029907227,
+        "rager": 26.708768779652363,
+        "stored_to_rager": 0.9999998596062152
+      },
+      {
+        "name": "Willamette",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 5.099999904632568,
+        "stored": 2.7749364376068115,
+        "rager": 2.7749369929868712,
+        "stored_to_rager": 0.9999997998584973
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 1,
+        "form": 32,
+        "ounces": 0.8999999761581421,
+        "alpha": 5.099999904632568,
+        "stored": 1.5609017610549927,
+        "rager": 1.5609020172053318,
+        "stored_to_rager": 0.9999998358959522
+      }
+    ]
+  },
+  {
+    "file": "Chimay Doree Clone.rec",
+    "stored": 21.05776596069336,
+    "rager": 21.057764884263143,
+    "delta": -1.0764302160737316e-06,
+    "batch": 11.0,
+    "wort": 11.0,
+    "points": 41.737213134765625,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 12.300000190734863,
+        "stored": 16.520870208740234,
+        "rager": 16.520868935047773,
+        "stored_to_rager": 1.0000000770959727
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 3.799999952316284,
+        "stored": 4.536895751953125,
+        "rager": 4.536895949215369,
+        "stored_to_rager": 0.999999956520439
+      }
+    ]
+  },
+  {
+    "file": "Cloudburst DIPA.rec",
+    "stored": 48.43408203125,
+    "rager": 48.43408183755053,
+    "delta": -1.9369947068526017e-07,
+    "batch": 11.800000190734863,
+    "wort": 11.800000190734863,
+    "points": 72.58222961425781,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 2.0999999046325684,
+        "alpha": 12.300000190734863,
+        "stored": 48.43408203125,
+        "rager": 48.43408183755053,
+        "stored_to_rager": 1.000000003999239
+      },
+      {
+        "name": "Amarillo",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 8.100000381469727,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Citra",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 12.800000190734863,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Galaxy",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 17.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Mosaic",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 11.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Citra",
+        "time": -5,
+        "form": 32,
+        "ounces": 6.0,
+        "alpha": 12.800000190734863,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Galaxy",
+        "time": -5,
+        "form": 32,
+        "ounces": 3.0,
+        "alpha": 17.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Mosaic",
+        "time": -5,
+        "form": 32,
+        "ounces": 3.0,
+        "alpha": 11.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Cobblestone Kolsch.rec",
+    "stored": 24.363100051879883,
+    "rager": 24.363100047465757,
+    "delta": -4.414125953644543e-09,
+    "batch": 11.300000190734863,
+    "wort": 11.300000190734863,
+    "points": 47.54338073730469,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 60,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 2.4000000953674316,
+        "stored": 10.460007667541504,
+        "rager": 10.46000733290255,
+        "stored_to_rager": 1.0000000319922295
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.100000023841858,
+        "alpha": 3.0,
+        "stored": 7.19125509262085,
+        "rager": 7.191254911481962,
+        "stored_to_rager": 1.000000025188773
+      },
+      {
+        "name": "Mt. Hood",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 4.400000095367432,
+        "stored": 6.711838245391846,
+        "rager": 6.711837803081245,
+        "stored_to_rager": 1.000000065900073
+      }
+    ]
+  },
+  {
+    "file": "Company1_Red.rec",
+    "stored": 31.150405883789062,
+    "rager": 35.234152913730156,
+    "delta": 4.083747029941094,
+    "batch": 6.0,
+    "wort": 6.0,
+    "points": 51.01750946044922,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Cascade",
+        "time": 60,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 5.75,
+        "stored": 8.854511260986328,
+        "rager": 10.672329021279108,
+        "stored_to_rager": 0.8296700039261993
+      },
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 10.5,
+        "stored": 16.16910743713379,
+        "rager": 19.4886008214662,
+        "stored_to_rager": 0.8296699996709834
+      },
+      {
+        "name": "Cascade",
+        "time": 10,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 5.75,
+        "stored": 3.210395574569702,
+        "rager": 2.1344658042558216,
+        "stored_to_rager": 1.5040744940343524
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 5,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 4.75,
+        "stored": 2.9163918495178223,
+        "rager": 2.9387572667290303,
+        "stored_to_rager": 0.9923894982874507
+      }
+    ]
+  },
+  {
+    "file": "Copper Lager - 10 Gallon NC Edition.rec",
+    "stored": 32.78543472290039,
+    "rager": 32.78543910595338,
+    "delta": 4.38305298899877e-06,
+    "batch": 11.699999809265137,
+    "wort": 11.699999809265137,
+    "points": 53.36173629760742,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 12.300000190734863,
+        "stored": 30.551349639892578,
+        "rager": 30.55135428148741,
+        "stored_to_rager": 0.9999998480723706
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 2.299999952316284,
+        "stored": 0.888666033744812,
+        "rager": 0.8886662297828559,
+        "stored_to_rager": 0.9999997794019426
+      },
+      {
+        "name": "Tettnanger Tettnang",
+        "time": 1,
+        "form": 32,
+        "ounces": 1.5,
+        "alpha": 2.5999999046325684,
+        "stored": 1.3454183340072632,
+        "rager": 1.3454185946831174,
+        "stored_to_rager": 0.9999998062492557
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 2.299999952316284,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Copper Lager - 10 Gallon.rec",
+    "stored": 32.63818359375,
+    "rager": 32.63818943678106,
+    "delta": 5.843031061658621e-06,
+    "batch": 11.600000381469727,
+    "wort": 11.600000381469727,
+    "points": 52.71014404296875,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Tettnanger Tettnang",
+        "time": 60,
+        "form": 32,
+        "ounces": 2.200000047683716,
+        "alpha": 6.099999904632568,
+        "stored": 28.107236862182617,
+        "rager": 28.107240746055744,
+        "stored_to_rager": 0.9999998618194805
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 4.300000190734863,
+        "stored": 2.4016120433807373,
+        "rager": 2.401612316721699,
+        "stored_to_rager": 0.9999998861843937
+      },
+      {
+        "name": "Tettnanger Tettnang",
+        "time": 1,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 6.099999904632568,
+        "stored": 2.12933611869812,
+        "rager": 2.1293363740036155,
+        "stored_to_rager": 0.9999998801009091
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 4.300000190734863,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Copper Lager.rec",
+    "stored": 33.52778244018555,
+    "rager": 33.5277818750623,
+    "delta": -5.651232442005494e-07,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 51.594844818115234,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 14.800000190734863,
+        "stored": 31.169042587280273,
+        "rager": 31.169043579532364,
+        "stored_to_rager": 0.9999999681654624
+      },
+      {
+        "name": "Tettnanger",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 4.199999809265137,
+        "stored": 2.3587381839752197,
+        "rager": 2.358738295529938,
+        "stored_to_rager": 0.999999952705767
+      },
+      {
+        "name": "Czech Saaz",
+        "time": -5,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 3.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Coriander Ale - 10 Gallon.rec",
+    "stored": 26.436065673828125,
+    "rager": 26.436065333563487,
+    "delta": -3.402646377992369e-07,
+    "batch": 11.600000381469727,
+    "wort": 11.600000381469727,
+    "points": 45.9276008605957,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 8.800000190734863,
+        "stored": 22.416879653930664,
+        "rager": 22.416877911199542,
+        "stored_to_rager": 1.0000000777419198
+      },
+      {
+        "name": "Tettnanger",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 3.700000047683716,
+        "stored": 1.047253131866455,
+        "rager": 1.047253083924149,
+        "stored_to_rager": 1.0000000457791023
+      },
+      {
+        "name": "Perle",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 7.5,
+        "stored": 2.9719343185424805,
+        "rager": 2.971934338439797,
+        "stored_to_rager": 0.9999999933049272
+      },
+      {
+        "name": "Hallertauer",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 4.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Cascade",
+        "time": 0,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 5.900000095367432,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Coriander Ale.rec",
+    "stored": 26.447389602661133,
+    "rager": 26.44738712874215,
+    "delta": -2.473918982559553e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 45.92587661743164,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 8.800000190734863,
+        "stored": 22.416879653930664,
+        "rager": 22.416877911199542,
+        "stored_to_rager": 1.0000000777419198
+      },
+      {
+        "name": "Tettnanger",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.20000000298023224,
+        "alpha": 4.199999809265137,
+        "stored": 0.9510189890861511,
+        "rager": 0.9510189754790934,
+        "stored_to_rager": 1.000000014307872
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 3.4000000953674316,
+        "stored": 3.0794901847839355,
+        "rager": 3.079490242063516,
+        "stored_to_rager": 0.9999999813996551
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 2.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Cascade",
+        "time": 0,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 7.400000095367432,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Cuvee de Kurt.rec",
+    "stored": 35.23929977416992,
+    "rager": 35.23930366371583,
+    "delta": 3.8895459084642425e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 87.48957824707031,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 75,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 15.399999618530273,
+        "stored": 35.23929977416992,
+        "rager": 35.23930366371583,
+        "stored_to_rager": 0.9999998896247796
+      }
+    ]
+  },
+  {
+    "file": "Dubbel Vision.rec",
+    "stored": 23.981369018554688,
+    "rager": 23.98136811350322,
+    "delta": -9.050514684361133e-07,
+    "batch": 11.800000190734863,
+    "wort": 11.800000190734863,
+    "points": 64.41438293457031,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 15.399999618530273,
+        "stored": 23.981369018554688,
+        "rager": 23.98136811350322,
+        "stored_to_rager": 1.0000000377397764
+      }
+    ]
+  },
+  {
+    "file": "Dutch Pilsner - 10 Gallon.rec",
+    "stored": 32.18437957763672,
+    "rager": 32.18436956703158,
+    "delta": -1.001060513772245e-05,
+    "batch": 11.699999809265137,
+    "wort": 11.699999809265137,
+    "points": 50.97775650024414,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 12.300000190734863,
+        "stored": 25.76146697998047,
+        "rager": 25.761458690071425,
+        "stored_to_rager": 1.0000003217950173
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 5.0,
+        "alpha": 2.299999952316284,
+        "stored": 6.42291259765625,
+        "rager": 6.422910876960156,
+        "stored_to_rager": 1.0000002678997306
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 2.200000047683716,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Tettnanger",
+        "time": 0,
+        "form": 32,
+        "ounces": 3.0,
+        "alpha": 2.5999999046325684,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Dutch Pilsner.rec",
+    "stored": 33.84346389770508,
+    "rager": 33.84345417111573,
+    "delta": -9.726589347280878e-06,
+    "batch": 5.599999904632568,
+    "wort": 5.599999904632568,
+    "points": 50.14280700683594,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 10.0,
+        "stored": 21.97056770324707,
+        "rager": 21.97056265275261,
+        "stored_to_rager": 1.0000002298755175
+      },
+      {
+        "name": "Tettnanger",
+        "time": 30,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 4.199999809265137,
+        "stored": 9.412190437316895,
+        "rager": 9.412188613002888,
+        "stored_to_rager": 1.0000001938246332
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 2.0999999046325684,
+        "stored": 2.4607033729553223,
+        "rager": 2.460702905360232,
+        "stored_to_rager": 1.0000001900250084
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 3.4000000953674316,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Frambois.rec",
+    "stored": 11.531716346740723,
+    "rager": 17.23291120390439,
+    "delta": 5.701194857163667,
+    "batch": 5.0,
+    "wort": 5.0,
+    "points": 50.05000686645508,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Czech Saaz",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 3.5,
+        "stored": 11.531716346740723,
+        "rager": 17.23291120390439,
+        "stored_to_rager": 0.6691682101935296
+      }
+    ]
+  },
+  {
+    "file": "Hop Scotch IPA (AED) - 10 Gallon.rec",
+    "stored": 16.57483673095703,
+    "rager": 16.574836256663634,
+    "delta": -4.7429339744553545e-07,
+    "batch": 11.800000190734863,
+    "wort": 11.800000190734863,
+    "points": 57.75761795043945,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Simcoe",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 12.899999618530273,
+        "stored": 10.36596965789795,
+        "rager": 10.365968971459239,
+        "stored_to_rager": 1.0000000662204096
+      },
+      {
+        "name": "Simcoe",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 12.899999618530273,
+        "stored": 4.146387577056885,
+        "rager": 4.146387691560344,
+        "stored_to_rager": 0.9999999723847678
+      },
+      {
+        "name": "Amarillo",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 7.699999809265137,
+        "stored": 2.0624794960021973,
+        "rager": 2.0624795936440514,
+        "stored_to_rager": 0.9999999526580265
+      },
+      {
+        "name": "Amarillo",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 7.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Simcoe",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 12.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Azacca",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.8999999761581421,
+        "alpha": 12.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "El Dorado",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 14.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "El Dorado",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 14.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Azacca",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 12.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Amarillo",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 7.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Hop Scotch IPA - 10 Gallon.rec",
+    "stored": 33.60957336425781,
+    "rager": 33.60957881112041,
+    "delta": 5.446862594737922e-06,
+    "batch": 11.899999618530273,
+    "wort": 11.899999618530273,
+    "points": 58.676456451416016,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Simcoe",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 11.899999618530273,
+        "stored": 28.320894241333008,
+        "rager": 28.320896105595352,
+        "stored_to_rager": 0.9999999341736102
+      },
+      {
+        "name": "Simcoe",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 11.899999618530273,
+        "stored": 3.14676570892334,
+        "rager": 3.1467661089137886,
+        "stored_to_rager": 0.9999998728884083
+      },
+      {
+        "name": "Amarillo",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 8.100000381469727,
+        "stored": 2.141916275024414,
+        "rager": 2.1419165966112637,
+        "stored_to_rager": 0.9999998498602373
+      },
+      {
+        "name": "Simcoe",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 11.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Amarillo",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 8.100000381469727,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Amarillo",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 8.100000381469727,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Hop-a-Long IPA.rec",
+    "stored": 60.203067779541016,
+    "rager": 60.203075979264796,
+    "delta": 8.199723779966916e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 61.0689697265625,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.25,
+        "alpha": 9.100000381469727,
+        "stored": 45.76127624511719,
+        "rager": 45.76128448357083,
+        "stored_to_rager": 0.9999998199689161
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 30,
+        "form": 32,
+        "ounces": 0.75,
+        "alpha": 4.0,
+        "stored": 6.155142784118652,
+        "rager": 6.155143940647213,
+        "stored_to_rager": 0.9999998121037343
+      },
+      {
+        "name": "Cascade",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 5.900000095367432,
+        "stored": 3.995478868484497,
+        "rager": 3.995479666142376,
+        "stored_to_rager": 0.9999998003599203
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 4.0,
+        "stored": 4.29116678237915,
+        "rager": 4.291167888904375,
+        "stored_to_rager": 0.9999997421389112
+      },
+      {
+        "name": "Cascade",
+        "time": -5,
+        "form": 0,
+        "ounces": 2.0,
+        "alpha": 6.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Jamil's Best Bitter.rec",
+    "stored": 30.42362403869629,
+    "rager": 30.423622368488655,
+    "delta": -1.67020763441883e-06,
+    "batch": 11.399999618530273,
+    "wort": 11.399999618530273,
+    "points": 48.0999870300293,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Goldings - E.K.",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.399999976158142,
+        "alpha": 7.400000095367432,
+        "stored": 22.37814712524414,
+        "rager": 22.378145949596327,
+        "stored_to_rager": 1.0000000525355326
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 20,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 7.400000095367432,
+        "stored": 5.381411552429199,
+        "rager": 5.381411379524007,
+        "stored_to_rager": 1.0000000321300826
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 1,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 7.400000095367432,
+        "stored": 2.66406512260437,
+        "rager": 2.6640650393683205,
+        "stored_to_rager": 1.0000000312440005
+      },
+      {
+        "name": "Challenger",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 8.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Juicy Pale Ale (C3PA-AED) - 10 Gallon.rec",
+    "stored": 14.777521133422852,
+    "rager": 14.777520088752329,
+    "delta": -1.0446705225319874e-06,
+    "batch": 11.899999618530273,
+    "wort": 11.899999618530273,
+    "points": 47.50922393798828,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 10.300000190734863,
+        "stored": 8.525492668151855,
+        "rager": 8.525492334464856,
+        "stored_to_rager": 1.0000000391399098
+      },
+      {
+        "name": "Centennial",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.100000023841858,
+        "alpha": 10.300000190734863,
+        "stored": 6.25202751159668,
+        "rager": 6.252027754287473,
+        "stored_to_rager": 0.9999999611820671
+      },
+      {
+        "name": "El Dorado",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 14.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Azacca",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 12.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Citra",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 12.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Cascade",
+        "time": -5,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 5.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Citra",
+        "time": -5,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 12.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Azacca",
+        "time": -5,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 12.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "El Dorado",
+        "time": -5,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 14.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Kevin's Rogue RIS Clone.rec",
+    "stored": 88.38544464111328,
+    "rager": 88.38542368890506,
+    "delta": -2.0952208217295265e-05,
+    "batch": 5.0,
+    "wort": 5.0,
+    "points": 103.53033447265625,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Chinook",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.75,
+        "alpha": 13.0,
+        "stored": 88.38544464111328,
+        "rager": 88.38542368890506,
+        "stored_to_rager": 1.000000237055018
+      }
+    ]
+  },
+  {
+    "file": "Lost Cause Brown Ale - 10 Gal.rec",
+    "stored": 32.09677505493164,
+    "rager": 32.09677465513664,
+    "delta": -3.9979499888431747e-07,
+    "batch": 11.5,
+    "wort": 11.5,
+    "points": 46.9526252746582,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Azacca",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 12.0,
+        "stored": 25.695236206054688,
+        "rager": 25.695234817416768,
+        "stored_to_rager": 1.0000000540426242
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 20,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 7.400000095367432,
+        "stored": 6.4015398025512695,
+        "rager": 6.401539837719875,
+        "stored_to_rager": 0.9999999945062271
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 7.400000095367432,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Lost Cause Brown Ale.rec",
+    "stored": 35.36561584472656,
+    "rager": 35.36561616023515,
+    "delta": 3.155085863681961e-07,
+    "batch": 5.599999904632568,
+    "wort": 5.599999904632568,
+    "points": 47.94108963012695,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 7.099999904632568,
+        "stored": 31.220476150512695,
+        "rager": 31.22047515461993,
+        "stored_to_rager": 1.0000000318987063
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 4.0,
+        "stored": 4.145141124725342,
+        "rager": 4.14514100561522,
+        "stored_to_rager": 1.0000000287348783
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 4.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Midnight Dunkel.rec",
+    "stored": 20.339611053466797,
+    "rager": 20.339614302570926,
+    "delta": 3.2491041288551514e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 52.43965148925781,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 7.099999904632568,
+        "stored": 17.868377685546875,
+        "rager": 17.868380932642133,
+        "stored_to_rager": 0.9999998182770297
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 3.5,
+        "stored": 2.4712328910827637,
+        "rager": 2.4712333699287936,
+        "stored_to_rager": 0.9999998062319667
+      }
+    ]
+  },
+  {
+    "file": "Munich Dunkel - 10 Gallon.rec",
+    "stored": 22.513151168823242,
+    "rager": 22.513152054916354,
+    "delta": 8.860931117737891e-07,
+    "batch": 11.600000381469727,
+    "wort": 11.600000381469727,
+    "points": 52.31544876098633,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.30000001192092896,
+        "alpha": 12.300000190734863,
+        "stored": 7.743521213531494,
+        "rager": 7.743521719305903,
+        "stored_to_rager": 0.999999934684188
+      },
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 14.699999809265137,
+        "stored": 12.339268684387207,
+        "rager": 12.33926972408648,
+        "stored_to_rager": 0.9999999157406154
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 4.300000190734863,
+        "stored": 2.4303603172302246,
+        "rager": 2.430360611523971,
+        "stored_to_rager": 0.9999998789094322
+      }
+    ]
+  },
+  {
+    "file": "Munich Helles - 10 Gallon.rec",
+    "stored": 20.481346130371094,
+    "rager": 20.48134149320412,
+    "delta": -4.637166973964213e-06,
+    "batch": 11.300000190734863,
+    "wort": 11.300000190734863,
+    "points": 51.488914489746094,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 12.300000190734863,
+        "stored": 18.623994827270508,
+        "rager": 18.623989738366557,
+        "stored_to_rager": 1.0000002732445636
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.399999976158142,
+        "alpha": 2.299999952316284,
+        "stored": 1.8573521375656128,
+        "rager": 1.857351754837563,
+        "stored_to_rager": 1.000000206061156
+      }
+    ]
+  },
+  {
+    "file": "Oatmeal Stout - 10 Gallon.rec",
+    "stored": 50.06717300415039,
+    "rager": 50.0671628946232,
+    "delta": -1.0109527188717493e-05,
+    "batch": 11.399999618530273,
+    "wort": 11.399999618530273,
+    "points": 50.46931076049805,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.7999999523162842,
+        "alpha": 11.800000190734863,
+        "stored": 45.77212142944336,
+        "rager": 45.77211229417095,
+        "stored_to_rager": 1.000000199581622
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 7.400000095367432,
+        "stored": 4.295051574707031,
+        "rager": 4.2950506004522495,
+        "stored_to_rager": 1.0000002268319683
+      }
+    ]
+  },
+  {
+    "file": "Oatmeal Stout.rec",
+    "stored": 50.34971237182617,
+    "rager": 50.34970847284682,
+    "delta": -3.8989793509358606e-06,
+    "batch": 5.699999809265137,
+    "wort": 5.699999809265137,
+    "points": 52.035099029541016,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.75,
+        "alpha": 14.800000190734863,
+        "stored": 47.47014236450195,
+        "rager": 47.47013854421225,
+        "stored_to_rager": 1.000000080477745
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 4.0,
+        "stored": 2.8795700073242188,
+        "rager": 2.8795699286345764,
+        "stored_to_rager": 1.0000000273268732
+      }
+    ]
+  },
+  {
+    "file": "Ol' Yeller Golden Ale.rec",
+    "stored": 32.76996612548828,
+    "rager": 32.769963243019816,
+    "delta": -2.882468464804333e-06,
+    "batch": 5.699999809265137,
+    "wort": 5.699999809265137,
+    "points": 49.89468765258789,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 10.0,
+        "stored": 21.600528717041016,
+        "rager": 21.60052706785303,
+        "stored_to_rager": 1.0000000763494326
+      },
+      {
+        "name": "Tettnanger",
+        "time": 30,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 4.0,
+        "stored": 8.81301498413086,
+        "rager": 8.813015043684038,
+        "stored_to_rager": 0.9999999932425875
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.5,
+        "stored": 2.3564209938049316,
+        "rager": 2.356421131482748,
+        "stored_to_rager": 0.99999994157334
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 3.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Old School Munich Dunkel.rec",
+    "stored": 23.67229652404785,
+    "rager": 23.672297757761363,
+    "delta": 1.2337135117945763e-06,
+    "batch": 11.100000381469727,
+    "wort": 11.100000381469727,
+    "points": 54.67198944091797,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Mt. Hood",
+        "time": 60,
+        "form": 32,
+        "ounces": 2.299999952316284,
+        "alpha": 4.400000095367432,
+        "stored": 21.93806266784668,
+        "rager": 21.938063491308053,
+        "stored_to_rager": 0.9999999624642634
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 3.0,
+        "stored": 1.734234094619751,
+        "rager": 1.7342342664533112,
+        "stored_to_rager": 0.9999999009167541
+      }
+    ]
+  },
+  {
+    "file": "REVISED Bock In The Saddle (Again).rec",
+    "stored": 68.16488647460938,
+    "rager": 68.16488710335788,
+    "delta": 6.287485092570932e-07,
+    "batch": 5.300000190734863,
+    "wort": 5.300000190734863,
+    "points": 77.05616760253906,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.340000033378601,
+        "alpha": 7.800000190734863,
+        "stored": 42.774940490722656,
+        "rager": 42.774940569483626,
+        "stored_to_rager": 0.9999999981587123
+      },
+      {
+        "name": "Perle",
+        "time": 40,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 5.400000095367432,
+        "stored": 16.795671463012695,
+        "rager": 16.79567073592946,
+        "stored_to_rager": 1.0000000432899196
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 40,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.5,
+        "stored": 6.361996173858643,
+        "rager": 6.361996369907187,
+        "stored_to_rager": 0.99999996918443
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 4.5,
+        "stored": 2.2322793006896973,
+        "rager": 2.2322794280376095,
+        "stored_to_rager": 0.9999999429516258
+      }
+    ]
+  },
+  {
+    "file": "Roast'n Rye Ale - 10 Gallon.rec",
+    "stored": 26.002304077148438,
+    "rager": 26.002303219102743,
+    "delta": -8.580456949403015e-07,
+    "batch": 11.600000381469727,
+    "wort": 11.600000381469727,
+    "points": 48.777591705322266,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.8999999761581421,
+        "alpha": 12.600000381469727,
+        "stored": 24.072669982910156,
+        "rager": 24.072668642418563,
+        "stored_to_rager": 1.0000000556852093
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 2.700000047683716,
+        "stored": 1.9296345710754395,
+        "rager": 1.9296345766841783,
+        "stored_to_rager": 0.9999999970933674
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 0,
+        "form": 32,
+        "ounces": 2.0,
+        "alpha": 2.700000047683716,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Roast'n Rye Ale.rec",
+    "stored": 25.748981475830078,
+    "rager": 25.74898198712741,
+    "delta": 5.112973333609716e-07,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 49.41940689086914,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 13.100000381469727,
+        "stored": 22.247053146362305,
+        "rager": 22.24705269166585,
+        "stored_to_rager": 1.0000000204385031
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 3.5,
+        "stored": 3.50192928314209,
+        "rager": 3.50192929546156,
+        "stored_to_rager": 0.9999999964820905
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 3.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Rocky Mountain Amber Ale.rec",
+    "stored": 21.118799209594727,
+    "rager": 21.11879253280486,
+    "delta": -6.676789865878163e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 50.04828643798828,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 75,
+        "form": 0,
+        "ounces": 0.75,
+        "alpha": 5.199999809265137,
+        "stored": 16.05229377746582,
+        "rager": 16.052288861039322,
+        "stored_to_rager": 1.0000003062757306
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 0,
+        "ounces": 0.75,
+        "alpha": 5.199999809265137,
+        "stored": 5.066505432128906,
+        "rager": 5.0665036717655365,
+        "stored_to_rager": 1.0000003474513164
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 0,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 5.199999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Rocky Mountain II.rec",
+    "stored": 21.93340492248535,
+    "rager": 21.933404234670874,
+    "delta": -6.878144773736494e-07,
+    "batch": 5.699999809265137,
+    "wort": 5.699999809265137,
+    "points": 50.92633056640625,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Tettnanger",
+        "time": 55,
+        "form": 32,
+        "ounces": 0.75,
+        "alpha": 5.5,
+        "stored": 17.738277435302734,
+        "rager": 17.738277288739006,
+        "stored_to_rager": 1.0000000082625684
+      },
+      {
+        "name": "Tettnanger",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.25,
+        "alpha": 5.5,
+        "stored": 1.990628957748413,
+        "rager": 1.9906288957362668,
+        "stored_to_rager": 1.0000000311520376
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 0,
+        "ounces": 0.25,
+        "alpha": 6.699999809265137,
+        "stored": 2.204498052597046,
+        "rager": 2.204498050195601,
+        "stored_to_rager": 1.0000000010893386
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 0,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 6.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Rocky Mountain III.rec",
+    "stored": 21.512489318847656,
+    "rager": 21.512488769702706,
+    "delta": -5.491449499572809e-07,
+    "batch": 5.699999809265137,
+    "wort": 5.699999809265137,
+    "points": 49.68421936035156,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 75,
+        "form": 32,
+        "ounces": 0.25,
+        "alpha": 14.800000190734863,
+        "stored": 17.050016403198242,
+        "rager": 17.050016251957253,
+        "stored_to_rager": 1.0000000088704308
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 20,
+        "form": 0,
+        "ounces": 0.75,
+        "alpha": 4.5,
+        "stored": 4.462472438812256,
+        "rager": 4.462472517745454,
+        "stored_to_rager": 0.9999999823117796
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 0,
+        "form": 0,
+        "ounces": 0.75,
+        "alpha": 4.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Rocky Mountain IV - 10 Gallon.rec",
+    "stored": 22.736949920654297,
+    "rager": 22.736944214444165,
+    "delta": -5.706210131961598e-06,
+    "batch": 11.199999809265137,
+    "wort": 11.199999809265137,
+    "points": 50.07855987548828,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 75,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 12.300000190734863,
+        "stored": 20.184247970581055,
+        "rager": 20.18424398200108,
+        "stored_to_rager": 1.000000197608589
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 20,
+        "form": 32,
+        "ounces": 1.5,
+        "alpha": 2.299999952316284,
+        "stored": 2.552700996398926,
+        "rager": 2.552700232443083,
+        "stored_to_rager": 1.0000002992736212
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 0,
+        "form": 32,
+        "ounces": 1.5,
+        "alpha": 2.299999952316284,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Rocky Mountain IV.rec",
+    "stored": 21.795703887939453,
+    "rager": 21.795703300838213,
+    "delta": -5.87101240512311e-07,
+    "batch": 5.599999904632568,
+    "wort": 5.599999904632568,
+    "points": 48.74376678466797,
+    "boil": 75,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 75,
+        "form": 32,
+        "ounces": 0.25,
+        "alpha": 14.800000190734863,
+        "stored": 17.354480743408203,
+        "rager": 17.354480542710007,
+        "stored_to_rager": 1.0000000115646328
+      },
+      {
+        "name": "Mt. Hood",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.6000000238418579,
+        "alpha": 5.0,
+        "stored": 4.441222667694092,
+        "rager": 4.441222758128207,
+        "stored_to_rager": 0.9999999796375637
+      },
+      {
+        "name": "Mt. Hood",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.75,
+        "alpha": 5.0,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Sasquatch Actual.rec",
+    "stored": 25.456113815307617,
+    "rager": 37.08650482045761,
+    "delta": 11.630391005149995,
+    "batch": 5.300000190734863,
+    "wort": 5.300000190734863,
+    "points": 63.63722229003906,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Columbus",
+        "time": 60,
+        "form": 0,
+        "ounces": 0.4199999272823334,
+        "alpha": 15.0,
+        "stored": 16.669761657714844,
+        "rager": 24.911172065334764,
+        "stored_to_rager": 0.6691680991161276
+      },
+      {
+        "name": "Cascade",
+        "time": 30,
+        "form": 0,
+        "ounces": 1.0499995946884155,
+        "alpha": 5.75,
+        "stored": 8.786352157592773,
+        "rager": 12.175332755122849,
+        "stored_to_rager": 0.7216519116404322
+      },
+      {
+        "name": "Cascade",
+        "time": 0,
+        "form": 0,
+        "ounces": 1.0499995946884155,
+        "alpha": 5.75,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Scott C's Rauchbier (Adapted to Ale Sept 08).rec",
+    "stored": 28.293537139892578,
+    "rager": 28.293530967422562,
+    "delta": -6.172470015997078e-06,
+    "batch": 5.699999809265137,
+    "wort": 5.699999809265137,
+    "points": 55.70235824584961,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.699999988079071,
+        "alpha": 8.800000190734863,
+        "stored": 25.874135971069336,
+        "rager": 25.87413163186823,
+        "stored_to_rager": 1.0000001677042216
+      },
+      {
+        "name": "Perle",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.10000000149011612,
+        "alpha": 7.599999904632568,
+        "stored": 0.8512702584266663,
+        "rager": 0.8512701296603914,
+        "stored_to_rager": 1.0000001512637062
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 3.5,
+        "stored": 1.5681294202804565,
+        "rager": 1.5681292058939384,
+        "stored_to_rager": 1.0000001367148301
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 2.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Scott C's Rauchbier (Revised Jan 05).rec",
+    "stored": 28.55480194091797,
+    "rager": 28.55480484692317,
+    "delta": 2.9060052000318137e-06,
+    "batch": 5.75,
+    "wort": 5.75,
+    "points": 55.667259216308594,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.8999999761581421,
+        "alpha": 7.099999904632568,
+        "stored": 26.61135482788086,
+        "rager": 26.61135670530629,
+        "stored_to_rager": 0.9999999294502174
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 3.5,
+        "stored": 1.9434479475021362,
+        "rager": 1.9434481416168803,
+        "stored_to_rager": 0.9999999001183825
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 2.5,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Scott C's Rauchbier.rec",
+    "stored": 27.64862632751465,
+    "rager": 27.648630022789742,
+    "delta": 3.6952750939178713e-06,
+    "batch": 5.75,
+    "wort": 5.75,
+    "points": 55.883731842041016,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.800000011920929,
+        "alpha": 7.800000190734863,
+        "stored": 25.959352493286133,
+        "rager": 25.95935581960795,
+        "stored_to_rager": 0.9999998718642389
+      },
+      {
+        "name": "Hallertau Hersbrucker",
+        "time": 15,
+        "form": 0,
+        "ounces": 0.25,
+        "alpha": 6.699999809265137,
+        "stored": 1.6892738342285156,
+        "rager": 1.689274203181793,
+        "stored_to_rager": 0.999999781590652
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 0,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 3.4000000953674316,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Slam Dunkel1.rec",
+    "stored": 17.809673309326172,
+    "rager": 17.809674720940443,
+    "delta": 1.411614270807604e-06,
+    "batch": 5.099999904632568,
+    "wort": 5.099999904632568,
+    "points": 63.27197265625,
+    "boil": 90,
+    "hops": [
+      {
+        "name": "Czech Saaz",
+        "time": 60,
+        "form": 0,
+        "ounces": 1.0,
+        "alpha": 3.6600000858306885,
+        "stored": 15.065502166748047,
+        "rager": 15.065503015603118,
+        "stored_to_rager": 0.99999994365571
+      },
+      {
+        "name": "Tettnanger",
+        "time": 15,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 5.0,
+        "stored": 2.744171380996704,
+        "rager": 2.7441717053373225,
+        "stored_to_rager": 0.999999881807462
+      }
+    ]
+  },
+  {
+    "file": "Sublimely Self-Righteous Ale Clone.rec",
+    "stored": 76.59799194335938,
+    "rager": 76.59799250376405,
+    "delta": 5.604046720009137e-07,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 80.57760620117188,
+    "boil": 90,
+    "hops": [
+      {
+        "name": "Chinook",
+        "time": 90,
+        "form": 0,
+        "ounces": 1.600000023841858,
+        "alpha": 13.0,
+        "stored": 76.59799194335938,
+        "rager": 76.59799250376405,
+        "stored_to_rager": 0.9999999926838203
+      },
+      {
+        "name": "Amarillo",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 7.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Simcoe",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.4000000059604645,
+        "alpha": 12.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Amarillo",
+        "time": -5,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 7.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      },
+      {
+        "name": "Simcoe",
+        "time": -5,
+        "form": 32,
+        "ounces": 1.100000023841858,
+        "alpha": 12.899999618530273,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Tabernash Hefeweizen (6 Gal.).rec",
+    "stored": 12.526268005371094,
+    "rager": 12.526265722864498,
+    "delta": -2.2825065961740165e-06,
+    "batch": 7.0,
+    "wort": 7.0,
+    "points": 52.114280700683594,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.20000000298023224,
+        "alpha": 15.399999618530273,
+        "stored": 10.721485137939453,
+        "rager": 10.721482787045218,
+        "stored_to_rager": 1.000000219269506
+      },
+      {
+        "name": "Magnum",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.10000000149011612,
+        "alpha": 15.399999618530273,
+        "stored": 1.8047832250595093,
+        "rager": 1.8047829358192786,
+        "stored_to_rager": 1.0000001602631678
+      }
+    ]
+  },
+  {
+    "file": "Tabernash Hefeweizen.rec",
+    "stored": 12.491975784301758,
+    "rager": 12.491978314310273,
+    "delta": 2.5300085155777197e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 51.71831130981445,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Northern Brewer",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.25,
+        "alpha": 8.800000190734863,
+        "stored": 9.260799407958984,
+        "rager": 9.260800732001686,
+        "stored_to_rager": 0.9999998570271903
+      },
+      {
+        "name": "Perle",
+        "time": 20,
+        "form": 32,
+        "ounces": 0.30000001192092896,
+        "alpha": 7.599999904632568,
+        "stored": 3.2311770915985107,
+        "rager": 3.231177582308588,
+        "stored_to_rager": 0.9999998481327427
+      }
+    ]
+  },
+  {
+    "file": "Tarheel Alt.rec",
+    "stored": 35.09913635253906,
+    "rager": 35.09913455788989,
+    "delta": -1.7946491723819236e-06,
+    "batch": 11.300000190734863,
+    "wort": 11.300000190734863,
+    "points": 49.47520065307617,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 1.2000000476837158,
+        "alpha": 12.399999618530273,
+        "stored": 32.426021575927734,
+        "rager": 32.42602173445387,
+        "stored_to_rager": 0.9999999951111445
+      },
+      {
+        "name": "Tettnanger Tettnang",
+        "time": 15,
+        "form": 32,
+        "ounces": 1.0,
+        "alpha": 4.599999904632568,
+        "stored": 2.6731128692626953,
+        "rager": 2.6731128234360226,
+        "stored_to_rager": 1.000000017143561
+      }
+    ]
+  },
+  {
+    "file": "Tejas Oktoberfest - 10 Gallon.rec",
+    "stored": 24.72749900817871,
+    "rager": 24.7275053974127,
+    "delta": 6.389233988102205e-06,
+    "batch": 11.0,
+    "wort": 11.0,
+    "points": 55.987667083740234,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Magnum",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.8999999761581421,
+        "alpha": 12.300000190734863,
+        "stored": 24.060951232910156,
+        "rager": 24.06095676718014,
+        "stored_to_rager": 0.9999997699896127
+      },
+      {
+        "name": "Hallertauer Mittelfruh",
+        "time": 15,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 2.299999952316284,
+        "stored": 0.666548490524292,
+        "rager": 0.6665486302325597,
+        "stored_to_rager": 0.9999997904004878
+      }
+    ]
+  },
+  {
+    "file": "Thai Beer.rec",
+    "stored": 13.08226203918457,
+    "rager": 13.082261007479694,
+    "delta": -1.0317048761976366e-06,
+    "batch": 5.800000190734863,
+    "wort": 5.800000190734863,
+    "points": 50.56117630004883,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Centennial",
+        "time": 60,
+        "form": 32,
+        "ounces": 0.30000001192092896,
+        "alpha": 10.300000190734863,
+        "stored": 13.082261085510254,
+        "rager": 13.082261007479694,
+        "stored_to_rager": 1.0000000059646081
+      },
+      {
+        "name": "Amarillo",
+        "time": 0,
+        "form": 32,
+        "ounces": 0.30000001192092896,
+        "alpha": 7.699999809265137,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  },
+  {
+    "file": "Trappist Tripel.rec",
+    "stored": 33.73355484008789,
+    "rager": 33.733563697655214,
+    "delta": 8.857567323161675e-06,
+    "batch": 6.0,
+    "wort": 6.0,
+    "points": 79.94157409667969,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Tettnanger Tettnang",
+        "time": 60,
+        "form": 32,
+        "ounces": 3.5,
+        "alpha": 2.5999999046325684,
+        "stored": 32.48416519165039,
+        "rager": 32.48417240546382,
+        "stored_to_rager": 0.9999997779283603
+      },
+      {
+        "name": "Czech Saaz",
+        "time": 10,
+        "form": 32,
+        "ounces": 0.5,
+        "alpha": 3.5,
+        "stored": 1.249390959739685,
+        "rager": 1.2493912921913928,
+        "stored_to_rager": 0.9999997339090565
+      }
+    ]
+  },
+  {
+    "file": "VictoryIPA.rec",
+    "stored": 44.531524658203125,
+    "rager": 53.46358924619041,
+    "delta": 8.932064587987284,
+    "batch": 6.0,
+    "wort": 6.0,
+    "points": 59.06665802001953,
+    "boil": 60,
+    "hops": [
+      {
+        "name": "Cascade",
+        "time": 60,
+        "form": 0,
+        "ounces": 3.0,
+        "alpha": 4.349999904632568,
+        "stored": 37.84049606323242,
+        "rager": 46.578014298090544,
+        "stored_to_rager": 0.8124111049702625
+      },
+      {
+        "name": "Cascade",
+        "time": 5,
+        "form": 0,
+        "ounces": 2.0,
+        "alpha": 4.349999904632568,
+        "stored": 5.029109001159668,
+        "rager": 5.175334922010061,
+        "stored_to_rager": 0.9717456120127584
+      },
+      {
+        "name": "Goldings - E.K.",
+        "time": 5,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 5.75,
+        "stored": 1.66191828250885,
+        "rager": 1.7102400260898072,
+        "stored_to_rager": 0.9717456363762944
+      },
+      {
+        "name": "Cascade",
+        "time": -5,
+        "form": 0,
+        "ounces": 0.5,
+        "alpha": 5.75,
+        "stored": 0.0,
+        "rager": 0.0,
+        "stored_to_rager": null
+      }
+    ]
+  }
+]

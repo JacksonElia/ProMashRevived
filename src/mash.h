@@ -30,8 +30,10 @@ struct MashSegment {
     double begin, end, startF, stopF;
     uint32_t color;
 };
+struct MashLegend { std::string name; uint32_t color; };
 struct MashGraph {
     std::vector<MashSegment> segments;
+    std::vector<MashLegend> legend;
     double minutes=0, minimumF=60, maximumF=180;
     static MashGraph fromMash(const Mash&);
 };
