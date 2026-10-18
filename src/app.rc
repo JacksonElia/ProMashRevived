@@ -1,7 +1,7 @@
 #include <windows.h>
 1 VERSIONINFO
-FILEVERSION 0,6,0,0
-PRODUCTVERSION 0,6,0,0
+FILEVERSION 0,7,0,0
+PRODUCTVERSION 0,7,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -11,13 +11,22 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "ProMash Revived - editable reconstruction milestone"
       VALUE "ProductName", "ProMash Revived"
-      VALUE "ProductVersion", "0.6.0"
+      VALUE "ProductVersion", "0.7.0"
     END
   END
   BLOCK "VarFileInfo"
   BEGIN
     VALUE "Translation", 0x409, 1200
   END
+END
+
+20031 DIALOGEX 0, 0, 360, 285
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Session recipe details (read-only)"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  EDITTEXT 20201, 8, 8, 344, 244, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+  DEFPUSHBUTTON "Close", IDOK, 292, 262, 60, 16
 END
 
 20020 DIALOGEX 0, 0, 340, 322

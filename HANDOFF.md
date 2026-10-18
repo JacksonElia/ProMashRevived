@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.6
+# ProMash Revived handoff — v0.7
 
 ## Objective and checkpoint
 
@@ -10,8 +10,8 @@ The user authorized REA setup, continued implementation, and Git branches/commit
 Workspace: `C:\Users\jackg\Desktop\PromashRevived`.
 Current Git branch: `codex/persistent-settings-units`, continued from
 `feature/rea-calculation-recovery` at `58527bc` (v0.4 implementation `ceb451c`).
-The v0.5 settings milestone is `f5e7667`; the v0.6 mash integration milestone
-is the latest commit on this branch (`git log -1`). Original source artifacts are in
+The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
+The v0.7 existing-session milestone is the latest commit (`git log -1`). Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Working and verified
@@ -23,7 +23,7 @@ is the latest commit on this branch (`git log -1`). Original source artifacts ar
 - Rager/Garetz/Tinseth recipe calculations. Recipe menu `IBU Formula...` selects
   formulas through original dialogs; Tinseth factor has a second dialog.
   Choices now persist across restarts; opening still preserves saved results.
-- Build and all four test suites pass. All 58 recipes round-trip unchanged;
+- Build and all five test suites pass. All 58 recipes round-trip unchanged;
   explicit historical settings match every saved IBU total/hop within 0.02 IBU.
   Graph tests cover 58 recipes and 11 presets. All 174 originals match inventory.
 - UI checked formula cancel/confirm, both graphs, grid/unit/fill controls, color
@@ -87,17 +87,41 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
   decisions and numeric bounds. Per-recipe mass editing extends the original
   read-only display. Original-runtime equivalence is still unverified.
 
+## Completed v0.7 milestone
+
+- Main **Load Session** opens existing ProMash 1.5 .brw files using the recovered
+  BATCH1DIALOG. Brewer/assistant names and four session Notes fields are editable.
+  Recipe Details and Mash Graph are read-only. Dates and actual SG are displayed;
+  saved estimated OG/IBU are retained. Alcohol/actual efficiency show a dash.
+- Recovered reader 004053d0 and writer 00404d10 establish a shared recipe prefix
+  and 52297-byte session tail. All four supplied sessions round-trip exactly.
+  Recipe projections never overwrite session data. Opening does not recalculate
+  or replace thermal mass. All opaque blocks and unused string bytes are retained.
+- Notes Cancel/window close discards its draft. Session close prompts for pending
+  changes. Save Copy uses the existing atomic writer and original-folder guard.
+- New portable core src/session.h/cpp, native UI src/session_ui.inc, fifth suite
+  tests/session_tests.cpp. Read analysis/SESSION_FORMAT.md for offsets/evidence.
+- UI: unchanged Red Ale saved to `Saved Recipes/UI session unchanged.brw` with
+  identical SHA-256; trial mash note cancelled; assistant and tasting note saved
+  to `UI session edited.brw`. Byte diff is limited to those two text fields.
+  Recipe details, 210-minute mash graph and Cancel on unsaved close were checked.
+  Restarted the final build and reopened the edited copy: assistant and tasting
+  note persisted, and the cancelled mash note retained its original text.
+- All five suites pass and all 174 originals match inventory. No preferences were
+  changed for this milestone. New sessions and linked workflows remain disabled.
+
 ## Next proposed milestone
 
-Start brewing sessions: inspect the four original .brw files, recovered readers,
-writers and session dialogs; document the layout and establish byte-identical
-roundtrips before enabling a focused session workflow. Preserve originals and
-all existing regression behavior. Continue on this branch, not stale main.
-Do not guess session offsets or claim runtime parity from static evidence.
+Extend brewing sessions: recover fermentation records, date dependencies and
+actual-gravity/alcohol calculations, then implement a focused measurements
+workflow with byte-preservation tests. New-session initialization must be traced
+from 00403280 and related defaults before enabling New Session; do not create
+sessions by zero-filling unknown state or cloning another brewer's records.
+Continue on this branch. Keep original-runtime limitations explicit.
 
 ## Important gaps
 
-Brewing sessions, inventory/database editing, most standalone calculators,
+New sessions and linked session workflows, inventory/database editing, most standalone calculators,
 standalone mash designer, printing, remaining settings and units are unfinished.
 Pressure, professional sizes, HWE, EBC, user-defined increments and recipe
 defaults are not implemented. Legacy metric rounding still needs runtime comparison.

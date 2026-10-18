@@ -6,6 +6,7 @@
 #include "recipe.h"
 #include "preferences.h"
 #include "mash.h"
+#include "session.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -24,7 +25,7 @@ Units& units=preferences.units;
 HFONT labelFont;
 HBITMAP background;
 std::vector<HBITMAP> bitmaps;
-const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water, mash schedules, graphs and notes. Persistent calculations and US/metric units in Settings. Disabled features are still being restored.";
+const char* scope = "Editable Windows preview: recipes, mash schedules, graphs and existing brewing session names/notes. Persistent calculations and units in Settings. Disabled features are still being restored.";
 
 const char* ibuFormulaName(int formula) {
     return formula==1 ? "Garetz" : formula==2 ? "Tinseth" : "Rager";
@@ -65,10 +66,10 @@ void replaceLabel(HWND w,const char* oldText,const std::string& newText) {
     }
 }
 void help(HWND w) {
-    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.6.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Calculation choices, units and the thermal mass default persist in your Windows user profile. Active detailed mash calculations refresh after mashable grain changes. Thermal mass is editable within each detailed schedule; its default applies to new recipes and loaded presets. Use Settings in the main or recipe window to edit them. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nBrewing sessions, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
+    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.7.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Calculation choices, units and the thermal mass default persist in your Windows user profile. Active detailed mash calculations refresh after mashable grain changes. Thermal mass is editable within each detailed schedule; its default applies to new recipes and loaded presets. Use Settings in the main or recipe window to edit them. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nLoad Session opens existing brewing sessions for brewer/assistant and notes edits, recipe details and mash graphs. New sessions, linked session calculations, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
 }
 
-bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false) {
+bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false, bool sessionFile=false) {
     wchar_t buffer[32768]{};
     if (save) wcscpy_s(buffer, path.filename().c_str());
     std::wstring initial = save ? savedDir.wstring() : (projectDir / L"Promash").wstring();
@@ -76,6 +77,8 @@ bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false) {
     of.lpstrFilter = mashFile ? L"ProMash mash schedules (*.msh)\0*.msh\0\0" : L"ProMash recipes (*.rec)\0*.rec\0All files (*.*)\0*.*\0\0"; of.lpstrDefExt = mashFile ? L"msh" : L"rec";
     of.lpstrInitialDir = initial.c_str(); of.lpstrTitle = save ? L"Save an editable recipe copy" : L"Open a ProMash recipe";
     if(mashFile)of.lpstrTitle=save?L"Save a mash schedule copy":L"Load a ProMash mash schedule";
+    if(sessionFile){of.lpstrFilter=L"ProMash brewing sessions (*.brw)\0*.brw\0\0";of.lpstrDefExt=L"brw";
+        of.lpstrTitle=save?L"Save a brewing session copy":L"Open a ProMash brewing session";}
     of.Flags = OFN_EXPLORER | OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
     if (save ? GetSaveFileNameW(&of) : GetOpenFileNameW(&of)) { path = buffer; return true; }
     if (CommDlgExtendedError()) throw std::runtime_error("The file picker could not open.");
@@ -528,6 +531,7 @@ void openRecipe(HWND w, bool create, fs::path path={}) {
     if(DialogBoxParamA(instance,"RECIPEDIALOG",w,RecipeProc,reinterpret_cast<LPARAM>(&d))==-1)throw std::runtime_error("The recovered recipe dialog could not be created.");
 }
 
+#include "session_ui.inc"
 struct MainButton {int x,y,id;const char* bitmap;const char* label;};
 const MainButton mainButtons[]={
  {86,76,40003,"rb01.bmp","New Recipe"},{186,76,40004,"rb02.bmp","Open Recipe"},{386,76,40005,"rb03.bmp","New Session"},{486,76,40006,"rb04.bmp","Open Session"},
@@ -543,11 +547,11 @@ LRESULT CALLBACK MainProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             for(const auto& b:mainButtons){
                 HWND button=CreateWindowExA(0,"BUTTON",b.label,WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_OWNERDRAW,b.x,b.y,64,64,w,reinterpret_cast<HMENU>(static_cast<INT_PTR>(b.id)),instance,nullptr);
                 HBITMAP bitmap=static_cast<HBITMAP>(LoadImageW(nullptr,(appDir/L"art"/b.bitmap).c_str(),IMAGE_BITMAP,0,0,LR_LOADFROMFILE));bitmaps.push_back(bitmap);
-                if(b.id!=40003&&b.id!=40004)EnableWindow(button,FALSE);
+                if(b.id!=40003&&b.id!=40004&&b.id!=40006)EnableWindow(button,FALSE);
             }
             HMENU menu=GetMenu(w);
             AppendMenuA(menu,MF_STRING,20011,"&Settings...");
-            for(const auto& b:mainButtons)if(b.id!=40003&&b.id!=40004)EnableMenuItem(menu,b.id,MF_BYCOMMAND|MF_GRAYED);
+            for(const auto& b:mainButtons)if(b.id!=40003&&b.id!=40004&&b.id!=40006)EnableMenuItem(menu,b.id,MF_BYCOMMAND|MF_GRAYED);
             for(int id:{40001,40035,40042,40033})EnableMenuItem(menu,id,MF_BYCOMMAND|MF_GRAYED);
             return 0;
         }
@@ -565,7 +569,7 @@ LRESULT CALLBACK MainProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             // Original button artwork already includes its label; a second label
             // below it overlaps the next row at the recovered 80-pixel spacing.
             SetTextColor(dc,RGB(20,20,20));RECT status{8,483,632,515};DrawTextA(dc,scope,-1,&status,DT_LEFT|DT_WORDBREAK);SelectObject(dc,oldFont);EndPaint(w,&ps);return 0;}
-        if(msg==WM_COMMAND){switch(LOWORD(wp)){case 20011:choosePreferences(w);return 0;case 40003:openRecipe(w,true);return 0;case 40004:openRecipe(w,false);return 0;case 1052:case 1036:help(w);return 0;case 999:DestroyWindow(w);return 0;}return 0;}
+        if(msg==WM_COMMAND){switch(LOWORD(wp)){case 20011:choosePreferences(w);return 0;case 40003:openRecipe(w,true);return 0;case 40004:openRecipe(w,false);return 0;case 40006:openSession(w);return 0;case 1052:case 1036:help(w);return 0;case 999:DestroyWindow(w);return 0;}return 0;}
         if(msg==WM_DESTROY){for(auto b:bitmaps)if(b)DeleteObject(b);if(background)DeleteObject(background);if(labelFont)DeleteObject(labelFont);PostQuitMessage(0);return 0;}
     }catch(const std::exception& e){error(w,e);return 0;}return DefWindowProcA(w,msg,wp,lp);
 }
