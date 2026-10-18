@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.4 recipe, mash graph and IBU preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.5 persistent settings and units preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -44,15 +44,19 @@ For mash editing, open a recipe and click **Mash Schedule**. The stored mode sel
 
 ## Important current limits
 
-Disabled controls mark unfinished features. Brewing sessions, the standalone mash designer, inventory, database editing, full settings screens, unit selection, most calculators, printing and original help are not implemented. Yeast and water characteristics are read-only; the recipe screen selects entries from the supplied databases. The recipe window's New/Open menu entries are disabled; use the main window for those actions. Save and Save As both offer a destination picker.
+Disabled controls mark unfinished features. Brewing sessions, the standalone mash designer, inventory, database editing, the remaining settings screens, most calculators, printing and original help are not implemented. Yeast and water characteristics are read-only; the recipe screen selects entries from the supplied databases. The recipe window's New/Open menu entries are disabled; use the main window for those actions. Save and Save As both offer a destination picker.
 
-Mash temperatures use Fahrenheit and volumes use US quarts/gallons. Thermal mass is displayed read-only from the saved recipe/preset; automatically replacing it with system settings is not restored. Loading a preset retains the recipe's dough-in water and grain bill and recalculates infusion values for those inputs. Detailed calculations require positive mashable grain and water amounts. Heating infusions whose water is not hotter than the target rest are rejected. Simple/detailed switching retains each schedule rather than converting steps between representations. Changing the recipe grain bill alone currently leaves cached mash values intact until a detailed mash edit triggers recalculation. Original-runtime validation of mash arithmetic and all mode transitions remains outstanding.
+Mash temperatures display in Fahrenheit or Celsius, and water in US quarts/gallons or liters. New Celsius edits round to the nearest whole Fahrenheit degree required by the original format; accepting unchanged displays preserves original values. Thermal mass is displayed read-only from the saved recipe/preset; automatically replacing it with system settings is not restored. Loading a preset retains the recipe's dough-in water and grain bill and recalculates infusion values for those inputs. Detailed calculations require positive mashable grain and water amounts. Heating infusions whose water is not hotter than the target rest are rejected. Simple/detailed switching retains each schedule rather than converting steps between representations. Changing the recipe grain bill alone currently leaves cached mash values intact until a detailed mash edit triggers recalculation. Original-runtime validation of mash arithmetic and all mode transitions remains outstanding.
 
-This preview uses US gallons, pounds, ounces, SG/points and SRM. It starts with the supplied **Rager** settings. **IBU Formula...** lets you choose Rager, Garetz or Tinseth; Tinseth additionally asks for its concentration factor (1–100). Confirming recalculates the open recipe; canceling either dialog preserves the choice and recipe. Choices last for the current app run, apply to subsequent calculations, and are not stored in `.rec` files. Restarting reloads the supplied settings. The recipe title identifies the formula for new calculations, which may differ from the formula that produced the saved values.
+**Settings...** in the main or recipe menu now saves calculation choices and independent fluid, grain, hop and temperature units to `%LOCALAPPDATA%\ProMashRevived\preferences.ini`. First launch uses the supplied Rager calculation settings and US units. Formula choices, Tinseth factor, hop-form bonuses, overall utilization, first-wort adjustment and color formula persist after restart. The original `PROMSYS.DAT` is read-only reference data.
+
+Choose US gallons/quarts or liters, pounds or kilograms for grain, ounces or grams for hops, and Fahrenheit or Celsius. Ingredient dialogs also provide the corresponding smaller/larger weight unit. Recipe totals, lists, volumes, mash water, water/grain ratios and temperatures follow these choices; graph temperature labels start with the saved preference. Metric recipe increment buttons use 0.5 kg and 5 g; US increments remain 1 lb and 0.25 oz. Calculations and recipe/preset files retain their original US units. Unit-only changes do not recalculate or dirty a recipe. SG, Plato, extract potential in points per pound, Lovibond and SRM remain as labeled. Extra ingredients retain their own stored units; yeast temperature already shows both F and C.
+
+**IBU Formula...** remains available and now persists its choice too. Confirming that shortcut recalculates the open recipe, as before. In **Settings...**, changing any calculation option recalculates the open recipe; accepting unchanged settings or changing units alone preserves saved results. Cancel discards the settings draft. Preferences are saved through a temporary file and replace operation before committing new settings and recalculated recipe data. A write failure reports an error and retains the previous state. Malformed, incomplete, unsupported-version or unreadable preference files generate a startup warning and remain untouched; that run uses supplied defaults until you explicitly confirm settings. Recipe files do not store the formula choice; the recipe title identifies the formula for new calculations. See `analysis/SETTINGS_AND_UNITS.md` for supported ranges and implementation details.
 
 The original first-wort convention is retained: hop times above the recipe boil time are normalized to boil time plus one when recalculated; nonpositive times produce zero IBU. The ingredient editor retains negative times such as `-5` from existing dry-hop records. Garetz is restored for recipe calculations; environmental adjustments in the standalone calculator remain unfinished.
 
-Graph preferences last only while that graph is open. Detailed colors persist with the recipe/preset. Simple graphs currently use a fixed palette pending system-color integration. All 50 detailed steps are plotted; the legend lists the first 12 plus a count of remaining steps. The renderer is newly written and has not been visually compared with a running original. Simple transitions shorter than five minutes are clamped to their rest duration.
+Graph overrides last only while that graph is open; its initial temperature unit comes from persistent settings. Detailed colors persist with the recipe/preset. Simple graphs currently use a fixed palette pending system-color integration. All 50 detailed steps are plotted; the legend lists the first 12 plus a count of remaining steps. The renderer is newly written and has not been visually compared with a running original. Simple transitions shorter than five minutes are clamped to their rest duration.
 
 The batch-size lock scales grains and hops only. Extras are preserved but not scaled. Recipe type is displayed but not editable yet.
 
@@ -68,7 +72,7 @@ Requirements already present on this PC: Visual Studio 2022 C++ tools, Windows S
 .\build.ps1
 ```
 
-The script builds a 32-bit Release executable and runs recipe and mash-graph regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
+The script builds a 32-bit Release executable and runs recipe, mash-graph, and preferences/units regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
 
 Verified on this computer:
 
@@ -86,20 +90,26 @@ Verified on this computer:
 - UI: detailed 186-minute graph and simple 150-minute graph; Celsius conversion, fine grid, outline mode and changed minute spacing; cancel a color change, then save a cyan rest color and reopen after restart. Fixed and rechecked the time-axis label spacing.
 - UI: cancel Tinseth's concentration dialog and confirm unchanged recipe/title; confirm Tinseth factor 1.2 (16.3 IBU in the BelgianWhite test copy), then Garetz (10.9 IBU). Titles and individual hop values update correctly.
 
+- Settings/units regression: exact float persistence, invalid preference rejection, restart loading, known conversions, rounded temperature boundaries, all 16 unit combinations across 58 byte-identical recipes, and 11 unchanged presets.
+- UI: cancel a trial liters selection; save Garetz plus all metric units and restart. Open BelgianWhite with saved 16.3 IBU preserved, accept unchanged metric grain and Celsius mash dialogs, and save `Saved Recipes/UI metric unchanged.rec`: SHA-256 matches the original. `UI metric edited.rec` changes the first grain to 2 kg and the simple saccharification rest to 65 C (149 F); unrelated bytes are preserved apart from expected gravity/IBU recalculations. Test preferences were restored to Rager/US units after verification.
+
 ## Source layout
 
 - `src/recipe.h`, `src/recipe.cpp`: Windows-independent packed data handling and calculations.
 - `src/mash.h`, `src/mash.cpp`: mash layouts, preset persistence, step operations and recovered calculations.
 - `src/mash_ui.inc`: original mash dialogs connected to the Windows recipe editor.
 - `src/mash_graph_ui.inc`: native graph renderer and original graph controls.
+- `src/preferences.h`, `src/preferences.cpp`: portable preferences format, validation, unit conversions and unchanged-display preservation.
+- `src/preferences_ui.inc`: settings dialog and transactional application.
 - `src/windows_main.cpp`: native Windows interface and file dialogs.
 - `src/app.rc`: new app metadata and ingredient picker.
 - `tools/build_resources.py`: packages recovered resources for the new executable.
 - `tests/recipe_tests.cpp`: original-file and calculation regressions.
 - `tests/mash_graph_tests.cpp`: graph timing, temperature, color and preservation regressions.
+- `tests/preferences_tests.cpp`: preferences persistence, invalid input, conversions and preservation in every supported unit combination.
 - `reconstructed/`: decompiler output, recovered dialog/resource inventory and investigation indexes.
 - `analysis/RECIPE_FORMAT.md`: recovered offsets, provenance and unresolved details.
 
 REA 6.5.0 is installed and has successfully analyzed the original Tinseth function. Its evidence and local launcher are documented in `analysis/REA_SETUP.md`. REA is a development tool; the rebuilt application does not depend on it.
 
-The next work is to establish a running original reference, restore persistent settings and brewing sessions, and continue the remaining calculators and database workflows.
+The next work is to establish a running original reference, restore brewing sessions and the remaining settings, and continue the remaining calculators and database workflows.

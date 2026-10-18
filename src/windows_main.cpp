@@ -2,7 +2,9 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <shellapi.h>
+#include <shlobj.h>
 #include "recipe.h"
+#include "preferences.h"
 #include "mash.h"
 #include <algorithm>
 #include <cmath>
@@ -15,19 +17,21 @@ using namespace promash;
 namespace fs = std::filesystem;
 namespace {
 HINSTANCE instance;
-fs::path appDir, projectDir, savedDir;
-Settings settings;
+fs::path appDir, projectDir, savedDir, preferencesPath;
+Preferences preferences;
+Settings& settings=preferences.calculations;
+Units& units=preferences.units;
 HFONT labelFont;
 HBITMAP background;
 std::vector<HBITMAP> bitmaps;
-const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water, mash schedules, graphs and notes. Three IBU formulas; US units. Disabled features are still being restored.";
+const char* scope = "Editable Windows preview: recipes, ingredients, yeast, water, mash schedules, graphs and notes. Persistent calculations and US/metric units in Settings. Disabled features are still being restored.";
 
 const char* ibuFormulaName(int formula) {
     return formula==1 ? "Garetz" : formula==2 ? "Tinseth" : "Rager";
 }
 
 std::string fmt(double value, int decimals = 2) {
-    char buf[80]; std::snprintf(buf, sizeof buf, "%.*f", decimals, value); return buf;
+    return displayNumber(value,decimals);
 }
 std::string field(HWND w, int id) {
     HWND c = GetDlgItem(w, id); int length = GetWindowTextLengthA(c);
@@ -53,8 +57,15 @@ void center(HWND w, HWND owner) {
 }
 void disable(HWND w, std::initializer_list<int> ids) { for (int id : ids) EnableWindow(GetDlgItem(w, id), FALSE); }
 void readonly(HWND w, std::initializer_list<int> ids) { for (int id : ids) SendDlgItemMessageA(w, id, EM_SETREADONLY, TRUE, 0); }
+// Some recovered static labels have no unique ID.
+void replaceLabel(HWND w,const char* oldText,const std::string& newText) {
+    for(HWND child=GetWindow(w,GW_CHILD);child;child=GetWindow(child,GW_HWNDNEXT)) {
+        char label[256]{};GetWindowTextA(child,label,sizeof label);
+        if(std::string(label)==oldText)SetWindowTextA(child,newText.c_str());
+    }
+}
 void help(HWND w) {
-    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.4.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Formula choices apply to subsequent calculations for this app run only; restarting reloads the supplied settings. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nBrewing sessions, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
+    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.5.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Calculation choices and units persist in your Windows user profile. Use Settings in the main or recipe window to edit them. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nBrewing sessions, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
 }
 
 bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false) {
@@ -86,8 +97,13 @@ void saveBytes(const fs::path& path, const Bytes& b) {
     bool success = WriteFile(file, b.data(), static_cast<DWORD>(b.size()), &written, nullptr) && written == b.size() && FlushFileBuffers(file);
     CloseHandle(file);
     if (!success || !MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
-        DeleteFileW(temporary.c_str()); throw std::runtime_error("The recipe could not be saved. The previous destination file was retained.");
+        DeleteFileW(temporary.c_str()); throw std::runtime_error("The file could not be saved. The previous destination file was retained.");
     }
+}
+void persistPreferences(const Preferences& next) {
+    auto content=next.serialize();
+    fs::create_directories(preferencesPath.parent_path());
+    saveBytes(preferencesPath,Bytes(content.begin(),content.end()));
 }
 
 struct Picker { std::vector<Bytes> records; bool style = false; int selected = -1; bool yeast = false; size_t nameCapacity = 55; const char* title = "Select ingredient"; };
@@ -111,16 +127,19 @@ INT_PTR CALLBACK PickerProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     if (msg == WM_CLOSE) { EndDialog(w, IDCANCEL); return TRUE; } return FALSE;
 }
 
-struct IngredientEdit { Bytes record; bool hop; bool filling = false; };
+struct IngredientEdit { Bytes record; bool hop; bool filling = false; int quantityControl = 0; };
 void fillIngredient(HWND w, IngredientEdit& e) {
     e.filling = true; auto& b = e.record; set(w, 9106, text(b, 0, e.hop ? 55 : 110));
+    const bool metric=e.hop?units.metricHops:units.metricGrain;
+    set(w,1246,e.hop?(metric?"g":"Oz"):(metric?"kg:":"Lbs:"));
+    set(w,1247,e.hop?(metric?"kg":"Lbs"):(metric?"g:":"Oz:"));
     if (e.hop) {
-        number(w, 9100, get<float>(b, 625)); number(w, 9112, get<float>(b, 625) / 16);
+        number(w, 9100, get<float>(b, 625)*units.hopScale()); number(w, 9112, get<float>(b, 625)*units.hopScale()/(metric?1000:16));
         number(w, 9105, get<float>(b, 620)); number(w, 9103, get<int16_t>(b, 629), 0); number(w, 1497, get<float>(b, 631), 1);
         CheckRadioButton(w, 1199, 1202, (b[81] & 0xf0) == 0x20 ? 1202 : (b[81] & 0xf0) == 0x10 ? 1200 : 1199);
         readonly(w, {1497}); disable(w, {1319,9101,9104,9102,9111});
     } else {
-        number(w, 9112, get<float>(b, 521)); number(w, 9100, get<float>(b, 521) * 16);
+        number(w, 9112, get<float>(b, 521)*units.grainScale()); number(w, 9100, get<float>(b, 521)*units.grainScale()*(metric?1000:16));
         number(w, 9110, (get<float>(b, 167) - 1) * 1000, 1); number(w, 9108, get<float>(b, 171), 1);
         disable(w, {9111,9109,9107,9101});
     }
@@ -134,24 +153,32 @@ INT_PTR CALLBACK IngredientProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         if (msg != WM_COMMAND || !e) return FALSE;
         const int id = LOWORD(wp), event = HIWORD(wp);
         if (event == EN_CHANGE && !e->filling && (id == 9100 || id == 9112)) {
+            // Commit the field actually edited, never its rounded companion display.
+            // Track invalid edits too, so they cannot silently reuse the previous value.
+            e->quantityControl=id;
             char* end = nullptr; const auto value = field(w, id); double n = std::strtod(value.c_str(), &end);
-            if (end != value.c_str() && !*end && std::isfinite(n)) { e->filling = true; number(w, id == 9100 ? 9112 : 9100, id == 9100 ? n / 16 : n * 16, 4); e->filling = false; }
+            if (end != value.c_str() && !*end && std::isfinite(n)) { e->filling = true; number(w, id == 9100 ? 9112 : 9100, id == 9100 ? n / ((e->hop?units.metricHops:units.metricGrain)?1000:16) : n * ((e->hop?units.metricHops:units.metricGrain)?1000:16), 4); e->filling = false; }
         }
         if (id == IDCANCEL) { EndDialog(w, IDCANCEL); return TRUE; }
         if (id == 10060 || id == IDOK) {
             auto b = e->record; text(b, 0, e->hop ? 55 : 110, field(w, 9106));
+            const int quantityControl=e->quantityControl?e->quantityControl:(e->hop?9100:9112);
+            const bool metric=e->hop?units.metricHops:units.metricGrain;
+            double quantityScale=e->hop?units.hopScale():units.grainScale();
+            if(e->hop&&quantityControl==9112)quantityScale/=metric?1000:16;
+            if(!e->hop&&quantityControl==9100)quantityScale*=metric?1000:16;
+            const size_t quantityOffset=e->hop?625:521;
+            put<float>(b,quantityOffset,editedQuantity(field(w,quantityControl),get<float>(b,quantityOffset),quantityScale,2,0,100000));
             auto changedFloat = [&](int control, size_t offset, double displayed, int decimals, double scale, double add, double lo, double hi, const char* label) {
                 if (field(w, control) != fmt(displayed, decimals)) put<float>(b, offset, static_cast<float>(input(w,control,lo,hi,label) * scale + add));
             };
             if (e->hop) {
-                changedFloat(9100,625,get<float>(b,625),2,1,0,0,100000,"Hop ounces");
                 changedFloat(9105,620,get<float>(b,620),2,1,0,0,100,"Alpha acid percentage");
                 double minutes = input(w, 9103, -1440, 1441, "Boil time"); if (minutes != std::floor(minutes)) throw std::runtime_error("Boil time must be a whole number of minutes.");
                 put<int16_t>(b, 629, static_cast<int16_t>(minutes));
                 const uint8_t form = IsDlgButtonChecked(w, 1202) ? 2 : IsDlgButtonChecked(w, 1200) ? 1 : 0;
                 if ((b[81] & 0xf0) != (form << 4)) { b[81] = static_cast<uint8_t>((b[81] & 0x0f) | (form << 4)); b[624] = form; }
             } else {
-                changedFloat(9112,521,get<float>(b,521),2,1,0,0,100000,"Grain pounds");
                 changedFloat(9110,167,(get<float>(b,167)-1)*1000,1,.001,1,0,100,"Gravity points per pound");
                 changedFloat(9108,171,get<float>(b,171),1,1,0,0,10000,"Color Lovibond");
             }
@@ -176,22 +203,26 @@ void styleFields(HWND w, const Recipe& r, int mixedId = 8051) {
 }
 void fillRecipe(HWND w, Document& d) {
     d.filling = true; auto& r = d.recipe;
-    set(w, 8048, r.name()); number(w, 8028, r.batch(), 3); number(w, 8000, r.wort(), 3);
+    set(w, 8048, r.name()); number(w, 8028, r.batch()*units.volumeScale(), 3); number(w, 8000, r.wort()*units.volumeScale(), 3);
+    set(w,1240,std::string("Batch Size (")+units.volumeLabel()+")");set(w,1241,std::string("Wort Size (")+units.volumeLabel()+")");
+    for(int id:{1242,1243})set(w,id,units.grainLabel());for(int id:{1244,1245})set(w,id,units.hopLabel());
+    set(w,8022,units.metricGrain?"+kg":"+Lbs");set(w,8021,units.metricGrain?"-kg":"-Lbs");
+    set(w,8013,units.metricHops?"+g":"+Oz");set(w,8012,units.metricHops?"-g":"-Oz");
     number(w, 8019, r.efficiency() * 100, 2); number(w, 8045, r.boil(), 0);
     number(w, 8017, r.gravity(), 3); number(w, 8052, 259 - 259 / r.gravity(), 2);
     number(w, 8007, r.ibu(), 1); number(w, 8016, r.color(settings), 1);
-    number(w, 8049, r.grainWeight(), 2); number(w, 8050, r.hopWeight(), 2); styleFields(w, r);
+    number(w, 8049, r.grainWeight()*units.grainScale(), 2); number(w, 8050, r.hopWeight()*units.hopScale(), 2); styleFields(w, r);
     CheckRadioButton(w, 9050, 9052, r.header[125] == 2 ? 9051 : r.header[125] == 1 ? 9052 : 9050);
     int grainSel = static_cast<int>(SendDlgItemMessageA(w, 8026, LB_GETCURSEL, 0, 0));
     int hopSel = static_cast<int>(SendDlgItemMessageA(w, 8025, LB_GETCURSEL, 0, 0));
     SendDlgItemMessageA(w, 8026, LB_RESETCONTENT, 0, 0); SendDlgItemMessageA(w, 8025, LB_RESETCONTENT, 0, 0);
     for (const auto& g : r.grains) {
-        std::string row = text(g,0,110).substr(0,28) + "\t" + text(g,110,55).substr(0,9) + "\t" + fmt((get<float>(g,167)-1)*1000,1) + "\t" + fmt(get<float>(g,171),1) + "\t" + fmt(get<float>(g,521),2) + "\t" + fmt(r.grainWeight() > 0 ? get<float>(g,521)/r.grainWeight()*100 : 0,1);
+        std::string row = text(g,0,110).substr(0,28) + "\t" + text(g,110,55).substr(0,9) + "\t" + fmt((get<float>(g,167)-1)*1000,1) + "\t" + fmt(get<float>(g,171),1) + "\t" + fmt(get<float>(g,521)*units.grainScale(),2) + "\t" + fmt(r.grainWeight() > 0 ? get<float>(g,521)/r.grainWeight()*100 : 0,1);
         SendDlgItemMessageA(w, 8026, LB_ADDSTRING, 0, reinterpret_cast<LPARAM>(row.c_str()));
     }
     for (const auto& h : r.hops) {
         int form = (h[81] & 0xf0) >> 4;
-        std::string row = text(h,0,55).substr(0,27) + "\t" + (form == 2 ? "Pellet" : form == 1 ? "Plug" : "Whole") + "\t" + fmt(get<float>(h,620),2) + "\t" + fmt(get<float>(h,631),1) + "\t" + fmt(get<float>(h,625),2) + "\t" + std::to_string(get<int16_t>(h,629));
+        std::string row = text(h,0,55).substr(0,27) + "\t" + (form == 2 ? "Pellet" : form == 1 ? "Plug" : "Whole") + "\t" + fmt(get<float>(h,620),2) + "\t" + fmt(get<float>(h,631),1) + "\t" + fmt(get<float>(h,625)*units.hopScale(),2) + "\t" + std::to_string(get<int16_t>(h,629));
         SendDlgItemMessageA(w, 8025, LB_ADDSTRING, 0, reinterpret_cast<LPARAM>(row.c_str()));
     }
     SendDlgItemMessageA(w, 8026, LB_SETCURSEL, grainSel >= 0 ? std::min(grainSel, static_cast<int>(r.grains.size())-1) : 0, 0);
@@ -206,7 +237,8 @@ bool commitHeader(HWND w, Document& d) {
     auto assign = [&](int id, size_t offset, double oldDisplay, int decimals, double scale, double lo, double hi, const char* label) {
         if (field(w,id) != fmt(oldDisplay,decimals)) put<float>(r.header, offset, static_cast<float>(input(w,id,lo,hi,label) * scale));
     };
-    assign(8028,101,r.batch(),3,1,.001,100000,"Batch gallons"); assign(8000,97,r.wort(),3,1,.001,100000,"Wort gallons");
+    put<float>(r.header,101,editedQuantity(field(w,8028),r.batch(),units.volumeScale(),3,.001,100000));
+    put<float>(r.header,97,editedQuantity(field(w,8000),r.wort(),units.volumeScale(),3,.001,100000));
     assign(8019,113,r.efficiency()*100,2,.01,0,100,"Efficiency percentage");
     double boil = input(w,8045,0,1440,"Boil minutes"); if (boil != std::floor(boil)) throw std::runtime_error("Boil time must be a whole number of minutes."); put<int32_t>(r.header,117,static_cast<int32_t>(boil));
     if (r.header == d.recipe.header) return false;
@@ -286,9 +318,12 @@ void chooseIbuFormula(HWND w,Document& d) {
     Document next=d;commitHeader(w,next);
     next.recipe.recalculate(draftSettings);
     const bool changed=next.recipe.serialize()!=d.recipe.serialize();
+    auto saved=preferences;saved.calculations=draftSettings;persistPreferences(saved);
     settings=draftSettings;d.recipe=std::move(next.recipe);d.dirty=d.dirty||changed;
     fillRecipe(w,d);
 }
+
+#include "preferences_ui.inc"
 
 void fillYeastWater(HWND w, const Recipe& r) {
     set(w,8048,r.name());readonly(w,{8048});styleFields(w,r);
@@ -436,6 +471,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             readonly(w,{8017,8052,8007,8016,8049,8050});
             for(int menuId:{40027,40004,414})EnableMenuItem(GetMenu(w),menuId,MF_BYCOMMAND|MF_GRAYED);
             if(!AppendMenuA(GetMenu(w),MF_STRING,20010,"&IBU Formula..."))throw std::runtime_error("Could not add the IBU formula menu.");
+            AppendMenuA(GetMenu(w),MF_STRING,20011,"&Settings...");
             DrawMenuBar(w);
             disable(w,{9050,9051,9052,1352,8042,8010,1199,414,8044,8018,8027,8001});
             CheckDlgButton(w,1490,BST_CHECKED);disable(w,{1490});set(w,1455,"Pts / Lbs");
@@ -449,6 +485,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         if(id==IDCANCEL || id==10060){closeDocument(w,*d);return TRUE;}
         if(id==415){help(w);return TRUE;}
         if(id==20010){chooseIbuFormula(w,*d);return TRUE;}
+        if(id==20011){choosePreferences(w,d);return TRUE;}
         if(id==8004||id==40037){saveDocument(w,*d);return TRUE;}
         if(event==EN_KILLFOCUS && (id==8048||id==8028||id==8000||id==8019||id==8045)) {if(commitHeader(w,*d))fillRecipe(w,*d);return TRUE;}
         const bool grain = id==8024||id==8023||id==8020||id==8022||id==8021||(id==8026&&event==LBN_DBLCLK);
@@ -469,7 +506,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                 if(id==8023||id==8014){group.erase(group.begin()+selection);changed=true;}
                 else if(id==8020||id==8011||event==LBN_DBLCLK){IngredientEdit edit{b,!grain};if(DialogBoxParamA(instance,grain?"MALTSHORTEDITDIALOG":"HOPSHORTEDITDIALOG",w,IngredientProc,reinterpret_cast<LPARAM>(&edit))==IDOK){changed=edit.record!=b;b=std::move(edit.record);}}
                 else if(id==8046||id==8047){put<int16_t>(b,629,static_cast<int16_t>(std::clamp<int>(get<int16_t>(b,629)+(id==8046?5:-5),0,next.boil()+1)));changed=true;}
-                else{size_t off=grain?521:625;float step=grain?1.f:.25f;if(id==8021||id==8012)step=-step;put<float>(b,off,std::max(0.f,get<float>(b,off)+step));changed=true;}
+                else{size_t off=grain?521:625;float step=static_cast<float>(grain?(units.metricGrain?.5/units.grainScale():1):(units.metricHops?5/units.hopScale():.25));if(id==8021||id==8012)step=-step;put<float>(b,off,std::max(0.f,get<float>(b,off)+step));changed=true;}
             }
             if(changed){next.recalculate(settings);d->recipe=std::move(next);d->dirty=true;fillRecipe(w,*d);SendDlgItemMessageA(w,list,LB_SETCURSEL,selection,0);}return TRUE;
         }
@@ -509,6 +546,7 @@ LRESULT CALLBACK MainProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
                 if(b.id!=40003&&b.id!=40004)EnableWindow(button,FALSE);
             }
             HMENU menu=GetMenu(w);
+            AppendMenuA(menu,MF_STRING,20011,"&Settings...");
             for(const auto& b:mainButtons)if(b.id!=40003&&b.id!=40004)EnableMenuItem(menu,b.id,MF_BYCOMMAND|MF_GRAYED);
             for(int id:{40001,40035,40042,40033})EnableMenuItem(menu,id,MF_BYCOMMAND|MF_GRAYED);
             return 0;
@@ -527,7 +565,7 @@ LRESULT CALLBACK MainProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             // Original button artwork already includes its label; a second label
             // below it overlaps the next row at the recovered 80-pixel spacing.
             SetTextColor(dc,RGB(20,20,20));RECT status{8,483,632,515};DrawTextA(dc,scope,-1,&status,DT_LEFT|DT_WORDBREAK);SelectObject(dc,oldFont);EndPaint(w,&ps);return 0;}
-        if(msg==WM_COMMAND){switch(LOWORD(wp)){case 40003:openRecipe(w,true);return 0;case 40004:openRecipe(w,false);return 0;case 1052:case 1036:help(w);return 0;case 999:DestroyWindow(w);return 0;}return 0;}
+        if(msg==WM_COMMAND){switch(LOWORD(wp)){case 20011:choosePreferences(w);return 0;case 40003:openRecipe(w,true);return 0;case 40004:openRecipe(w,false);return 0;case 1052:case 1036:help(w);return 0;case 999:DestroyWindow(w);return 0;}return 0;}
         if(msg==WM_DESTROY){for(auto b:bitmaps)if(b)DeleteObject(b);if(background)DeleteObject(background);if(labelFont)DeleteObject(labelFont);PostQuitMessage(0);return 0;}
     }catch(const std::exception& e){error(w,e);return 0;}return DefWindowProcA(w,msg,wp,lp);
 }
@@ -539,6 +577,11 @@ int WINAPI WinMain(HINSTANCE h,HINSTANCE,LPSTR,int show){
         projectDir=appDir;while(!fs::exists(projectDir/L"Promash")&&projectDir.has_parent_path()&&projectDir!=projectDir.parent_path())projectDir=projectDir.parent_path();
         if(!fs::exists(projectDir/L"Promash"))projectDir=appDir;
         savedDir=projectDir/L"Saved Recipes";fs::create_directories(savedDir);settings=Settings::load(appDir/L"data/PROMSYS.DAT");
+        wchar_t userData[MAX_PATH]{};
+        if(FAILED(SHGetFolderPathW(nullptr,CSIDL_LOCAL_APPDATA,nullptr,SHGFP_TYPE_CURRENT,userData)))throw std::runtime_error("Could not locate your Windows preferences folder.");
+        preferencesPath=fs::path(userData)/L"ProMashRevived/preferences.ini";
+        try{preferences=Preferences::load(preferencesPath,settings);}
+        catch(const std::exception& e){std::string warning=std::string("Your preferences could not be loaded: ")+e.what()+"\nThe file has been retained. This run uses the supplied calculation settings and US units. Confirm Settings to replace it.";MessageBoxA(nullptr,warning.c_str(),"ProMash Revived - preferences",MB_OK|MB_ICONWARNING);}
         INITCOMMONCONTROLSEX controls{sizeof controls,ICC_STANDARD_CLASSES|ICC_WIN95_CLASSES};InitCommonControlsEx(&controls);
         WNDCLASSEXA wc{};wc.cbSize=sizeof wc;wc.hInstance=h;wc.lpfnWndProc=MainProc;wc.lpszClassName="ProMashRevivedWindow";wc.hCursor=LoadCursor(nullptr,IDC_ARROW);wc.hIcon=LoadIconA(h,"GENICON");wc.hbrBackground=GetSysColorBrush(COLOR_BTNFACE);wc.lpszMenuName="GRAPHICS_MENU";
         if(!RegisterClassExA(&wc))throw std::runtime_error("Could not register the application window.");

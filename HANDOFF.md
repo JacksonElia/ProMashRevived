@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.4
+# ProMash Revived handoff — v0.5
 
 ## Objective and checkpoint
 
@@ -8,8 +8,10 @@ UI modernization are later phases. Do not substitute merely running the old EXE.
 The user authorized REA setup, continued implementation, and Git branches/commits.
 
 Workspace: `C:\Users\jackg\Desktop\PromashRevived`.
-Current Git branch: `feature/rea-calculation-recovery`.
-Implementation checkpoint: `ceb451c` (v0.4). Original source artifacts are in
+Current Git branch: `codex/persistent-settings-units`, continued from
+`feature/rea-calculation-recovery` at `58527bc` (v0.4 implementation `ceb451c`).
+The v0.5 milestone is the latest
+commit on this branch (`git log -1`). Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Working and verified
@@ -20,8 +22,8 @@ Implementation checkpoint: `ceb451c` (v0.4). Original source artifacts are in
   graphs and step colors. Cancel preserves staged data.
 - Rager/Garetz/Tinseth recipe calculations. Recipe menu `IBU Formula...` selects
   formulas through original dialogs; Tinseth factor has a second dialog.
-  Choices last only for the current run; opening preserves saved results.
-- Build and both test suites pass. All 58 recipes round-trip unchanged;
+  Choices now persist across restarts; opening still preserves saved results.
+- Build and all three test suites pass. All 58 recipes round-trip unchanged;
   explicit historical settings match every saved IBU total/hop within 0.02 IBU.
   Graph tests cover 58 recipes and 11 presets. All 174 originals match inventory.
 - UI checked formula cancel/confirm, both graphs, grid/unit/fill controls, color
@@ -29,20 +31,50 @@ Implementation checkpoint: `ceb451c` (v0.4). Original source artifacts are in
   earlier mash test only in first-rest cyan color. `UI formula test.rec` is a
   separate Garetz recalculation (10.8605003 IBU); all tail bytes are preserved.
 
+## Completed v0.5 milestone
+
+- Main/recipe **Settings...** menus: supported IBU/color formulas, Tinseth factor,
+  global utilization, plug/pellet bonuses and first-wort adjustment.
+- Independent fluid, grain, hop and temperature display units; recipe lists,
+  totals, ingredient editors, mash water/ratios/temperatures. Graph temperature
+  starts from the saved preference. Canonical recipe/preset values stay US units.
+- Per-user `%LOCALAPPDATA%\ProMashRevived\preferences.ini`; full float precision,
+  version/range validation, warning and retained file on invalid preferences,
+  atomic save before committing settings/recipe state. Cancel discards drafts.
+- Unit-only changes and unchanged settings preserve saved results and dirty state.
+  Calculation changes recalculate; the IBU shortcut still explicitly recalculates.
+- New Celsius mash edits round to whole F required by the legacy format; unchanged
+  converted displays retain original values. SG/points, Lovibond, SRM and extras'
+  own stored units remain as labeled.
+- New regression suite covers exact persistence, malformed files, reload, known
+  conversions, temperature boundaries, 16 unit combinations over all 58 unchanged
+  recipes, and all 11 presets. Original calculations and graph tests still pass.
+- UI: cancel trial units without creating preferences; confirm Garetz/all metric,
+  restart, open BelgianWhite with saved 16.3 IBU preserved, accept unchanged grain
+  and mash dialogs, save `Saved Recipes/UI metric unchanged.rec`: identical SHA-256.
+- UI: `Saved Recipes/UI metric edited.rec` changes first grain to 2 kg and simple
+  saccharification rest to 65 C / 149 F, with Garetz recalculation. All unrelated
+  bytes preserved. Test preferences restored to supplied Rager/US after verification.
+- All 174 original-file inventory hashes match.
+
+Read `analysis/SETTINGS_AND_UNITS.md` and `README.md` for ranges, evidence,
+precision decisions and limits. New portable core: `src/preferences.h/cpp`;
+settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
+
 ## Next proposed milestone
 
-Persistent calculation settings and unit handling. Read the current code and
-recovered settings dialogs/readers before deciding the design. Keep original
-reference settings immutable; persist user choices separately. Preserve full
-precision, cancel semantics and unchanged-file behavior. Start with a concrete
-feature checklist, implement and verify a coherent slice, update documentation,
-and commit. A new Git branch may start from the current checkpoint; do not start
-from stale `main`. This is the proposed next scope, subject to the next user prompt.
+Mash calculation integration: refresh cached detailed mash values after grain
+edits and expose thermal mass with persistent defaults; then brewing sessions.
+Read the recovered callbacks and define a coherent checklist before changes.
+Preserve cancellation, full precision and unchanged-file behavior. Continue from
+this branch, not stale `main`; next scope remains subject to the user's prompt.
 
 ## Important gaps
 
 Brewing sessions, inventory/database editing, most standalone calculators,
-standalone mash designer, printing, full settings and units remain unfinished.
+standalone mash designer, printing, remaining settings and units are unfinished.
+Pressure, professional sizes, HWE, EBC, user-defined increments and recipe
+defaults are not implemented. Legacy metric rounding still needs runtime comparison.
 Original EXE has not yet exposed a working window on this PC: static analysis
 and saved files are the oracle, not proof of complete runtime equivalence.
 Garetz standalone environmental adjustments remain unknown/unfinished. Mac UI
@@ -71,6 +103,9 @@ are provisional; graph preferences do not persist. See README for full limits.
   execution; do not alter original-file permissions. Ordinary builds work locally.
 - For native UI testing read the computer-use skill and use `@oai/sky` through
   node_repl. Re-select current windows; never reuse old handles/screenshots.
+  Fresh screenshot coordinates worked when modal accessibility indexes failed.
+  Shell sandbox LOCALAPPDATA differs from the real user profile; the app uses
+  the Windows shell API to resolve the actual user preferences directory.
 - `.tools/`, build output, analysis databases and Saved Recipes are Git-ignored;
   a separate worktree will not automatically contain them. Prefer this existing
   checkout for sequential work. Do not run two chats editing it concurrently.

@@ -1,6 +1,6 @@
 # Full functionality checklist
 
-Target: Apple Silicon Mac, modern UI, extensible source. All entries below are unimplemented and unvalidated in a replacement app. This initial list comes from the original help contents and is not exhaustive.
+Long-term target: Apple Silicon Mac, modern UI, extensible source. Windows reconstruction is the current phase. This historical help inventory is not a current implementation-status checklist; its Pending entries are retained as the initial discovery baseline. See `../README.md` and `../HANDOFF.md` for verified Windows milestones, including v0.5 persistent calculations and supported US/metric units. The help inventory is not exhaustive.
 
 | Original help topic | Help identifier | Port status |
 | --- | --- | --- |

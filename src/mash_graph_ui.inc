@@ -79,6 +79,7 @@ INT_PTR CALLBACK MashGraphProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
 }
 void showMashGraph(HWND w,const Mash& mash){
     MashGraphDialog d{MashGraph::fromMash(mash),mash.complex()?text(mash.detail,Mash::Name,255):"Mash Schedule"};
+    d.celsius=units.celsius;
     if(d.title.empty())d.title="Mash Schedule";
     if(DialogBoxParamA(instance,mash.complex()?"BATCHDETAILMASHGRAPHDIALOG":"MASHGRAPHDIALOG",w,MashGraphProc,reinterpret_cast<LPARAM>(&d))==-1)throw std::runtime_error("The mash graph dialog could not be opened.");
 }

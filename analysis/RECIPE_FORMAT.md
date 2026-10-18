@@ -69,10 +69,10 @@ Extras database records are 577 bytes; recipe records are 589 bytes. `004bfee0` 
 - Color: `004b18d0`; MCU is sum of pounds times Lovibond divided by batch gallons. Current Morey exponent .6859 is the conventional Morey value; the decompiler omits the `pow` arguments, so verify it against disassembly/running original before claiming exact color parity. The other two branches are MCU*.3+4.7 and MCU*.2+8.4. Zero MCU returns zero.
 - `PROMSYS.DAT` is 1580 bytes loaded into original address `00588a00`. Mapping in `004881a0`: IBU mode at 0x4fb, color mode 0x4fc, form bonus enable 0x507, int16 first-wort percentage 0x514, utilization float 0x58c, plug bonus 0x5a8, pellet bonus 0x5ac. Current supplied values: Rager, Morey, enabled, 5%, 1.0, .02, .10.
 
-The test suite compares Rager totals to all original saved results and accepts deviations only for the five named historical files in the README. It does not claim those differences are explained. Alternate IBU modes are deliberately rejected by the settings loader until implemented and validated.
+All three IBU modes are implemented. Explicit historical settings match all 58 saved recipe totals and hop contributions; see `IBU_FORMULAS.md`. This does not establish the authors' historical configuration. Persistent preferences and display units are documented in `SETTINGS_AND_UNITS.md`.
 
 ## Preservation and unresolved work
 
 Unchanged strings retain unused bytes after their NUL terminator. Opening a file does not recalculate its saved results. Merely accepting an unchanged numeric display must not replace a higher precision stored float with its rounded display value. Updated saves use a temporary file and a replace operation after the complete content is written.
 
-Next compatibility checks: original application acceptance of new/edited recipes; all meanings/defaults of extension and tail fields; recipe-type-dependent behavior; settings/units variants; Morey exponent disassembly; historical IBU discrepancies; full database/mash/session formats. Never derive an overall functionality percentage from decompiled function counts.
+Next compatibility checks: original application acceptance of new/edited recipes; all meanings/defaults of extension and tail fields; recipe-type-dependent behavior; remaining settings/units variants; Morey exponent disassembly; full database/mash/session formats. Never derive an overall functionality percentage from decompiled function counts.
