@@ -23,9 +23,13 @@ struct Mash {
     void erase(size_t);
     void recalculate(float grainPounds);
     void loadPreset(const Bytes&);
+    void loadPreset(const Bytes&, float grainPounds, float thermalMass);
+    void activate(float grainPounds);
     Bytes preset(float grainPounds) const;
 };
 float mashedGrainWeight(const Recipe&);
+// Stage formulation and active-mash calculations together; failure leaves next intact.
+void recalculateRecipeEdit(const Recipe& before, Recipe& next, const Settings&);
 struct MashSegment {
     double begin, end, startF, stopF;
     uint32_t color;

@@ -30,7 +30,40 @@ Both original graph dialogs now support minute spacing, Fahrenheit/Celsius label
 
 ## Presets
 
-Reader `004c9c40` and writer `004c9b50` specify 14,875-byte `.msh` files: uint32 count, float mashed pounds, int32 grain F, float dough-in quarts, float thermal mass; then 50 records and the 255-byte name. All 11 supplied files round-trip exactly through the restored core. Recipe preset load retains the current grain bill and water amount, then recalculates. The preview retains the preset's stored thermal mass; the original reader replaces it with a system default, which remains an integration difference.
+Reader `004c9c40` and writer `004c9b50` specify 14,875-byte `.msh` files: uint32 count, float mashed pounds, int32 grain F, float dough-in quarts, float thermal mass; then 50 records and the 255-byte name. All 11 supplied files round-trip exactly through the raw core load/save API. Recipe preset load retains the current grain bill and water amount, applies the persistent thermal mass default, then recalculates. This matches the original reader's replacement of preset mass with `DAT_00588f7c`.
+
+## v0.6 recipe integration and defaults
+
+The original system buffer begins at `00588a00`; thermal mass `DAT_00588f7c`
+is float offset `0x57c` in `PROMSYS.DAT` (supplied value 0). `004881a0`
+copies it into working settings, `0048af60` saves the settings draft, and
+`00403280`/`004053d0` initialize recipe mash state from it. This is separate
+from the neighboring 60 F hydrometer default at `0x580`.
+
+The rebuild applies this default to newly created recipes and explicitly loaded
+presets. Opening an existing recipe or changing preferences preserves its saved
+mass. The detailed editor now permits a per-recipe mass override; the original
+detail callback treated that display as read-only. This is an intentional UI
+extension. Mass is a dimensionless correction factor, unchanged by display units.
+Finite values 0–100000 retain the existing packed-mash validation bounds;
+calculated strike must also remain in the existing 0–10000 F range. These are
+format/implementation bounds, not a suggested brewing range. Unchanged rounded
+displays preserve the original float.
+
+`recalculateRecipeEdit` stages formulation and active detailed mash calculations
+together. Only a change in total mashable grain weight triggers mash refresh:
+quantity/add/delete/duplicate edits, mashable classification changes, and locked
+batch scaling. Dough-in water stays fixed. Hops, nonmashed grain, formula changes,
+and unchanged total mashable weight preserve the mash tail. The original grain
+classification rule is retained; refresh timing/rollback are reconstruction
+integration decisions, not independently verified original-runtime behavior.
+
+Simple-mode recipes retain their dormant detailed bytes during formulation edits.
+Switching to detailed mode recalculates with current grain/water; a failed
+activation leaves the mode unchanged. Zero grain/water with nonempty steps,
+invalid infusions and invalid outputs reject an active-mash formulation edit
+without committing it. To remove all mashable grain, clear detailed steps or
+switch to simple mode first. Cancel discards the entire mash editing draft.
 
 ## Arithmetic
 

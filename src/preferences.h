@@ -21,11 +21,13 @@ struct Units {
 struct Preferences {
     Settings calculations;
     Units units;
+    float mashThermalMass=0;
     void validate() const;
     std::string serialize() const;
-    static Preferences parse(const std::string&);
+    static Preferences parse(const std::string&, float legacyThermalMass=0);
+    static float suppliedThermalMass(const std::filesystem::path& systemFile);
     // Missing file is a first run; malformed/unreadable files are reported, never overwritten here.
-    static Preferences load(const std::filesystem::path&, const Settings& defaults);
+    static Preferences load(const std::filesystem::path&, const Settings& defaults, float thermalMass=0);
 };
 bool sameCalculations(const Settings&, const Settings&);
 // Preserve the original binary value when a rounded display was accepted unchanged.

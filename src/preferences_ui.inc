@@ -17,6 +17,7 @@ INT_PTR CALLBACK PreferencesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
             number(w,20103,p->calculations.utilization,4);number(w,20104,p->calculations.tinsethVolumeFactor,4);
             number(w,20105,p->calculations.plugBonus*100.0,4);number(w,20106,p->calculations.pelletBonus*100.0,4);
             number(w,20107,p->calculations.firstWortPercent,0);CheckDlgButton(w,20108,p->calculations.formAdjustment?BST_CHECKED:BST_UNCHECKED);
+            number(w,20114,p->mashThermalMass,4);
             center(w,GetParent(w));return TRUE;
         }
         if(msg==WM_CLOSE || (msg==WM_COMMAND&&LOWORD(wp)==IDCANCEL)){EndDialog(w,IDCANCEL);return TRUE;}
@@ -33,6 +34,7 @@ INT_PTR CALLBACK PreferencesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
             c.firstWortPercent=static_cast<int>(percent);c.formAdjustment=IsDlgButtonChecked(w,20108)==BST_CHECKED;
             next.units.metricVolume=choice(20110)==1;next.units.metricGrain=choice(20111)==1;
             next.units.metricHops=choice(20112)==1;next.units.celsius=choice(20113)==1;
+            next.mashThermalMass=editedQuantity(field(w,20114),p->mashThermalMass,1,4,0,100000);
             next.validate();*p=next;EndDialog(w,IDOK);return TRUE;
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}

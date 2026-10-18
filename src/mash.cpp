@@ -8,6 +8,15 @@ float mashedGrainWeight(const Recipe& r) {
     for(const auto& g:r.grains) if(g[165]==1||(g[165]==4&&g[166])) pounds+=get<float>(g,521);
     return pounds;
 }
+void recalculateRecipeEdit(const Recipe& before,Recipe& next,const Settings& settings) {
+    auto staged=next;
+    staged.recalculate(settings);
+    if(mashedGrainWeight(before)!=mashedGrainWeight(staged)) {
+        auto mash=Mash::fromRecipe(staged);
+        if(mash.complex()){mash.recalculate(mashedGrainWeight(staged));mash.apply(staged);}
+    }
+    next=std::move(staged);
+}
 Mash Mash::fromRecipe(const Recipe& r) {
     r.validate();
     Mash m{Bytes(r.tail.begin()+SummaryOffset,r.tail.begin()+SummaryOffset+SummarySize),Bytes(r.tail.begin()+DetailOffset,r.tail.end())};
@@ -89,6 +98,14 @@ Bytes Mash::preset(float grainPounds) const {
     validate();Bytes b(20);put<uint32_t>(b,0,static_cast<uint32_t>(count()));put<float>(b,4,grainPounds);
     put<int32_t>(b,8,get<int32_t>(detail,GrainTemperature));put<float>(b,12,quarts());put<float>(b,16,get<float>(detail,ThermalMass));
     b.insert(b.end(),detail.begin()+Steps,detail.begin()+Active);return b;
+}
+void Mash::activate(float grainPounds) {
+    auto next=*this;next.detail[Active]=1;next.recalculate(grainPounds);*this=std::move(next);
+}
+void Mash::loadPreset(const Bytes& bytes,float grainPounds,float thermalMass) {
+    auto next=*this;next.loadPreset(bytes);
+    // 004c9c40 replaces the stored preset mass with the system default.
+    put<float>(next.detail,ThermalMass,thermalMass);next.recalculate(grainPounds);*this=std::move(next);
 }
 MashGraph MashGraph::fromMash(const Mash& mash) {
     mash.validate();MashGraph graph;

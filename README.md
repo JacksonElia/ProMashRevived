@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.5 persistent settings and units preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.6 mash integration preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -46,7 +46,7 @@ For mash editing, open a recipe and click **Mash Schedule**. The stored mode sel
 
 Disabled controls mark unfinished features. Brewing sessions, the standalone mash designer, inventory, database editing, the remaining settings screens, most calculators, printing and original help are not implemented. Yeast and water characteristics are read-only; the recipe screen selects entries from the supplied databases. The recipe window's New/Open menu entries are disabled; use the main window for those actions. Save and Save As both offer a destination picker.
 
-Mash temperatures display in Fahrenheit or Celsius, and water in US quarts/gallons or liters. New Celsius edits round to the nearest whole Fahrenheit degree required by the original format; accepting unchanged displays preserves original values. Thermal mass is displayed read-only from the saved recipe/preset; automatically replacing it with system settings is not restored. Loading a preset retains the recipe's dough-in water and grain bill and recalculates infusion values for those inputs. Detailed calculations require positive mashable grain and water amounts. Heating infusions whose water is not hotter than the target rest are rejected. Simple/detailed switching retains each schedule rather than converting steps between representations. Changing the recipe grain bill alone currently leaves cached mash values intact until a detailed mash edit triggers recalculation. Original-runtime validation of mash arithmetic and all mode transitions remains outstanding.
+Mash temperatures display in Fahrenheit or Celsius, and water in US quarts/gallons or liters. New Celsius edits round to the nearest whole Fahrenheit degree required by the original format; accepting unchanged displays preserves original values. Thermal mass is editable in the detailed schedule, with unchanged displays preserving full precision. Settings provides a persistent default for new recipes and loaded presets; existing recipes keep their saved mass. Loading a preset retains the recipe's dough-in water and grain bill, applies the thermal mass default, and recalculates infusion values. Detailed calculations require positive mashable grain and water amounts. Heating infusions whose water is not hotter than the target rest are rejected. Simple/detailed switching retains each schedule rather than converting steps between representations. Changes to mashable grain weight, including locked batch scaling, refresh active detailed calculations while leaving dough-in water fixed. Simple mode retains dormant detailed data; switching back recalculates it. Invalid active mash inputs reject the formulation edit without changing the recipe. Clear the steps or switch to simple mode before removing all mashable grain. Original-runtime validation of mash arithmetic and all mode transitions remains outstanding.
 
 **Settings...** in the main or recipe menu now saves calculation choices and independent fluid, grain, hop and temperature units to `%LOCALAPPDATA%\ProMashRevived\preferences.ini`. First launch uses the supplied Rager calculation settings and US units. Formula choices, Tinseth factor, hop-form bonuses, overall utilization, first-wort adjustment and color formula persist after restart. The original `PROMSYS.DAT` is read-only reference data.
 
@@ -72,7 +72,7 @@ Requirements already present on this PC: Visual Studio 2022 C++ tools, Windows S
 .\build.ps1
 ```
 
-The script builds a 32-bit Release executable and runs recipe, mash-graph, and preferences/units regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
+The script builds a 32-bit Release executable and runs recipe, mash-graph, preferences/units, and mash-integration regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
 
 Verified on this computer:
 
@@ -93,6 +93,9 @@ Verified on this computer:
 - Settings/units regression: exact float persistence, invalid preference rejection, restart loading, known conversions, rounded temperature boundaries, all 16 unit combinations across 58 byte-identical recipes, and 11 unchanged presets.
 - UI: cancel a trial liters selection; save Garetz plus all metric units and restart. Open BelgianWhite with saved 16.3 IBU preserved, accept unchanged metric grain and Celsius mash dialogs, and save `Saved Recipes/UI metric unchanged.rec`: SHA-256 matches the original. `UI metric edited.rec` changes the first grain to 2 kg and the simple saccharification rest to 65 C (149 F); unrelated bytes are preserved apart from expected gravity/IBU recalculations. Test preferences were restored to Rager/US units after verification.
 
+- v0.6 regression: active grain refresh, locked batch scaling, mashable classification, dormant activation, invalid-input rollback, preset defaults, float precision, v1 preferences migration and v2 validation. All four suites pass.
+- v0.6 UI: thermal mass 0.5 changes the test strike from 114 to 125 F; Cancel restores 0. Adding one pound of grain updates ratio to 1.025641 and second infusion to 5.715218 qt. `Saved Recipes/UI mash integration test.rec` preserves all unrelated tail bytes. Thermal default survives restart; test preferences restored to Rager/US and mass 0.
+
 ## Source layout
 
 - `src/recipe.h`, `src/recipe.cpp`: Windows-independent packed data handling and calculations.
@@ -106,6 +109,7 @@ Verified on this computer:
 - `tools/build_resources.py`: packages recovered resources for the new executable.
 - `tests/recipe_tests.cpp`: original-file and calculation regressions.
 - `tests/mash_graph_tests.cpp`: graph timing, temperature, color and preservation regressions.
+- `tests/mash_integration_tests.cpp`: recipe/mash transactions, grain refresh, activation, thermal defaults and preservation.
 - `tests/preferences_tests.cpp`: preferences persistence, invalid input, conversions and preservation in every supported unit combination.
 - `reconstructed/`: decompiler output, recovered dialog/resource inventory and investigation indexes.
 - `analysis/RECIPE_FORMAT.md`: recovered offsets, provenance and unresolved details.

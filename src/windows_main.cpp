@@ -65,7 +65,7 @@ void replaceLabel(HWND w,const char* oldText,const std::string& newText) {
     }
 }
 void help(HWND w) {
-    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.5.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Calculation choices and units persist in your Windows user profile. Use Settings in the main or recipe window to edit them. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nBrewing sessions, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
+    MessageBoxA(w, "This is a newly compiled C++ reconstruction, version 0.6.\n\nWorking: open and create recipes; edit grains, hops and extras; select styles, yeast and water; adjust quantities, volumes, efficiency and boil time; edit notes and awards; edit simple and detailed mash schedules; view mash graphs and choose step colors; load/save mash presets; save recipe copies.\n\nUse IBU Formula... in a recipe window to select Rager, Garetz or Tinseth. Confirming recalculates the open recipe. Tinseth also asks for its concentration factor. Calculation choices, units and the thermal mass default persist in your Windows user profile. Active detailed mash calculations refresh after mashable grain changes. Thermal mass is editable within each detailed schedule; its default applies to new recipes and loaded presets. Use Settings in the main or recipe window to edit them. Recipe files do not store the formula choice.\n\nOpening a recipe preserves its saved IBU values until you edit its formulation or confirm a formula. The title shows the formula for new calculations, which may differ from the recipe's historical settings. Unchanged saves preserve original bytes. Other recipe data is retained.\n\nCancel discards changes in the formula, yeast/water and extras/notes windows. Mash graphs support Fahrenheit/Celsius, grid spacing and solid fills.\n\nBrewing sessions, inventory, database editing, printing, original help and standalone calculators are not restored yet. Disabled controls indicate unfinished features.\n\nThis preview is not yet a full ProMash replacement.", "ProMash Revived - current milestone", MB_OK | MB_ICONINFORMATION);
 }
 
 bool chooseFile(HWND w, bool save, fs::path& path, bool mashFile=false) {
@@ -248,7 +248,7 @@ bool commitHeader(HWND w, Document& d) {
         for (auto& h : r.hops) put<float>(h,625,static_cast<float>(get<float>(h,625)*ratio));
     }
     // Renaming alone does not invalidate saved calculation results.
-    if (!std::equal(r.header.begin()+85,r.header.end(),d.recipe.header.begin()+85)) r.recalculate(settings);
+    if (!std::equal(r.header.begin()+85,r.header.end(),d.recipe.header.begin()+85)) recalculateRecipeEdit(d.recipe,r,settings);
     d.recipe = std::move(r); d.dirty = true; return true;
 }
 
@@ -508,7 +508,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                 else if(id==8046||id==8047){put<int16_t>(b,629,static_cast<int16_t>(std::clamp<int>(get<int16_t>(b,629)+(id==8046?5:-5),0,next.boil()+1)));changed=true;}
                 else{size_t off=grain?521:625;float step=static_cast<float>(grain?(units.metricGrain?.5/units.grainScale():1):(units.metricHops?5/units.hopScale():.25));if(id==8021||id==8012)step=-step;put<float>(b,off,std::max(0.f,get<float>(b,off)+step));changed=true;}
             }
-            if(changed){next.recalculate(settings);d->recipe=std::move(next);d->dirty=true;fillRecipe(w,*d);SendDlgItemMessageA(w,list,LB_SETCURSEL,selection,0);}return TRUE;
+            if(changed){recalculateRecipeEdit(d->recipe,next,settings);d->recipe=std::move(next);d->dirty=true;fillRecipe(w,*d);SendDlgItemMessageA(w,list,LB_SETCURSEL,selection,0);}return TRUE;
         }
         if(id==8037){commitHeader(w,*d);Picker p{database(appDir/L"data/STYLES.DAT",1031),true};if(DialogBoxParamA(instance,MAKEINTRESOURCEA(20001),w,PickerProc,reinterpret_cast<LPARAM>(&p))==IDOK){const auto& b=p.records.at(p.selected);std::copy(b.begin(),b.end(),d->recipe.header.begin()+126);d->dirty=true;fillRecipe(w,*d);}return TRUE;}
         if(id==8059){commitHeader(w,*d);if(editMash(w,d->recipe))d->dirty=true;fillRecipe(w,*d);return TRUE;}
@@ -523,7 +523,7 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
 }
 void openRecipe(HWND w, bool create, fs::path path={}) {
     Document d;
-    if(create){d.recipe=Recipe::create();d.dirty=true;}
+    if(create){d.recipe=Recipe::create();auto mash=Mash::fromRecipe(d.recipe);put<float>(mash.detail,Mash::ThermalMass,preferences.mashThermalMass);mash.apply(d.recipe);d.dirty=true;}
     else{if(path.empty()&&!chooseFile(w,false,path))return;d.recipe=Recipe::parse(read(path));d.path=path;}
     if(DialogBoxParamA(instance,"RECIPEDIALOG",w,RecipeProc,reinterpret_cast<LPARAM>(&d))==-1)throw std::runtime_error("The recovered recipe dialog could not be created.");
 }
@@ -580,7 +580,8 @@ int WINAPI WinMain(HINSTANCE h,HINSTANCE,LPSTR,int show){
         wchar_t userData[MAX_PATH]{};
         if(FAILED(SHGetFolderPathW(nullptr,CSIDL_LOCAL_APPDATA,nullptr,SHGFP_TYPE_CURRENT,userData)))throw std::runtime_error("Could not locate your Windows preferences folder.");
         preferencesPath=fs::path(userData)/L"ProMashRevived/preferences.ini";
-        try{preferences=Preferences::load(preferencesPath,settings);}
+        preferences.mashThermalMass=Preferences::suppliedThermalMass(appDir/L"data/PROMSYS.DAT");
+        try{preferences=Preferences::load(preferencesPath,settings,preferences.mashThermalMass);}
         catch(const std::exception& e){std::string warning=std::string("Your preferences could not be loaded: ")+e.what()+"\nThe file has been retained. This run uses the supplied calculation settings and US units. Confirm Settings to replace it.";MessageBoxA(nullptr,warning.c_str(),"ProMash Revived - preferences",MB_OK|MB_ICONWARNING);}
         INITCOMMONCONTROLSEX controls{sizeof controls,ICC_STANDARD_CLASSES|ICC_WIN95_CLASSES};InitCommonControlsEx(&controls);
         WNDCLASSEXA wc{};wc.cbSize=sizeof wc;wc.hInstance=h;wc.lpfnWndProc=MainProc;wc.lpszClassName="ProMashRevivedWindow";wc.hCursor=LoadCursor(nullptr,IDC_ARROW);wc.hIcon=LoadIconA(h,"GENICON");wc.hbrBackground=GetSysColorBrush(COLOR_BTNFACE);wc.lpszMenuName="GRAPHICS_MENU";

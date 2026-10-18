@@ -1,4 +1,4 @@
-# Persistent calculations and display units — v0.5
+# Persistent calculations and display units — v0.6
 
 ## Scope and evidence
 
@@ -22,11 +22,14 @@ labels and converted fields.
 builds/checkouts run under that user. Local AppData is located through the Windows
 shell API, independently of the current directory. `PROMSYS.DAT` is never written.
 
-Version 1 uses a strict, complete set of `key=value` lines. Calculation floats use
+Version 2 uses a strict, complete set of `key=value` lines, including
+`mash_thermal_mass`. Version 1 remains readable: all its choices are retained and
+thermal mass inherits the supplied system default. Migration is in memory only;
+the file is rewritten as version 2 only on an explicit settings/formula save. Calculation floats use
 `max_digits10` and the classic locale. Duplicate, unknown or missing keys, unknown
 versions, invalid choices, nonfinite values and out-of-range values are rejected.
 Files larger than 4096 bytes are rejected before loading. Missing files use
-supplied calculation settings and US units. Invalid/unreadable files warn and
+supplied calculation settings, thermal mass and US units. Invalid/unreadable files warn and
 retain their bytes; there is no automatic save on startup/shutdown. Explicitly
 confirmed settings can replace them.
 
@@ -53,8 +56,10 @@ recipes retains saved gravity and IBU until a relevant edit or recalculation.
 | First-wort adjustment | Whole percentage, -100–100 |
 
 These are the restored preferences UI's bounds, not a claim about all historical
-ProMash configurations. Core recipe calculations and the original settings reader
-are unchanged.
+ProMash configurations. Recipe arithmetic is unchanged. The thermal default is read separately from
+`PROMSYS.DAT` float offset `0x57c`; see `MASH_FORMAT.md` for evidence and bounds.
+Changing this default does not recalculate or dirty an existing recipe. New
+recipes and explicitly loaded presets use it; existing recipes keep their mass.
 
 ## Units and precision
 
@@ -93,7 +98,7 @@ Graphs initialize F/C from preferences; graph overrides are still temporary.
 
 ## Verification and remaining work
 
-- All three CTest suites pass, including existing recipe and graph regressions.
+- All four CTest suites pass, including existing recipe and graph regressions.
 - Preferences tests cover float-exact persistence, first-run defaults, reload,
   malformed-file preservation, known conversions, temperature rounding/bounds,
   all 16 unit combinations over all 58 unchanged recipes and all 11 presets.
@@ -103,10 +108,13 @@ Graphs initialize F/C from preferences; graph overrides are still temporary.
 - UI metric edits: first grain 2 kg stores 4.409245014190674 lb; simple rest 65 C
   stores 149 F. Apart from those fields and expected gravity/IBU recalculations,
   every byte matches the original. Copies are in ignored `Saved Recipes/`.
+- v0.6 covers v1 migration without rewriting, v2 completeness/ranges, exact thermal
+  float persistence, and restart loading. The thermal default was also saved and
+  verified after a native app restart.
 - All 174 original files match the initial SHA-256 inventory.
 
 Remaining settings/units: pressure, professional sizes, HWE/extract display, EBC,
-user-defined increments/recipe defaults, thermal mass integration, graph colors/
+user-defined increments/other recipe defaults, graph colors/
 preferences, storage-temperature adjustments and printing. Original-runtime
 comparison (including metric rounding constants and all calculation combinations)
 remains outstanding. Mac UI is unported.

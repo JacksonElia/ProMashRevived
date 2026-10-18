@@ -53,6 +53,7 @@ bool commitMash(HWND w,MashDialog& d){
             put<int32_t>(next.summary,9+8*i,editedTemperature(field(w,SimpleTemperatures[i]),get<int32_t>(next.summary,9+8*i),units,300));put<int32_t>(next.summary,13+8*i,whole(w,SimpleTimes[i],300,"Rest minutes"));}
     }else{
         text(next.detail,Mash::Name,255,field(w,714));put<int32_t>(next.detail,Mash::GrainTemperature,editedTemperature(field(w,715),get<int32_t>(next.detail,Mash::GrainTemperature),units,212));
+        put<float>(next.detail,Mash::ThermalMass,editedQuantity(field(w,713),get<float>(next.detail,Mash::ThermalMass),1,2,0,100000));
         if(d.selected>=0){auto s=next.step(d.selected);
             for(size_t i=0;i<5;++i)if(IsWindowEnabled(GetDlgItem(w,DetailControls[i])))put<int32_t>(s,DetailOffsets[i],i<3?editedTemperature(field(w,DetailControls[i]),get<int32_t>(s,DetailOffsets[i]),units,212):whole(w,DetailControls[i],500,"Step minutes"));
             next.step(d.selected,s);
@@ -81,7 +82,7 @@ INT_PTR CALLBACK MashNameProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
 INT_PTR CALLBACK MashProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
     auto* d=reinterpret_cast<MashDialog*>(GetWindowLongPtrA(w,DWLP_USER));
     try{
-        if(msg==WM_INITDIALOG){d=reinterpret_cast<MashDialog*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);disable(w,{414});readonly(w,{709,713});
+        if(msg==WM_INITDIALOG){d=reinterpret_cast<MashDialog*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);disable(w,{414});readonly(w,{709});SendDlgItemMessageA(w,713,EM_SETREADONLY,FALSE,0);
             if(auto graph=GetDlgItem(w,5002)){SetWindowLongPtrA(graph,GWL_STYLE,(GetWindowLongPtrA(graph,GWL_STYLE)&~(BS_TYPEMASK|BS_BITMAP|BS_ICON))|BS_PUSHBUTTON);set(w,5002,"Graph");}
             const int tabs[]={90,115,140,165,195,235,265,298};SendDlgItemMessageA(w,1189,LB_SETTABSTOPS,8,reinterpret_cast<LPARAM>(tabs));SendDlgItemMessageA(w,714,EM_LIMITTEXT,254,0);
             set(w,1260,units.celsius?"(Degrees Celsius)":"(Degrees Fahrenheit)");
@@ -112,7 +113,7 @@ INT_PTR CALLBACK MashProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(event==EN_KILLFOCUS&&GetFocus()!=GetDlgItem(w,IDCANCEL)){
             if(commitMash(w,*d))fillMash(w,*d);return TRUE;
         }
-        if(id==1190||id==1191){commitMash(w,*d);d->mash.detail[Mash::Active]=!d->mash.complex();EndDialog(w,3);return TRUE;}
+        if(id==1190||id==1191){commitMash(w,*d);if(d->mash.complex())d->mash.detail[Mash::Active]=0;else d->mash.activate(d->grain);EndDialog(w,3);return TRUE;}
         if(id>=1002&&id<=1004){commitMash(w,*d);d->mash.summary[0]=static_cast<uint8_t>(id-1000);fillMash(w,*d);return TRUE;}
         if(!d->mash.complex())return FALSE;
         if(id==1189&&event==LBN_SELCHANGE){int selected=static_cast<int>(SendDlgItemMessageA(w,1189,LB_GETCURSEL,0,0));commitMash(w,*d);d->selected=selected;fillMash(w,*d);return TRUE;}
@@ -132,7 +133,7 @@ INT_PTR CALLBACK MashProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(id==10065||id==10063){commitMash(w,*d);fs::path path=L"Mash schedule.msh";
             if(chooseFile(w,id==10063,path,true)){
                 if(id==10063)saveBytes(path,d->mash.preset(d->grain));
-                else{auto next=d->mash;next.loadPreset(read(path));next.recalculate(d->grain);d->mash=std::move(next);d->selected=0;fillMash(w,*d);}
+                else{auto next=d->mash;next.loadPreset(read(path),d->grain,preferences.mashThermalMass);d->mash=std::move(next);d->selected=0;fillMash(w,*d);}
             }return TRUE;
         }
     }catch(const std::exception& e){if(d)d->filling=true;error(w,e);if(d)d->filling=false;return TRUE;}return FALSE;
