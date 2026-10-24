@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.7 existing brewing sessions preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.8 fermentation and measurements preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -73,12 +73,21 @@ Details** and **Mash Graph**, then **Save** a copy. The default destination is
 discards that draft. Closing a changed session offers Save, Discard or Cancel.
 An unchanged save preserves every original byte.
 
-Dates, recipe ingredients and actual gravity readings are read-only for this
-milestone. Estimated gravity and IBU display the saved values; color uses the
-current color formula. Alcohol and actual efficiency show a dash until their
-linked calculations are restored. New Session, fermentation, bottling, water,
-inventory and printing remain disabled. See `analysis/SESSION_FORMAT.md` for the
-recovered layout, field evidence and preservation rules.
+**Fermentation** now edits pitch source/amount/unit, lag time, fermenter details,
+days, temperatures and measured OG/FG. OK applies the whole draft; Cancel or
+closing the dialog discards it. Temperatures follow Settings and retain whole
+Fahrenheit storage; accepting unchanged rounded values preserves full precision.
+Pitch amount uses its own selected unit. Plato is read-only; enter gravities in SG.
+Alcohol by volume updates using the recovered Balling formula. Missing or
+unsupported readings show a dash. Full attenuation uses estimated OG and FG
+1.000; actual alcohol uses measured OG/FG.
+
+Dates and recipe ingredients remain read-only. Estimated gravity and IBU display
+the saved values; color uses the current color formula. Actual efficiency remains
+unfinished and shows a dash. New Session, hydrometer correction, bottling, water,
+inventory and printing remain disabled. Fermentation edits do not change brewing
+or bottling dates. See `analysis/SESSION_FORMAT.md` and `analysis/FERMENTATION.md`
+for the recovered layout, evidence, validation and preservation rules.
 
 ## Build and verify
 
@@ -115,9 +124,18 @@ Verified on this computer:
 - v0.7: four session files round-trip exactly; metadata/notes edits preserve every unrelated byte; malformed sessions are rejected. Native UI unchanged save matches the source SHA-256; notes cancellation, close cancellation, recipe details and a 210-minute session mash graph were checked.
   Reopening the edited copy after restarting the final build confirms the assistant name and tasting note persist; the cancelled mash note remains unchanged.
 
+- v0.8: fermentation field-by-field preservation, invalid-input rollback, legacy
+  values, Fahrenheit/Celsius acceptance and edits, plus independent alcohol
+  reference values and invalid-reading guards pass. Native UI unchanged save is
+  byte-identical; a cancelled trial restores the original days. The edited copy
+  changes only primary days 7 to 8 and FG to 1.012, with ABV 5.11%. Both edits and
+  the alcohol display were checked after restarting the final build. All 174
+  original-file hashes still match; preferences were not changed.
+
 ## Source layout
 
 - `src/session.h`, `src/session.cpp`, `src/session_ui.inc`: lossless session records, read-only recipe projection and original session/notes dialogs.
+- `src/fermentation_ui.inc`: original fermentation dialog with staged edits and unit-aware temperatures.
 - `tests/session_tests.cpp`: session preservation, field edits, reload and malformed-input regression.
 - `src/recipe.h`, `src/recipe.cpp`: Windows-independent packed data handling and calculations.
 - `src/mash.h`, `src/mash.cpp`: mash layouts, preset persistence, step operations and recovered calculations.

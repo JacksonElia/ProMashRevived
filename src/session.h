@@ -1,7 +1,17 @@
 #pragma once
 #include "recipe.h"
+#include <optional>
 
 namespace promash {
+struct Fermentation {
+    static constexpr size_t Size=32, PitchedFrom=0, LagHours=1, Amount=5, AmountUnit=9,
+        PrimaryMaterial=10, SecondaryMaterial=11, PrimaryOpen=12, SecondaryOpen=13,
+        PrimaryDays=14, SecondaryDays=18, PrimaryTemperature=22, SecondaryTemperature=26;
+    Bytes fields;
+    float originalGravity=0, finalGravity=0;
+};
+// Recovered Balling alcohol calculation. Unsupported/missing readings have no result.
+std::optional<double> alcoholByVolume(float originalGravity,float finalGravity);
 // ProMash 1.5 session reader 004053d0 / writer 00404d10.
 // Offsets below are relative to the tail after the variable ingredient records.
 struct Session {
@@ -20,5 +30,8 @@ struct Session {
     std::string note(size_t index) const;
     void note(size_t index,const std::string&);
     std::string date() const;
+    Fermentation fermentation() const;
+    // Validate changed fields only; preserve legacy values and opaque bytes on no-op edits.
+    void fermentation(const Fermentation&);
 };
 }

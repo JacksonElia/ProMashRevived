@@ -2,6 +2,8 @@
 #include "mash.h"
 #include "preferences.h"
 #include <algorithm>
+#include <cmath>
+#include <limits>
 #include <iostream>
 using namespace promash;
 namespace fs=std::filesystem;
@@ -11,11 +13,74 @@ void onlyRange(const Bytes& before,const Bytes& after,size_t offset,size_t size)
     require(before.size()==after.size(),"Session length changed");
     for(size_t i=0;i<before.size();++i)if(i<offset||i>=offset+size)require(before[i]==after[i],"Unrelated session byte changed");
 }
+void fermentationChecks(const Session& s,const Bytes& bytes){
+    const auto original=s.fermentation();auto copy=s;copy.fermentation(original);
+    require(copy.serialize()==bytes,"Unchanged fermentation changed bytes");
+    for(bool celsius:{false,true}){
+        Units u;u.celsius=celsius;auto draft=original;
+        put<float>(draft.fields,1,editedQuantity(displayNumber(get<float>(draft.fields,1),2),get<float>(draft.fields,1),1,2,1,1000));
+        for(size_t offset:{22,26}){
+            const auto stored=get<int32_t>(draft.fields,offset);
+            put<int32_t>(draft.fields,offset,editedTemperature(displayNumber(u.temperature(stored),celsius?2:0),stored,u,offset==22?212:360));
+        }
+        draft.originalGravity=editedQuantity(displayNumber(draft.originalGravity,3),draft.originalGravity,1,3,1,2);
+        draft.finalGravity=editedQuantity(displayNumber(draft.finalGravity,3),draft.finalGravity,1,3,1,2);
+        copy=s;copy.fermentation(draft);require(copy.serialize()==bytes,"Rounded fermentation acceptance changed legacy values");
+    }
+    for(size_t offset:{0,9,10,11,12,13}){
+        auto draft=original;draft.fields[offset]=original.fields[offset]==0?1:0;
+        copy=s;copy.fermentation(draft);onlyRange(bytes,copy.serialize(),s.prefix.size()+757+offset,1);
+        require(Session::parse(copy.serialize()).fermentation().fields==draft.fields,"Fermentation choice lost on reload");
+    }
+    for(size_t offset:{1,5,14,18,22,26}){
+        auto draft=original;if(offset==1)put<float>(draft.fields,offset,12.75f);else put<int32_t>(draft.fields,offset,offset==22||offset==26?68:21);
+        copy=s;copy.fermentation(draft);onlyRange(bytes,copy.serialize(),s.prefix.size()+757+offset,4);
+        require(Session::parse(copy.serialize()).fermentation().fields==draft.fields,"Fermentation numeric edit lost on reload");
+    }
+    auto draft=original;draft.originalGravity=1.065f;copy=s;copy.fermentation(draft);
+    onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::ActualOG,4);
+    require(Session::parse(copy.serialize()).fermentation().originalGravity==1.065f,"OG edit lost on reload");
+    draft=original;draft.finalGravity=1.015f;copy=s;copy.fermentation(draft);
+    onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::ActualFG,4);
+    require(Session::parse(copy.serialize()).fermentation().finalGravity==1.015f,"FG edit lost on reload");
+    auto rollback=[&](const Fermentation& bad){copy=s;rejects([&]{copy.fermentation(bad);});require(copy.serialize()==bytes,"Invalid fermentation partially committed");};
+    for(size_t offset:{0,9,10,11,12,13,30,31}){draft=original;draft.fields[offset]=255;rollback(draft);}
+    for(size_t offset:{5,14,18,22,26})for(int32_t value:{-1,100001}){draft=original;put<int32_t>(draft.fields,offset,value);rollback(draft);}
+    for(float value:{-1.f,1001.f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}){
+        draft=original;put<float>(draft.fields,1,value);rollback(draft);
+    }
+    for(float value:{.999f,2.001f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}){
+        draft=original;draft.originalGravity=value;rollback(draft);
+        draft=original;put<int32_t>(draft.fields,14,20);draft.finalGravity=value;rollback(draft);
+    }
+    draft=original;draft.fields.pop_back();rollback(draft);
+    // Celsius edits change only the selected integer-F field; boundaries retain legacy precision.
+    Units metric;metric.celsius=true;draft=original;
+    put<int32_t>(draft.fields,22,editedTemperature("20.00",get<int32_t>(draft.fields,22),metric,212));
+    copy=s;copy.fermentation(draft);require(get<int32_t>(copy.fermentation().fields,22)==68,"Celsius fermentation conversion differs");
+    onlyRange(bytes,copy.serialize(),s.prefix.size()+757+22,4);
+}
 int main(int argc,char** argv){try{
     require(argc==2,"Supply originals directory");fs::path root(argv[1]);int count=0;
+    // Independent high-precision evaluations of the recovered cubic/Balling expression,
+    // with the three observed float stores. These are not original-runtime measurements.
+    for(auto example:{std::vector<double>{1.05,1.01,5.235674992424819},
+                      {1.065,1.015,6.575263522849481},{1.05,1,6.5370158524597315},
+                      {1.12,1.025,12.715619972131904}}){
+        auto value=alcoholByVolume(static_cast<float>(example[0]),static_cast<float>(example[1]));
+        require(value&&std::abs(*value-example[2])<.00001,"Recovered alcohol calculation differs");
+    }
+    require(alcoholByVolume(1.05f,1.05f)==0,"Equal gravities must give zero alcohol");
+    require(!alcoholByVolume(1.01f,1.05f),"Reversed gravities produced alcohol");
+    require(!alcoholByVolume(2,1),"Unsupported extract denominator produced alcohol");
+    for(float invalid:{0.f,.999f,2.001f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}){
+        require(!alcoholByVolume(invalid,1),"Invalid OG produced alcohol");
+        require(!alcoholByVolume(1.05f,invalid),"Invalid FG produced alcohol");
+    }
     for(const auto& file:fs::directory_iterator(root))if(file.path().extension()==".brw"){
         auto bytes=read(file.path());auto s=Session::parse(bytes);auto r=s.recipe();
         require(s.serialize()==bytes,"Session roundtrip changed bytes");
+        fermentationChecks(s,bytes);
         require(r.header.size()==1157&&r.tail.size()==23936,"Recipe projection size differs");
         require(std::equal(r.tail.begin(),r.tail.begin()+757,s.tail.begin()),"Recipe base fields misplaced");
         require(std::equal(r.tail.begin()+757,r.tail.begin()+9068,s.tail.begin()+789),"Recipe notes misplaced");
@@ -43,6 +108,8 @@ int main(int argc,char** argv){try{
     auto red=Session::parse(read(root/"010398_RedAle.brw"));
     require(red.brewer()=="Jeffrey Donovan"&&red.date()=="1998-01-03","Known session metadata differs");
     require(red.note(0).find("Mash went very well.")==0,"Known mash note differs");
+    require(get<int32_t>(red.fermentation().fields,14)==7&&get<int32_t>(red.fermentation().fields,26)==7,"Known fermentation record differs");
+    require(std::abs(*alcoholByVolume(red.fermentation().originalGravity,red.fermentation().finalGravity)-5.213942445599226)<.00001,"Known session alcohol differs");
     rejects([&]{Session::parse(Bytes{});});rejects([&]{Session::parse(read(root/"BelgianWhite.rec"));});
-    std::cout<<"4 session roundtrips, recipe/mash projections, metadata and notes isolation, reload, invalid inputs and all unit combinations passed.\n";return 0;
+    std::cout<<"4 session roundtrips, projections, notes and fermentation field isolation, reload, validation rollback and units passed.\n";return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

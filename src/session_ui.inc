@@ -1,4 +1,5 @@
 // Session fields are staged independently of the read-only recipe projection.
+#include "fermentation_ui.inc"
 struct SessionDocument {Session session;fs::path path;bool dirty=false;};
 constexpr int SessionNoteControls[]={5309,5310,1119,1120};
 void sessionTitle(HWND w,const SessionDocument& d){
@@ -60,11 +61,15 @@ void fillSession(HWND w,SessionDocument& d){
     };
     gravity(8017,8052,estimated);gravity(1166,1167,get<float>(d.session.tail,Session::ActualOG));
     gravity(8018,8053,get<float>(d.session.tail,Session::ActualFG));
-    for(int id:{8055,8056,8046})set(w,id,"-"); // Linked session calculations are not restored yet.
+    auto alcohol=[&](int id,float og,float fg){auto value=alcoholByVolume(og,fg);if(value)number(w,id,*value,2);else set(w,id,"-");};
+    alcohol(8055,static_cast<float>(estimated),1);alcohol(8056,get<float>(d.session.tail,Session::ActualOG),get<float>(d.session.tail,Session::ActualFG));
+    set(w,8046,"-"); // Actual efficiency still requires the separate water/measurement workflow.
+    replaceLabel(w,"% Alcohol Full Atten.","% ABV Full Atten.");
+    replaceLabel(w,"% Alcohol W/ Actuals","% ABV W/ Actuals");
     readonly(w,{9214,8048,8028,8045,8007,8016,8017,8052,1166,1167,8018,8053,8055,8056,8046});styleFields(w,r);
     for(int id:{9050,9051,9052}){CheckDlgButton(w,id,BST_UNCHECKED);EnableWindow(GetDlgItem(w,id),FALSE);}
     CheckDlgButton(w,r.header[125]==2?9051:r.header[125]==1?9052:9050,BST_CHECKED);
-    disable(w,{8037,1457,9207,9208,9212,9213,9215,9211,9210,414});
+    disable(w,{8037,1457,9208,9212,9213,9215,9211,9210,414});
     set(w,9200,"Recipe Details");set(w,9206,"Mash Graph");
     // The original Mash Program button is an automatic check box; use a regular button.
     auto graph=GetDlgItem(w,9206);SetWindowLongPtrA(graph,GWL_STYLE,(GetWindowLongPtrA(graph,GWL_STYLE)&~BS_TYPEMASK)|BS_PUSHBUTTON);
@@ -89,13 +94,17 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(msg!=WM_COMMAND)return FALSE;
         switch(LOWORD(wp)){
         case 8004:saveSession(w,*d);return TRUE;
+        case 9207:{commitSessionNames(w,*d);FermentationDialog draft{d->session};
+            auto result=DialogBoxParamA(instance,"BATCHYEASTINFO",w,FermentationProc,reinterpret_cast<LPARAM>(&draft));
+            if(result==-1)throw std::runtime_error("Could not open fermentation specifics.");
+            if(result==IDOK&&draft.session.tail!=d->session.tail){d->session=std::move(draft.session);d->dirty=true;fillSession(w,*d);}return TRUE;}
         case 9209:{commitSessionNames(w,*d);auto draft=d->session;
             auto result=DialogBoxParamA(instance,"BATCHNOTESDIALOG",w,SessionNotesProc,reinterpret_cast<LPARAM>(&draft));
             if(result==-1)throw std::runtime_error("Could not open session notes.");
             if(result==IDOK&&draft.tail!=d->session.tail){d->session=std::move(draft);d->dirty=true;sessionTitle(w,*d);}return TRUE;}
         case 9200:sessionDetails(w,d->session);return TRUE;
         case 9206:showMashGraph(w,Mash::fromRecipe(d->session.recipe()));return TRUE;
-        case 415:MessageBoxA(w,"This session preview opens existing ProMash 1.5 brewing sessions. Edit brewer/assistant names and Notes, inspect Recipe Details or Mash Graph, then Save a copy.\n\nDates, recipes and measured gravities are read-only. Alcohol and actual efficiency calculations are not restored (shown as a dash). Estimated color uses your current color formula.\n\nNew sessions, recipe changes, fermentation, bottling, water calculations, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
+        case 415:MessageBoxA(w,"Open an existing ProMash 1.5 brewing session, edit brewer/assistant names, Fermentation specifics and Notes, then Save a copy. Recipe Details and Mash Graph are read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency remains unfinished. Estimated color uses your current color formula.\n\nDates, recipes, new sessions, bottling, water calculations, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
 }

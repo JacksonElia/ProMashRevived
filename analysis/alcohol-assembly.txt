@@ -1,0 +1,94 @@
+Read-only Capstone 5.0.6 disassembly; source SHA-256 dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36
+00448bf0: push ecx
+00448bf1: fld dword ptr [esp + 8]
+00448bf5: fcomp qword ptr [0x4f2030]
+00448bfb: fnstsw ax
+00448bfd: test ah, 0x40
+00448c00: jne 0x448ccb
+00448c06: fld dword ptr [esp + 0xc]
+00448c0a: fcomp qword ptr [0x4f2030]
+00448c10: fnstsw ax
+00448c12: test ah, 0x40
+00448c15: jne 0x448ccb
+00448c1b: fld dword ptr [esp + 8]
+00448c1f: fld qword ptr [0x4f2388]
+00448c25: call 0x4e2000
+00448c2a: fmul qword ptr [0x4f2438]
+00448c30: fld dword ptr [esp + 8]
+00448c34: fmul qword ptr [0x4f2428]
+00448c3a: fsub qword ptr [0x4f2418]
+00448c40: fld dword ptr [esp + 8]
+00448c44: fmul dword ptr [esp + 8]
+00448c48: fmul qword ptr [0x4f2408]
+00448c4e: fsubp st(1)
+00448c50: faddp st(1)
+00448c52: fst dword ptr [esp + 8]
+00448c56: fmul qword ptr [0x4f2120]
+00448c5c: fadd qword ptr [0x4f23f8]
+00448c62: fstp dword ptr [esp]
+00448c66: fld dword ptr [esp + 0xc]
+00448c6a: fld qword ptr [0x4f2388]
+00448c70: call 0x4e2000
+00448c75: fmul qword ptr [0x4f2438]
+00448c7b: fld dword ptr [esp + 0xc]
+00448c7f: fmul qword ptr [0x4f2428]
+00448c85: fsub qword ptr [0x4f2418]
+00448c8b: fld dword ptr [esp + 0xc]
+00448c8f: fmul dword ptr [esp + 0xc]
+00448c93: fmul qword ptr [0x4f2408]
+00448c99: fsubp st(1)
+00448c9b: faddp st(1)
+00448c9d: fld dword ptr [esp]
+00448ca1: fmul dword ptr [esp + 8]
+00448ca5: faddp st(1)
+00448ca7: fld dword ptr [esp]
+00448cab: fadd qword ptr [0x4f2020]
+00448cb1: fdivp st(1)
+00448cb3: fsubr dword ptr [esp + 8]
+00448cb7: fld dword ptr [esp + 8]
+00448cbb: fmul qword ptr [0x4f23e8]
+00448cc1: fsubr qword ptr [0x4f23d8]
+00448cc7: fdivp st(1)
+00448cc9: pop ecx
+00448cca: ret
+00448ccb: fld dword ptr [0x4f2170]
+00448cd1: pop ecx
+00448cd2: ret
+00448d20: fld dword ptr [esp + 4]
+00448d24: fcomp qword ptr [0x4f2030]
+00448d2a: fnstsw ax
+00448d2c: test ah, 0x40
+00448d2f: jne 0x448d51
+00448d31: fld dword ptr [esp + 8]
+00448d35: fcomp qword ptr [0x4f2030]
+00448d3b: fnstsw ax
+00448d3d: test ah, 0x40
+00448d40: jne 0x448d51
+00448d42: fld dword ptr [esp + 8]
+00448d46: fmul qword ptr [0x4f2448]
+00448d4c: fmul dword ptr [esp + 4]
+00448d50: ret
+00448d51: fld dword ptr [0x4f2170]
+00448d57: ret
+004e2000: sub esp, 0x10
+004e2003: fxch st(1)
+004e2005: fstp qword ptr [esp]
+004e2008: fst qword ptr [esp + 8]
+004e200c: mov eax, dword ptr [esp + 0xc]
+004e2010: call 0x4e2022
+004e2015: add esp, 0x10
+004e2018: ret
+004e2019: lea edx, [esp + 0xc]
+004e201d: call 0x4e5c65
+
+Constants from original PE:
+004f2388: float64 3.0
+004f2438: float64 182.94
+004f2428: float64 1262.45
+004f2418: float64 668.962
+004f2408: float64 776.43
+004f2120: float64 0.001
+004f23f8: float64 0.22
+004f23e8: float64 0.010665
+004f23d8: float64 2.0665
+004f2448: float64 1.2594458438287153

@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.7
+# ProMash Revived handoff — v0.8
 
 ## Objective and checkpoint
 
@@ -11,7 +11,8 @@ Workspace: `C:\Users\jackg\Desktop\PromashRevived`.
 Current Git branch: `codex/persistent-settings-units`, continued from
 `feature/rea-calculation-recovery` at `58527bc` (v0.4 implementation `ceb451c`).
 The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
-The v0.7 existing-session milestone is the latest commit (`git log -1`). Original source artifacts are in
+The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is the latest
+commit (`git log -1`). Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Working and verified
@@ -110,11 +111,39 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
 - All five suites pass and all 174 originals match inventory. No preferences were
   changed for this milestone. New sessions and linked workflows remain disabled.
 
+## Completed v0.8 milestone
+
+- Restored original **Fermentation** dialog: pitch source, amount/unit, lag hours,
+  primary/secondary vessels, closure, days, temperatures and actual OG/FG.
+  OK validates/commits one draft; Cancel/window close discards all its changes.
+- Temperatures follow persistent units and store whole F. Unchanged rounded
+  numbers preserve exact original values, including legacy zeros outside editing
+  bounds. Pitch amounts retain their explicitly selected units. Plato is read-only.
+- Main session now shows recovered Balling alcohol by volume, including estimated
+  full attenuation and actual measurements. Invalid/unsupported readings show a
+  dash. Actual efficiency, hydrometer correction and date workflows remain disabled.
+- No recipe recalculation or date changes. Only fermentation bytes 757–786 and
+  actual SG at 9616/9620 can change; legacy temperature flags 787/788 remain opaque.
+  See analysis/FERMENTATION.md for field offsets, bounds, formula and date findings.
+- Session regression covers field isolation, reload, invalid-input rollback,
+  unchanged Fahrenheit/Celsius acceptance, Celsius edits and alcohol reference
+  values. Build and all five suites pass; all 174 originals match inventory.
+- UI: unchanged Fermentation OK/save to `Saved Recipes/UI fermentation unchanged.brw`
+  matches the source SHA-256. Trial day edit cancelled. `UI fermentation edited.brw`
+  changes only primary days 7 -> 8 and FG to 1.012; ABV updates 5.21 -> 5.11%.
+  Restarted the final build and reopened the copy: both edits and ABV persisted.
+- REA's fresh function request timed out after 300 seconds; session closed.
+  Existing Ghidra exports plus read-only Capstone assembly/constants confirm the
+  cubic and float stores. Evidence: analysis/alcohol-assembly.txt. No original
+  runtime equivalence is claimed. No preferences changed during this milestone.
+
 ## Next proposed milestone
 
-Extend brewing sessions: recover fermentation records, date dependencies and
-actual-gravity/alcohol calculations, then implement a focused measurements
-workflow with byte-preservation tests. New-session initialization must be traced
+Extend measurements with the session hydrometer correction calculator, tracing
+its temperature/calibration defaults and accepted-result behavior before enabling
+the existing Hydro Calc buttons. Date/bottling dependencies are recorded in
+analysis/FERMENTATION.md; calendar helper 00429080 has limited rollover behavior
+that requires an explicit reconstruction decision. New-session initialization must be traced
 from 00403280 and related defaults before enabling New Session; do not create
 sessions by zero-filling unknown state or cloning another brewer's records.
 Continue on this branch. Keep original-runtime limitations explicit.
