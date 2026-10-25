@@ -22,12 +22,14 @@ struct Preferences {
     Settings calculations;
     Units units;
     float mashThermalMass=0;
+    float hydrometerCalibrationF=60;
     void validate() const;
     std::string serialize() const;
-    static Preferences parse(const std::string&, float legacyThermalMass=0);
+    static Preferences parse(const std::string&, float legacyThermalMass=0, float legacyCalibrationF=60);
+    static float suppliedHydrometerCalibration(const std::filesystem::path& systemFile);
     static float suppliedThermalMass(const std::filesystem::path& systemFile);
     // Missing file is a first run; malformed/unreadable files are reported, never overwritten here.
-    static Preferences load(const std::filesystem::path&, const Settings& defaults, float thermalMass=0);
+    static Preferences load(const std::filesystem::path&, const Settings& defaults, float thermalMass=0, float calibrationF=60);
 };
 bool sameCalculations(const Settings&, const Settings&);
 // Preserve the original binary value when a rounded display was accepted unchanged.

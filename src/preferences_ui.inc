@@ -18,6 +18,7 @@ INT_PTR CALLBACK PreferencesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
             number(w,20105,p->calculations.plugBonus*100.0,4);number(w,20106,p->calculations.pelletBonus*100.0,4);
             number(w,20107,p->calculations.firstWortPercent,0);CheckDlgButton(w,20108,p->calculations.formAdjustment?BST_CHECKED:BST_UNCHECKED);
             number(w,20114,p->mashThermalMass,4);
+            number(w,20115,p->hydrometerCalibrationF,2);
             center(w,GetParent(w));return TRUE;
         }
         if(msg==WM_CLOSE || (msg==WM_COMMAND&&LOWORD(wp)==IDCANCEL)){EndDialog(w,IDCANCEL);return TRUE;}
@@ -35,6 +36,7 @@ INT_PTR CALLBACK PreferencesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
             next.units.metricVolume=choice(20110)==1;next.units.metricGrain=choice(20111)==1;
             next.units.metricHops=choice(20112)==1;next.units.celsius=choice(20113)==1;
             next.mashThermalMass=editedQuantity(field(w,20114),p->mashThermalMass,1,4,0,100000);
+            next.hydrometerCalibrationF=editedQuantity(field(w,20115),p->hydrometerCalibrationF,1,2,32,212);
             next.validate();*p=next;EndDialog(w,IDOK);return TRUE;
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}

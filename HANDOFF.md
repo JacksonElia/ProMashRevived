@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.8
+# ProMash Revived handoff — v0.9
 
 ## Objective and checkpoint
 
@@ -11,8 +11,8 @@ Workspace: `C:\Users\jackg\Desktop\PromashRevived`.
 Current Git branch: `codex/persistent-settings-units`, continued from
 `feature/rea-calculation-recovery` at `58527bc` (v0.4 implementation `ceb451c`).
 The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
-The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is the latest
-commit (`git log -1`). Original source artifacts are in
+The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is `d625933`.
+The v0.9 hydrometer milestone is the latest commit (`git log -1`). Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Working and verified
@@ -137,16 +137,45 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
   cubic and float stores. Evidence: analysis/alcohol-assembly.txt. No original
   runtime equivalence is claimed. No preferences changed during this milestone.
 
+## Completed v0.9 milestone
+
+- Enabled both Fermentation **Hydro Calc** buttons using the recovered original
+  dialog. Enter SG and sample temperature in either F or C; paired temperatures
+  remain linked without rounding feedback. Plato stays read-only.
+- Recovered session callback 00446f30 initializes temperature to calibration;
+  formula and float stores are retained in analysis/hydrometer-assembly.txt.
+  Read analysis/HYDROMETER.md for evidence, bounds and reconstruction decisions.
+- Added persistent calibration to Settings (explicitly F). Preferences v3
+  migrates v1/v2 without rewriting on load, inheriting supplied 60 F at PROMSYS
+  offset 0x580. Calibration changes do not recalculate recipes/session values.
+- Calculator OK stages only selected SG at full precision; other pending fields
+  remain intact. Nested Cancel and outer Fermentation Cancel preserve their
+  respective drafts. Save retains original session format and opaque bytes.
+- Build and all five suites pass with formula, units, invalid input, migration,
+  reload and precision/field-isolation checks. All 174 originals match inventory.
+- UI: `Saved Recipes/UI hydrometer unchanged.brw` matches Red Ale exactly.
+  20 C -> 68 F checked; nested Cancel retains pending days; outer Cancel discards
+  accepted FG correction and days. `UI hydrometer edited.brw` stores OG
+  1.0533760786056519 (80 F sample / 60 F calibration) and primary days 8 only.
+  Restart/reopen verified those changes and 5.53% ABV.
+- Calibration 68 F persisted to preferences. Automated exact restart-load checks
+  pass; visual calibration-after-restart check was not completed. Restored the
+  temporary setting to 60 F, all other preferences unchanged. Preview confirmed
+  closed on 2026-10-25 after the native automation connection changed.
+- Standalone Hydro Adjust, printing and Plato input remain unfinished. Original
+  runtime parity is still unverified; this milestone uses saved/static evidence.
+
 ## Next proposed milestone
 
-Extend measurements with the session hydrometer correction calculator, tracing
-its temperature/calibration defaults and accepted-result behavior before enabling
-the existing Hydro Calc buttons. Date/bottling dependencies are recorded in
+Restore session brewing/bottling dates and the bottling draft, first tracing
+all relevant fields and commit boundaries. Date dependencies are recorded in
 analysis/FERMENTATION.md; calendar helper 00429080 has limited rollover behavior
-that requires an explicit reconstruction decision. New-session initialization must be traced
-from 00403280 and related defaults before enabling New Session; do not create
-sessions by zero-filling unknown state or cloning another brewer's records.
-Continue on this branch. Keep original-runtime limitations explicit.
+that requires an explicit reconstruction decision (prefer correct Gregorian
+arithmetic while retaining untouched legacy dates, and document the difference).
+Do not enable untraced bottling calculations merely to expose the date controls.
+New-session initialization must be traced from 00403280 and related defaults
+before enabling New Session; do not zero-fill unknown state or clone another
+brewer's records. Continue on this branch. Keep original-runtime limits explicit.
 
 ## Important gaps
 

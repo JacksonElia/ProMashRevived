@@ -118,3 +118,15 @@ user-defined increments/other recipe defaults, graph colors/
 preferences, storage-temperature adjustments and printing. Original-runtime
 comparison (including metric rounding constants and all calculation combinations)
 remains outstanding. Mac UI is unported.
+
+## v0.9 hydrometer calibration
+
+Preferences v3 adds `hydrometer_calibration_f` as a float, validated within
+32-212 F. v1/v2 files inherit the supplied system default (PROMSYS.DAT 0x580,
+60 F in this corpus); loading does not rewrite them. Explicit Settings OK writes
+v3 through the existing atomic writer. Calibration is labeled in F in Settings,
+and shown in both F/C in the recovered calculator. It does not trigger recipe
+recalculation or alter stored session measurements. Fractional F is retained.
+See HYDROMETER.md for the recovered source and explicit compatibility limits.
+Tests cover missing/invalid calibration, exact float persistence and file reload,
+v2 migration without rewrite, and unchanged existing calculation/unit choices.

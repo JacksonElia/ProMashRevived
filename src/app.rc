@@ -1,7 +1,7 @@
 #include <windows.h>
 1 VERSIONINFO
-FILEVERSION 0,8,0,0
-PRODUCTVERSION 0,8,0,0
+FILEVERSION 0,9,0,0
+PRODUCTVERSION 0,9,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -11,7 +11,7 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "ProMash Revived - editable reconstruction milestone"
       VALUE "ProductName", "ProMash Revived"
-      VALUE "ProductVersion", "0.8.0"
+      VALUE "ProductVersion", "0.9.0"
     END
   END
   BLOCK "VarFileInfo"
@@ -29,7 +29,7 @@ BEGIN
   DEFPUSHBUTTON "Close", IDOK, 292, 262, 60, 16
 END
 
-20020 DIALOGEX 0, 0, 340, 322
+20020 DIALOGEX 0, 0, 340, 344
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Calculation settings and units"
 FONT 8, "MS Shell Dlg"
@@ -59,9 +59,11 @@ BEGIN
   COMBOBOX 20113, 180, 227, 150, 60, CBS_DROPDOWNLIST | WS_TABSTOP
   LTEXT "Thermal mass for new recipes / loaded presets", -1, 10, 251, 225, 10
   EDITTEXT 20114, 240, 249, 90, 14, ES_AUTOHSCROLL
-  LTEXT "Celsius edits round to whole Fahrenheit degrees in the original file format.\nChanging calculations recalculates the open recipe. Units alone preserve it.", -1, 10, 273, 320, 24
-  DEFPUSHBUTTON "OK", IDOK, 220, 300, 50, 16
-  PUSHBUTTON "Cancel", IDCANCEL, 280, 300, 50, 16
+  LTEXT "Hydrometer calibration (F, 32-212)", -1, 10, 273, 225, 10
+  EDITTEXT 20115, 240, 271, 90, 14, ES_AUTOHSCROLL
+  LTEXT "Celsius edits round to whole Fahrenheit degrees in the original file format.\nChanging calculations recalculates the open recipe. Units alone preserve it.", -1, 10, 295, 320, 24
+  DEFPUSHBUTTON "OK", IDOK, 220, 322, 50, 16
+  PUSHBUTTON "Cancel", IDCANCEL, 280, 322, 50, 16
 END
 
 20001 DIALOGEX 0, 0, 300, 205

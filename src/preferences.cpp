@@ -44,6 +44,8 @@ bool sameCalculations(const Settings& a,const Settings& b) {
         a.tinsethVolumeFactor==b.tinsethVolumeFactor && a.firstWortPercent==b.firstWortPercent;
 }
 void Preferences::validate() const {
+    if(!std::isfinite(hydrometerCalibrationF)||hydrometerCalibrationF<32||hydrometerCalibrationF>212)
+        throw std::runtime_error("Hydrometer calibration must be 32-212 F.");
     if(!std::isfinite(mashThermalMass)||mashThermalMass<0||mashThermalMass>100000)
         throw std::runtime_error("Mash thermal mass must be a finite value from 0 to 100000.");
     calculations.validate(); const auto& c=calculations;
@@ -56,14 +58,14 @@ std::string Preferences::serialize() const {
     validate(); std::ostringstream out; out.imbue(std::locale::classic());
     out<<std::setprecision(std::numeric_limits<float>::max_digits10);
     const auto& c=calculations;
-    out<<"version=2\nibu="<<c.ibuFormula<<"\ncolor="<<c.colorFormula<<"\nform_adjustment="<<c.formAdjustment
+    out<<"version=3\nibu="<<c.ibuFormula<<"\ncolor="<<c.colorFormula<<"\nform_adjustment="<<c.formAdjustment
        <<"\nutilization="<<c.utilization<<"\nplug_bonus="<<c.plugBonus<<"\npellet_bonus="<<c.pelletBonus
        <<"\ntinseth_factor="<<c.tinsethVolumeFactor<<"\nfirst_wort_percent="<<c.firstWortPercent
        <<"\nmetric_volume="<<units.metricVolume<<"\nmetric_grain="<<units.metricGrain
-       <<"\nmetric_hops="<<units.metricHops<<"\ncelsius="<<units.celsius<<"\nmash_thermal_mass="<<mashThermalMass<<"\n";
+       <<"\nmetric_hops="<<units.metricHops<<"\ncelsius="<<units.celsius<<"\nmash_thermal_mass="<<mashThermalMass<<"\nhydrometer_calibration_f="<<hydrometerCalibrationF<<"\n";
     return out.str();
 }
-Preferences Preferences::parse(const std::string& text,float legacyThermalMass) {
+Preferences Preferences::parse(const std::string& text,float legacyThermalMass,float legacyCalibrationF) {
     if(text.size()>4096) throw std::runtime_error("Preferences file is too large.");
     std::map<std::string,double> values; std::istringstream in(text); std::string line;
     while(std::getline(in,line)) {
@@ -75,7 +77,7 @@ Preferences Preferences::parse(const std::string& text,float legacyThermalMass) 
     }
     auto value=[&](const char* key){auto i=values.find(key);if(i==values.end())throw std::runtime_error("Missing preference.");double v=i->second;values.erase(i);return v;};
     auto integer=[&](const char* key,int lo,int hi){double v=value(key);if(v!=std::floor(v)||v<lo||v>hi)throw std::runtime_error("Invalid preference choice.");return static_cast<int>(v);};
-    const int version=integer("version",1,2);
+    const int version=integer("version",1,3);
     Preferences p; auto& c=p.calculations;
     c.ibuFormula=integer("ibu",0,2);c.colorFormula=integer("color",0,2);c.formAdjustment=integer("form_adjustment",0,1)!=0;
     c.utilization=static_cast<float>(value("utilization"));c.plugBonus=static_cast<float>(value("plug_bonus"));
@@ -84,7 +86,13 @@ Preferences Preferences::parse(const std::string& text,float legacyThermalMass) 
     p.units.metricVolume=integer("metric_volume",0,1)!=0;p.units.metricGrain=integer("metric_grain",0,1)!=0;
     p.units.metricHops=integer("metric_hops",0,1)!=0;p.units.celsius=integer("celsius",0,1)!=0;
     p.mashThermalMass=version==1?legacyThermalMass:static_cast<float>(value("mash_thermal_mass"));
+    p.hydrometerCalibrationF=version<3?legacyCalibrationF:static_cast<float>(value("hydrometer_calibration_f"));
     if(!values.empty())throw std::runtime_error("Unknown preference key.");p.validate();return p;
+}
+float Preferences::suppliedHydrometerCalibration(const std::filesystem::path& path) {
+    auto bytes=read(path);
+    if(bytes.size()!=1580)throw std::runtime_error("Unsupported PROMSYS.DAT version.");
+    Preferences p;p.hydrometerCalibrationF=get<float>(bytes,0x580);p.validate();return p.hydrometerCalibrationF;
 }
 float Preferences::suppliedThermalMass(const std::filesystem::path& path) {
     auto bytes=read(path);
@@ -92,9 +100,9 @@ float Preferences::suppliedThermalMass(const std::filesystem::path& path) {
     // System buffer 00588a00 + 0x57c = DAT_00588f7c (004881a0 / 004c9c40).
     Preferences p;p.mashThermalMass=get<float>(bytes,0x57c);p.validate();return p.mashThermalMass;
 }
-Preferences Preferences::load(const std::filesystem::path& path,const Settings& defaults,float thermalMass) {
-    if(!std::filesystem::exists(path)){Preferences p{defaults,{},thermalMass};p.validate();return p;}
+Preferences Preferences::load(const std::filesystem::path& path,const Settings& defaults,float thermalMass,float calibrationF) {
+    if(!std::filesystem::exists(path)){Preferences p{defaults,{},thermalMass,calibrationF};p.validate();return p;}
     if(std::filesystem::file_size(path)>4096)throw std::runtime_error("Preferences file is too large.");
-    auto bytes=read(path); return parse(std::string(bytes.begin(),bytes.end()),thermalMass);
+    auto bytes=read(path); return parse(std::string(bytes.begin(),bytes.end()),thermalMass,calibrationF);
 }
 }

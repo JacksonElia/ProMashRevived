@@ -1,3 +1,4 @@
+#include "hydrometer_ui.inc"
 // The original fermentation layout, with one draft committed by OK.
 struct FermentationDialog {Session session;};
 struct FermentationChoice {size_t offset;std::vector<int> controls;};
@@ -28,7 +29,7 @@ void fillFermentation(HWND w,const FermentationDialog& d){
     // Display-only Plato avoids conflicting SG/Plato drafts; SG remains the stored measurement.
     for(auto item:{std::pair<int,float>{1054,f.originalGravity},{1055,f.finalGravity}})
         if(std::isfinite(item.second)&&item.second>0)number(w,item.first,259-259/item.second,2);else set(w,item.first,"-");
-    readonly(w,{1054,1055});disable(w,{413,416,1337,4,414});
+    readonly(w,{1054,1055});disable(w,{413,416,414});
 }
 void commitFermentation(HWND w,FermentationDialog& d){
     auto f=d.session.fermentation();
@@ -71,8 +72,23 @@ INT_PTR CALLBACK FermentationProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             if(gravity){auto f=d->session.fermentation();fermentationPlato(w,target,target==1052?1054:1055,target==1052?f.originalGravity:f.finalGravity);}return TRUE;
         }
         if(msg!=WM_COMMAND)return FALSE;const int id=LOWORD(wp);
+        if(id==1337||id==4){
+            auto f=d->session.fermentation();const int target=id==1337?1052:1053;
+            const auto stored=id==1337?f.originalGravity:f.finalGravity;
+            auto reading=editedQuantity(field(w,target),stored,1,3,.85,2);
+            // Legacy missing measurements can be replaced inside the calculator.
+            if(!std::isfinite(reading)||reading<.85f||reading>2)reading=1;
+            HydrometerDialog hydro{reading,preferences.hydrometerCalibrationF,preferences.hydrometerCalibrationF};
+            auto result=DialogBoxParamA(instance,"BATCHYEASTHYDROMETERDIALOG",w,HydrometerProc,reinterpret_cast<LPARAM>(&hydro));
+            if(result==-1)throw std::runtime_error("Could not open the hydrometer calculator.");
+            if(result==IDOK){
+                if(id==1337)f.originalGravity=hydro.result;else f.finalGravity=hydro.result;
+                d->session.fermentation(f);number(w,target,hydro.result,3);
+                fermentationPlato(w,target,id==1337?1054:1055,hydro.result);
+            }return TRUE;
+        }
         if(id==10060){commitFermentation(w,*d);EndDialog(w,IDOK);return TRUE;}
-        if(id==415){MessageBoxA(w,"Edit fermentation details and measured OG/FG in SG. Plato is a read-only conversion. OK keeps this draft; Cancel or closing this window discards it. Save the session to write a copy.\n\nTemperatures follow Settings and are stored as whole Fahrenheit degrees. Unchanged displays retain original precision and legacy values. Pitch amount uses the unit selected here. Brewing and bottling dates are not changed. Hydrometer correction and printing remain unfinished.","Fermentation specifics",MB_OK|MB_ICONINFORMATION);return TRUE;}
+        if(id==415){MessageBoxA(w,"Edit fermentation details and measured OG/FG in SG. Plato is a read-only conversion. Use Hydro Calc to correct a measurement for sample temperature. OK keeps this draft; Cancel or closing this window discards it, including accepted hydrometer corrections. Save the session to write a copy.\n\nTemperatures follow Settings and are stored as whole Fahrenheit degrees. Unchanged displays retain original precision and legacy values. Pitch amount uses the unit selected here. Brewing and bottling dates are not changed. Printing remains unfinished.","Fermentation specifics",MB_OK|MB_ICONINFORMATION);return TRUE;}
         for(const auto& group:fermentationChoices)if(std::find(group.controls.begin(),group.controls.end(),id)!=group.controls.end()){
             for(int control:group.controls)CheckDlgButton(w,control,control==id?BST_CHECKED:BST_UNCHECKED);return TRUE;
         }

@@ -13,7 +13,7 @@ They do not establish original-runtime equivalence.
 The revived Fermentation dialog edits the record and actual gravities as one
 draft. OK validates and commits everything together; Cancel/window close drops
 the entire draft. Recipe, yeast, style, Plato and main-session readings remain
-read-only. Hydrometer correction and printing are disabled. The existing save
+read-only. The v0.9 hydrometer extension is documented in HYDROMETER.md; printing remains disabled. The existing save
 copy writer remains atomic and protects original reference directories.
 
 ## Packed record

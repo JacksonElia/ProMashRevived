@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.8 fermentation and measurements preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.9 hydrometer correction preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -82,9 +82,19 @@ Alcohol by volume updates using the recovered Balling formula. Missing or
 unsupported readings show a dash. Full attenuation uses estimated OG and FG
 1.000; actual alcohol uses measured OG/FG.
 
+Use either **Hydro Calc** button in Fermentation to correct its OG or FG for
+sample temperature. Enter SG and temperature in either F or C; the paired
+readings stay linked. Calibration comes from **Settings**, defaults to the
+supplied 60 F, and persists after restart. Calibration is labeled in Fahrenheit
+in Settings and shown in both units in the calculator. OK stages the corrected
+SG at full precision; Cancel leaves that measurement and other pending edits
+unchanged. Fermentation Cancel also discards accepted corrections. Save the
+session to keep them. Plato is read-only and the standalone Hydro Adjust
+calculator remains unfinished. See `analysis/HYDROMETER.md` for evidence and limits.
+
 Dates and recipe ingredients remain read-only. Estimated gravity and IBU display
 the saved values; color uses the current color formula. Actual efficiency remains
-unfinished and shows a dash. New Session, hydrometer correction, bottling, water,
+unfinished and shows a dash. New Session, bottling, water,
 inventory and printing remain disabled. Fermentation edits do not change brewing
 or bottling dates. See `analysis/SESSION_FORMAT.md` and `analysis/FERMENTATION.md`
 for the recovered layout, evidence, validation and preservation rules.

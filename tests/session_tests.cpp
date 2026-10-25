@@ -1,3 +1,4 @@
+#include "hydrometer.h"
 #include "session.h"
 #include "mash.h"
 #include "preferences.h"
@@ -60,7 +61,24 @@ void fermentationChecks(const Session& s,const Bytes& bytes){
     copy=s;copy.fermentation(draft);require(get<int32_t>(copy.fermentation().fields,22)==68,"Celsius fermentation conversion differs");
     onlyRange(bytes,copy.serialize(),s.prefix.size()+757+22,4);
 }
+void hydrometerChecks(){
+    // Independently evaluated with 50-digit Decimal and the observed float stores.
+    for(auto example:{std::vector<double>{1.05,80,60,1.0523585081100464},
+                      {1.01,100,60,1.0158668756484985},{1.05,32,68,1.0480722188949585},
+                      {1.05,212,60,1.0908554792404175}})
+        require(std::abs(hydrometerCorrection(static_cast<float>(example[0]),static_cast<float>(example[1]),static_cast<float>(example[2]))-example[3])<1e-7,"Hydrometer reference differs");
+    require(hydrometerCorrection(1.05f,68,68)==1.05f,"Calibration-temperature acceptance changed SG");
+    require(editedHydrometerTemperature("20",60,true)==68,"Celsius sample conversion differs");
+    for(bool c:{false,true})for(float value:{32.f,60.f,68.123456f,212.f})
+        require(editedHydrometerTemperature(displayNumber(c?(value-32.0)*5/9:value,2),value,c)==value,"Rounded sample temperature lost precision");
+    for(const char* bad:{"nan","inf","","2junk","101","-1"})rejects([&]{editedHydrometerTemperature(bad,60,true);});
+    for(float bad:{0.f,31.f,213.f,std::numeric_limits<float>::quiet_NaN()}){
+        rejects([&]{hydrometerCorrection(1.05f,bad,60);});rejects([&]{hydrometerCorrection(1.05f,60,bad);});
+    }
+    for(float bad:{0.f,.849f,2.001f,std::numeric_limits<float>::infinity()})rejects([&]{hydrometerCorrection(bad,60,60);});
+}
 int main(int argc,char** argv){try{
+    hydrometerChecks();
     require(argc==2,"Supply originals directory");fs::path root(argv[1]);int count=0;
     // Independent high-precision evaluations of the recovered cubic/Balling expression,
     // with the three observed float stores. These are not original-runtime measurements.
@@ -81,6 +99,21 @@ int main(int argc,char** argv){try{
         auto bytes=read(file.path());auto s=Session::parse(bytes);auto r=s.recipe();
         require(s.serialize()==bytes,"Session roundtrip changed bytes");
         fermentationChecks(s,bytes);
+        for(bool og:{true,false}){
+            auto outer=s;auto f=outer.fermentation();
+            require(hydrometerCorrection(og?f.originalGravity:f.finalGravity,60,60)==(og?f.originalGravity:f.finalGravity),"Unchanged correction altered legacy SG");
+            float corrected=hydrometerCorrection(og?f.originalGravity:f.finalGravity,80,60);
+            // Nested acceptance stages only its selected measurement; outer cancel is a discarded copy.
+            if(og)f.originalGravity=corrected;else f.finalGravity=corrected;
+            outer.fermentation(f);onlyRange(bytes,outer.serialize(),s.prefix.size()+(og?Session::ActualOG:Session::ActualFG),4);
+            f=outer.fermentation();
+            if(og)f.originalGravity=editedQuantity(displayNumber(corrected,3),f.originalGravity,1,3,1,2);
+            else f.finalGravity=editedQuantity(displayNumber(corrected,3),f.finalGravity,1,3,1,2);
+            outer.fermentation(f);
+            auto reloaded=Session::parse(outer.serialize()).fermentation();
+            require((og?reloaded.originalGravity:reloaded.finalGravity)==corrected,"Correction quantized during outer acceptance/reload");
+            require(s.serialize()==bytes,"Nested correction changed cancelled session");
+        }
         require(r.header.size()==1157&&r.tail.size()==23936,"Recipe projection size differs");
         require(std::equal(r.tail.begin(),r.tail.begin()+757,s.tail.begin()),"Recipe base fields misplaced");
         require(std::equal(r.tail.begin()+757,r.tail.begin()+9068,s.tail.begin()+789),"Recipe notes misplaced");
