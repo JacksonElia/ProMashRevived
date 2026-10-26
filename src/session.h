@@ -3,6 +3,20 @@
 #include <optional>
 
 namespace promash {
+struct SessionDate {
+    int32_t year=0,month=0,day=0;
+    bool operator==(const SessionDate& other) const {return year==other.year&&month==other.month&&day==other.day;}
+    std::string str() const;
+    void validate() const;
+    static SessionDate parse(const std::string&);
+    SessionDate plusDays(int days) const;
+};
+struct Bottling {
+    static constexpr size_t Size=129;
+    Bytes fields;
+    SessionDate date() const;
+    void date(const SessionDate&);
+};
 struct Fermentation {
     static constexpr size_t Size=32, PitchedFrom=0, LagHours=1, Amount=5, AmountUnit=9,
         PrimaryMaterial=10, SecondaryMaterial=11, PrimaryOpen=12, SecondaryOpen=13,
@@ -17,6 +31,7 @@ std::optional<double> alcoholByVolume(float originalGravity,float finalGravity);
 struct Session {
     static constexpr size_t TailSize=52297, Brewer=9100, Assistant=9355;
     static constexpr size_t Day=9610, Month=9612, Year=9614, ActualOG=9616, ActualFG=9620;
+    static constexpr size_t BottlingOffset=9628;
     static constexpr size_t Notes=9757, NoteSize=4096, Detail=31933;
     Bytes prefix,tail;
     static Session parse(const Bytes&);
@@ -30,6 +45,11 @@ struct Session {
     std::string note(size_t index) const;
     void note(size_t index,const std::string&);
     std::string date() const;
+    SessionDate brewDate() const;
+    void brewDate(const SessionDate&);
+    SessionDate suggestedBottlingDate() const;
+    Bottling bottling() const;
+    void bottling(const Bottling&);
     Fermentation fermentation() const;
     // Validate changed fields only; preserve legacy values and opaque bytes on no-op edits.
     void fermentation(const Fermentation&);

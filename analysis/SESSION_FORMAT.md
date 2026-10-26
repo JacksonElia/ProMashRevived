@@ -1,4 +1,4 @@
-# ProMash 1.5 brewing sessions — v0.8
+# ProMash 1.5 brewing sessions — v0.10
 
 ## Evidence and scope
 
@@ -10,9 +10,9 @@ and saved-file evidence; the original application has not exposed a working
 window here. No original-runtime compatibility claim is made.
 
 The workflow opens existing sessions, edits brewer/assistant names, fermentation
-details, measured gravities and four notes fields, and saves copies. Recipe
+details, measured gravities, dates, bottling records and four notes fields, and saves copies. Recipe
 details and mash graphs use read-only projections. New-session initialization,
-ingredient/mash editing, date-dependent calculations, bottling, efficiency,
+ingredient/mash editing, bottling calculators, efficiency,
 inventory and printing remain unfinished. Read `FERMENTATION.md` for v0.8 evidence.
 
 ## Layout
@@ -39,7 +39,7 @@ Tail-relative offsets (obtained by summing writer lengths, corroborated by reade
 | 9610 / 9612 / 9614 | 2 each | Brewing day/month/year `00597e20` / `00592680` / `00592c98` |
 | 9616 / 9620 | 4 each | Actual OG / FG, float SG, `004f4a34` / `004f4a38` |
 | 9624 | 4 | `004f4a3c`, retained |
-| 9628 | 129 | `00592820`, retained |
+| 9628 | 129 | Bottling `00592820`; see `BOTTLING.md` |
 | 9757 | 20480 | Five 4096-byte blocks beginning at `0058d040` |
 | 30237 | 1696 | Water, equipment and other session fields, retained |
 | 31933 | 14868 | Detailed mash count/grain temperature/mass/50 steps/name/active flag |
@@ -47,7 +47,7 @@ Tail-relative offsets (obtained by summing writer lengths, corroborated by reade
 
 `0043eea0` binds brewer/assistant to main dialog controls 9204/9203, and
 assembles SYSTEMTIME from the three brewing date words. The restored view uses
-unambiguous YYYY-MM-DD without modifying these words. Its actual SG controls are
+unambiguous YYYY-MM-DD; only explicit date acceptance modifies these words. Its actual SG controls are
 1166/8018; Plato is display-only, using the existing `259 - 259/SG` formula.
 Missing/nonpositive/nonfinite readings display a dash and retain their bytes.
 Estimated gravity/IBU remain saved values. Estimated color uses the current color

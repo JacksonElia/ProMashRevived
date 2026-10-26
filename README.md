@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.9 hydrometer correction preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.10 session dates and bottling preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -92,9 +92,24 @@ unchanged. Fermentation Cancel also discards accepted corrections. Save the
 session to keep them. Plato is read-only and the standalone Hydro Adjust
 calculator remains unfinished. See `analysis/HYDROMETER.md` for evidence and limits.
 
-Dates and recipe ingredients remain read-only. Estimated gravity and IBU display
+Use the **...** buttons to edit brewing and bottling dates as YYYY-MM-DD.
+The bottling date editor can explicitly add primary and secondary fermentation
+days to the brewing date, using Gregorian leap-year rules. Opening a dialog or
+editing fermentation never changes dates automatically. Unchanged legacy dates
+are retained, even if incomplete.
+
+**Bottling** edits the bottled, kegged and serving-tank records: quantities,
+conditioning days, natural/forced carbonation, priming type and amount,
+fermentation/conditioning temperatures and manually entered pressure. Volumes
+and temperatures follow Settings; priming weight follows the hop weight unit.
+Pressure is explicitly PSI. OK applies the whole draft; Cancel discards it,
+including nested date changes. Save a copy to retain changes. Carbonation presets,
+priming/pressure calculators and printing remain disabled. See
+`analysis/BOTTLING.md` for mappings, preservation rules and deliberate differences.
+
+Recipe ingredients remain read-only in sessions. Estimated gravity and IBU display
 the saved values; color uses the current color formula. Actual efficiency remains
-unfinished and shows a dash. New Session, bottling, water,
+unfinished and shows a dash. New Session, bottling calculators, water,
 inventory and printing remain disabled. Fermentation edits do not change brewing
 or bottling dates. See `analysis/SESSION_FORMAT.md` and `analysis/FERMENTATION.md`
 for the recovered layout, evidence, validation and preservation rules.

@@ -77,8 +77,68 @@ void hydrometerChecks(){
     }
     for(float bad:{0.f,.849f,2.001f,std::numeric_limits<float>::infinity()})rejects([&]{hydrometerCorrection(bad,60,60);});
 }
+void dateChecks(){
+    for(const char* value:{"0001-01-01","9999-12-31","2000-02-29","2024-02-29"})require(SessionDate::parse(value).str()==value,"Valid date did not roundtrip");
+    for(const char* value:{"1900-02-29","2100-02-29","2023-02-29","2024-04-31","0000-01-01","2024-00-01","2024-13-01","2024-01-00","2024-1-01","2024/01/01","2024-01-01x","202x-01-01"})rejects([&]{SessionDate::parse(value);});
+    for(auto item:{std::pair<const char*,const char*>{"1900-02-28","1900-03-01"},{"2000-02-28","2000-02-29"},{"2000-02-29","2000-03-01"},{"2024-12-31","2025-01-01"}})
+        require(SessionDate::parse(item.first).plusDays(1).str()==item.second,"Gregorian date rollover differs");
+    require(SessionDate::parse("2023-01-01").plusDays(720).str()=="2024-12-21","Multiple year rollover differs");
+    require(SessionDate::parse("2024-02-29").plusDays(0).str()=="2024-02-29","Zero days changed date");
+    rejects([]{SessionDate::parse("9999-12-31").plusDays(1);});rejects([]{SessionDate::parse("2024-01-01").plusDays(-1);});rejects([]{SessionDate::parse("2024-01-01").plusDays(721);});
+}
+void bottlingChecks(const Session& s,const Bytes& bytes){
+    const auto original=s.bottling();auto copy=s;copy.bottling(original);copy.brewDate(s.brewDate());require(copy.serialize()==bytes,"Unchanged dates/bottling changed bytes");
+    copy.brewDate(SessionDate::parse("2024-02-29"));onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::Day,6);
+    require(Session::parse(copy.serialize()).date()=="2024-02-29","Brewing date lost on reload");
+    auto f=copy.fermentation();put<int32_t>(f.fields,14,360);put<int32_t>(f.fields,18,360);copy.fermentation(f);
+    require(copy.suggestedBottlingDate().str()=="2026-02-18","Suggested bottling date differs");
+    auto draft=original;draft.date(SessionDate::parse("2024-03-01"));copy=s;copy.bottling(draft);
+    onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::BottlingOffset,12);
+    require(Session::parse(copy.serialize()).bottling().date().str()=="2024-03-01","Bottling date lost on reload");
+    for(size_t offset:{21,22,23,36,37,38,39,40,41}){
+        draft=original;draft.fields[offset]=original.fields[offset]==0?1:0;copy=s;copy.bottling(draft);
+        onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::BottlingOffset+offset,1);
+        require(Session::parse(copy.serialize()).bottling().fields==draft.fields,"Bottling choice lost on reload");
+    }
+    for(size_t offset:{13,24,28,32,42,46,50,54,58,62,78,82,86,17,66,70,74,90,94,98}){
+        const bool integer=offset==17||(offset>=66&&offset<=74)||offset>=90;
+        draft=original;if(integer)put<int32_t>(draft.fields,offset,23);else put<float>(draft.fields,offset,2.34567f);
+        copy=s;copy.bottling(draft);onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::BottlingOffset+offset,4);
+        require(Session::parse(copy.serialize()).bottling().fields==draft.fields,"Bottling quantity lost on reload");
+    }
+    for(int mask=0;mask<16;++mask){Units u{(mask&1)!=0,(mask&2)!=0,(mask&4)!=0,(mask&8)!=0};draft=original;
+        for(size_t offset:{13,24,28,32,42,46,50,54,58,62,78,82,86}){
+            double scale=(offset>=24&&offset<=32)||(offset>=54&&offset<=62)?u.volumeScale():offset>=42&&offset<=50?u.hopScale():1;
+            auto stored=get<float>(draft.fields,offset);put<float>(draft.fields,offset,editedQuantity(displayNumber(stored*scale,2),stored,scale,2,0,offset==13?10:10000));
+        }
+        for(size_t offset:{17,66,70,74}){auto stored=get<int32_t>(draft.fields,offset);put<int32_t>(draft.fields,offset,editedTemperature(displayNumber(u.temperature(stored),u.celsius?2:0),stored,u,300));}
+        copy=s;copy.bottling(draft);require(copy.serialize()==bytes,"Unit display acceptance changed bottling bytes");
+    }
+    auto rollback=[&](const Bottling& bad){copy=s;rejects([&]{copy.bottling(bad);});require(copy.serialize()==bytes,"Invalid bottling partially committed");};
+    for(size_t offset:{12,21,22,23,36,37,38,39,40,41,102,128}){draft=original;draft.fields[offset]=255;rollback(draft);}
+    for(size_t offset:{13,24,28,32,42,46,50,54,58,62,78,82,86})for(float value:{-1.f,10001.f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}){
+        draft=original;put<float>(draft.fields,offset,value);rollback(draft);
+    }
+    draft=original;put<float>(draft.fields,13,10.1f);rollback(draft);
+    for(size_t offset:{17,66,70,74,90,94,98})for(int value:{-1,301}){draft=original;put<int32_t>(draft.fields,offset,value);rollback(draft);}
+    draft=original;put<int32_t>(draft.fields,0,32);put<float>(draft.fields,13,2.5f);rollback(draft);
+    draft=original;draft.fields.pop_back();rollback(draft);
+    // Legacy noncanonical flags, NaNs and invalid dates survive a no-op, even with another field edited.
+    copy=s;put<uint16_t>(copy.tail,Session::Month,0);put<int32_t>(copy.tail,Session::BottlingOffset+4,0);
+    copy.tail[Session::BottlingOffset+21]=7;put<float>(copy.tail,Session::BottlingOffset+42,std::numeric_limits<float>::quiet_NaN());
+    auto legacy=copy.serialize();copy.brewDate(copy.brewDate());copy.bottling(copy.bottling());require(copy.serialize()==legacy,"Legacy invalid values normalized");
+    rejects([&]{copy.suggestedBottlingDate();});rejects([&]{copy.brewDate({2024,2,30});});require(copy.serialize()==legacy,"Invalid date partially committed");
+    draft=copy.bottling();put<int32_t>(draft.fields,90,29);copy.bottling(draft);onlyRange(legacy,copy.serialize(),s.prefix.size()+Session::BottlingOffset+90,4);
+    Units metric;metric.celsius=true;metric.metricVolume=true;metric.metricHops=true;
+    copy=s;draft=original;put<int32_t>(draft.fields,17,editedTemperature("20.00",get<int32_t>(draft.fields,17),metric,300));
+    put<float>(draft.fields,24,editedQuantity("3.785411784",get<float>(draft.fields,24),metric.volumeScale(),2,0,10000));
+    put<float>(draft.fields,42,editedQuantity("28.349523125",get<float>(draft.fields,42),metric.hopScale(),2,0,10000));copy.bottling(draft);
+    require(get<int32_t>(copy.bottling().fields,17)==68&&get<float>(copy.bottling().fields,24)==1&&get<float>(copy.bottling().fields,42)==1,"Metric bottling edits stored wrong units");
+    // Invalid legacy durations cannot overflow the explicit date calculation.
+    copy=s;put<int32_t>(copy.tail,757+14,std::numeric_limits<int32_t>::max());rejects([&]{copy.suggestedBottlingDate();});
+}
 int main(int argc,char** argv){try{
-    hydrometerChecks();
+    hydrometerChecks();dateChecks();
     require(argc==2,"Supply originals directory");fs::path root(argv[1]);int count=0;
     // Independent high-precision evaluations of the recovered cubic/Balling expression,
     // with the three observed float stores. These are not original-runtime measurements.
@@ -99,6 +159,7 @@ int main(int argc,char** argv){try{
         auto bytes=read(file.path());auto s=Session::parse(bytes);auto r=s.recipe();
         require(s.serialize()==bytes,"Session roundtrip changed bytes");
         fermentationChecks(s,bytes);
+        bottlingChecks(s,bytes);
         for(bool og:{true,false}){
             auto outer=s;auto f=outer.fermentation();
             require(hydrometerCorrection(og?f.originalGravity:f.finalGravity,60,60)==(og?f.originalGravity:f.finalGravity),"Unchanged correction altered legacy SG");

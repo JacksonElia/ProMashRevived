@@ -6,6 +6,35 @@
 #include <sstream>
 
 namespace promash {
+namespace {
+int monthDays(int year,int month){
+    static constexpr int days[]={31,28,31,30,31,30,31,31,30,31,30,31};
+    return days[month-1]+(month==2&&year%4==0&&(year%100!=0||year%400==0)?1:0);
+}
+}
+std::string SessionDate::str() const {
+    std::ostringstream out;out<<std::setfill('0')<<std::setw(4)<<year<<'-'<<std::setw(2)<<month<<'-'<<std::setw(2)<<day;return out.str();
+}
+void SessionDate::validate() const {
+    if(year<1||year>9999||month<1||month>12||day<1||day>monthDays(year,month))
+        throw std::runtime_error("Enter a valid date as YYYY-MM-DD (years 0001 to 9999).");
+}
+SessionDate SessionDate::parse(const std::string& text){
+    if(text.size()!=10||text[4]!='-'||text[7]!='-')throw std::runtime_error("Enter the date as YYYY-MM-DD.");
+    for(size_t i=0;i<text.size();++i)if(i!=4&&i!=7&&(text[i]<'0'||text[i]>'9'))throw std::runtime_error("Enter the date as YYYY-MM-DD.");
+    SessionDate d{std::stoi(text.substr(0,4)),std::stoi(text.substr(5,2)),std::stoi(text.substr(8,2))};d.validate();return d;
+}
+SessionDate SessionDate::plusDays(int days) const {
+    validate();if(days<0||days>720)throw std::runtime_error("Fermentation duration must be 0 to 720 days.");
+    auto next=*this;
+    for(int i=0;i<days;++i){if(++next.day>monthDays(next.year,next.month)){next.day=1;if(++next.month>12){next.month=1;++next.year;}}}
+    next.validate();return next;
+}
+SessionDate Bottling::date() const {return {get<int32_t>(fields,8),get<int32_t>(fields,4),get<int32_t>(fields,0)};}
+void Bottling::date(const SessionDate& next){
+    if(next==date())return;next.validate();
+    auto staged=fields;put<int32_t>(staged,0,next.day);put<int32_t>(staged,4,next.month);put<int32_t>(staged,8,next.year);fields=std::move(staged);
+}
 std::optional<double> alcoholByVolume(float og,float fg) {
     if(!std::isfinite(og)||!std::isfinite(fg)||og<1||og>2||fg<1||fg>2||fg>og)return std::nullopt;
     // 00448bf0: cubic extract, float OE/correction stores, then Balling ABW.
@@ -67,8 +96,36 @@ void Session::names(const std::string& brewer,const std::string& assistant) {
 std::string Session::note(size_t index) const {return text(tail,noteOffset(index),NoteSize);}
 void Session::note(size_t index,const std::string& value) {text(tail,noteOffset(index),NoteSize,value);}
 std::string Session::date() const {
-    std::ostringstream out;out<<std::setfill('0')<<std::setw(4)<<get<uint16_t>(tail,Year)<<'-'
-        <<std::setw(2)<<get<uint16_t>(tail,Month)<<'-'<<std::setw(2)<<get<uint16_t>(tail,Day);return out.str();
+    return brewDate().str();
+}
+SessionDate Session::brewDate() const {return {get<uint16_t>(tail,Year),get<uint16_t>(tail,Month),get<uint16_t>(tail,Day)};}
+void Session::brewDate(const SessionDate& next){
+    if(next==brewDate())return;next.validate();auto staged=tail;
+    put<uint16_t>(staged,Day,static_cast<uint16_t>(next.day));put<uint16_t>(staged,Month,static_cast<uint16_t>(next.month));put<uint16_t>(staged,Year,static_cast<uint16_t>(next.year));tail=std::move(staged);
+}
+SessionDate Session::suggestedBottlingDate() const {
+    const auto f=fermentation();auto primary=get<int32_t>(f.fields,14),secondary=get<int32_t>(f.fields,18);
+    if(primary<0||primary>360||secondary<0||secondary>360)throw std::runtime_error("Set primary and secondary fermentation days between 0 and 360 before calculating a date.");
+    return brewDate().plusDays(primary+secondary);
+}
+Bottling Session::bottling() const {
+    validate();return {Bytes(tail.begin()+BottlingOffset,tail.begin()+BottlingOffset+Bottling::Size)};
+}
+void Session::bottling(const Bottling& next){
+    const auto previous=bottling();
+    if(next.fields.size()!=Bottling::Size)throw std::runtime_error("Invalid bottling record size.");
+    auto changed=[&](size_t offset,size_t size){return !std::equal(next.fields.begin()+offset,next.fields.begin()+offset+size,previous.fields.begin()+offset);};
+    auto check=[&](size_t offset,size_t size,double value,double high){
+        if(changed(offset,size)&&(!std::isfinite(value)||value<0||value>high))throw std::runtime_error("Bottling value is outside the supported range.");
+    };
+    if(changed(0,12))next.date().validate();
+    check(13,4,get<float>(next.fields,13),10);check(17,4,get<int32_t>(next.fields,17),300);
+    for(size_t i:{21,22,23,36,37,38})check(i,1,next.fields[i],1);
+    for(size_t i:{39,40,41})check(i,1,next.fields[i],2);
+    for(size_t i:{24,28,32,42,46,50,54,58,62,78,82,86})check(i,4,get<float>(next.fields,i),10000);
+    for(size_t i:{66,70,74,90,94,98})check(i,4,get<int32_t>(next.fields,i),300);
+    if(changed(12,1)||changed(102,27))throw std::runtime_error("Unsupported bottling fields must be preserved.");
+    auto staged=tail;std::copy(next.fields.begin(),next.fields.end(),staged.begin()+BottlingOffset);tail=std::move(staged);
 }
 Fermentation Session::fermentation() const {
     validate();return {Bytes(tail.begin()+757,tail.begin()+789),get<float>(tail,ActualOG),get<float>(tail,ActualFG)};

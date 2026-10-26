@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.9
+# ProMash Revived handoff — v0.10
 
 ## Objective and checkpoint
 
@@ -12,7 +12,8 @@ Current Git branch: `codex/persistent-settings-units`, continued from
 `feature/rea-calculation-recovery` at `58527bc` (v0.4 implementation `ceb451c`).
 The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
 The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is `d625933`.
-The v0.9 hydrometer milestone is the latest commit (`git log -1`). Original source artifacts are in
+The v0.9 hydrometer milestone is `3aef9e5`; v0.10 dates/bottling is the latest
+commit (`git log -1`). Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Working and verified
@@ -165,14 +166,46 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
 - Standalone Hydro Adjust, printing and Plato input remain unfinished. Original
   runtime parity is still unverified; this milestone uses saved/static evidence.
 
+## Completed v0.10 milestone
+
+- Restored the original Bottling/Kegging layout for manual records: enabled
+  containers, volumes, conditioning days, natural/forced mode, priming type,
+  priming/liquid amounts, fermentation/conditioning temperatures and PSI pressure.
+- Volumes and temperatures follow Settings; priming weight uses hop oz/g units.
+  Unchanged rounded displays preserve stored bits. Whole-F temperature storage
+  and exact modern unit conversions retain the existing reconstruction policy.
+- Brewing and bottling date editors accept YYYY-MM-DD. Explicit bottling-date
+  calculation adds primary + secondary fermentation days with correct Gregorian
+  leap/century/multiple-year handling and year-overflow rejection. Opening or
+  editing fermentation never silently initializes/changes dates. Untouched
+  invalid legacy dates remain unchanged. See analysis/BOTTLING.md for deviations.
+- Bottling OK validates/commits one draft; Cancel/window close discards all its
+  changes, including accepted nested date changes. Byte 12 and bytes 102–128
+  of the 129-byte bottling block remain opaque and protected.
+- Carbonation presets, priming/pressure Calc buttons and printing stay disabled.
+  New Session remains disabled. Original-runtime parity is not claimed.
+- Final Win32 Release build and all five suites pass. Session tests cover all four
+  originals, 16 unit combinations, editable-field isolation, reload, invalid
+  input rollback, opaque/legacy-value preservation, metric edits and date bounds.
+- UI: unchanged Bottling OK/save to `Saved Recipes/UI bottling unchanged.brw`
+  is byte-identical to Red Ale. Brewing date 2024-02-29 plus 14 fermentation
+  days explicitly suggests 2024-03-14. Outer Cancel discards accepted nested
+  date and conditioning-day changes; reopening confirms original values.
+- `Saved Recipes/UI bottling edited.brw` changes only brewing date to 2024-02-29,
+  bottle date to 2024-03-14, kegged flag to 1, keg pressure to 1 PSI, and bottled
+  conditioning days 16 -> 17. Binary comparison confirms exact field isolation.
+- Restart/reopen on 2026-10-26 verified the saved brewing date and all four
+  bottling changes. Preview closed after verification. No preferences changed.
+- All 174 original hashes match inventory.
+
 ## Next proposed milestone
 
-Restore session brewing/bottling dates and the bottling draft, first tracing
-all relevant fields and commit boundaries. Date dependencies are recorded in
-analysis/FERMENTATION.md; calendar helper 00429080 has limited rollover behavior
-that requires an explicit reconstruction decision (prefer correct Gregorian
-arithmetic while retaining untouched legacy dates, and document the difference).
-Do not enable untraced bottling calculations merely to expose the date controls.
+Trace and restore the bottling priming and pressure calculators before enabling
+buttons 1110–1115. Start with callback 00430090 (cases 0x456–0x45b), follow the
+modal calculator callbacks and calculation helpers, and verify constants and
+float stores rather than guessing missing x87 operands. Preserve the current
+manual record/draft/date behavior. Carbonation presets 5108–5110 are statically
+mapped to 1.8/2.3/2.8 but remain disabled pending the linked workflow.
 New-session initialization must be traced from 00403280 and related defaults
 before enabling New Session; do not zero-fill unknown state or clone another
 brewer's records. Continue on this branch. Keep original-runtime limits explicit.

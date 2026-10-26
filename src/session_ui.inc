@@ -1,5 +1,6 @@
 // Session fields are staged independently of the read-only recipe projection.
 #include "fermentation_ui.inc"
+#include "bottling_ui.inc"
 struct SessionDocument {Session session;fs::path path;bool dirty=false;};
 constexpr int SessionNoteControls[]={5309,5310,1119,1120};
 void sessionTitle(HWND w,const SessionDocument& d){
@@ -69,7 +70,7 @@ void fillSession(HWND w,SessionDocument& d){
     readonly(w,{9214,8048,8028,8045,8007,8016,8017,8052,1166,1167,8018,8053,8055,8056,8046});styleFields(w,r);
     for(int id:{9050,9051,9052}){CheckDlgButton(w,id,BST_UNCHECKED);EnableWindow(GetDlgItem(w,id),FALSE);}
     CheckDlgButton(w,r.header[125]==2?9051:r.header[125]==1?9052:9050,BST_CHECKED);
-    disable(w,{8037,1457,9208,9212,9213,9215,9211,9210,414});
+    disable(w,{8037,9212,9213,9215,9211,9210,414});dateButton(w,1457);
     set(w,9200,"Recipe Details");set(w,9206,"Mash Graph");
     // The original Mash Program button is an automatic check box; use a regular button.
     auto graph=GetDlgItem(w,9206);SetWindowLongPtrA(graph,GWL_STYLE,(GetWindowLongPtrA(graph,GWL_STYLE)&~BS_TYPEMASK)|BS_PUSHBUTTON);
@@ -94,6 +95,12 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(msg!=WM_COMMAND)return FALSE;
         switch(LOWORD(wp)){
         case 8004:saveSession(w,*d);return TRUE;
+        case 1457:{commitSessionNames(w,*d);SessionDateDialog date{d->session.brewDate()};
+            if(editSessionDate(w,date)&&!(date.value==d->session.brewDate())){d->session.brewDate(date.value);d->dirty=true;fillSession(w,*d);}return TRUE;}
+        case 9208:{commitSessionNames(w,*d);BottlingDialog draft{d->session,d->session.bottling()};
+            auto result=DialogBoxParamA(instance,"BATCHBOTTLINGINFO",w,BottlingProc,reinterpret_cast<LPARAM>(&draft));
+            if(result==-1)throw std::runtime_error("Could not open bottling specifics.");
+            if(result==IDOK&&draft.session.tail!=d->session.tail){d->session=std::move(draft.session);d->dirty=true;fillSession(w,*d);}return TRUE;}
         case 9207:{commitSessionNames(w,*d);FermentationDialog draft{d->session};
             auto result=DialogBoxParamA(instance,"BATCHYEASTINFO",w,FermentationProc,reinterpret_cast<LPARAM>(&draft));
             if(result==-1)throw std::runtime_error("Could not open fermentation specifics.");
@@ -104,7 +111,7 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             if(result==IDOK&&draft.tail!=d->session.tail){d->session=std::move(draft);d->dirty=true;sessionTitle(w,*d);}return TRUE;}
         case 9200:sessionDetails(w,d->session);return TRUE;
         case 9206:showMashGraph(w,Mash::fromRecipe(d->session.recipe()));return TRUE;
-        case 415:MessageBoxA(w,"Open an existing ProMash 1.5 brewing session, edit brewer/assistant names, Fermentation specifics and Notes, then Save a copy. Recipe Details and Mash Graph are read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency remains unfinished. Estimated color uses your current color formula.\n\nDates, recipes, new sessions, bottling, water calculations, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
+        case 415:MessageBoxA(w,"Open an existing ProMash 1.5 brewing session, edit brewer/assistant names, Fermentation specifics, brewing dates, Bottling records and Notes, then Save a copy. Recipe Details and Mash Graph are read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency remains unfinished. Estimated color uses your current color formula.\n\nBottling quantities are entered manually; use its date editor to calculate a date from brewing date and fermentation days. Dates never change automatically. Recipe edits, new sessions, bottling calculators, water calculations, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
 }
