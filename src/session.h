@@ -33,8 +33,11 @@ struct Session {
     static constexpr size_t Day=9610, Month=9612, Year=9614, ActualOG=9616, ActualFG=9620;
     static constexpr size_t BottlingOffset=9628;
     static constexpr size_t Notes=9757, NoteSize=4096, Detail=31933;
+    static constexpr size_t WaterUsage=30283;
     Bytes prefix,tail;
     static Session parse(const Bytes&);
+    // Fresh-process defaults and explicit recipe transfer, never a saved brewer's session.
+    static Session create(const Recipe&,const SessionDate&,const Bytes& waterDefaults,float grainAbsorption);
     Bytes serialize() const;
     void validate() const;
     // A read-only projection, never written back over session-specific records.

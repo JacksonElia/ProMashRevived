@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.11 bottling calculator preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.12 new brewing session preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -44,7 +44,7 @@ For mash editing, open a recipe and click **Mash Schedule**. The stored mode sel
 
 ## Important current limits
 
-Disabled controls mark unfinished features. New sessions and linked session workflows, the standalone mash designer, inventory, database editing, the remaining settings screens, most calculators, printing and original help are not implemented. Yeast and water characteristics are read-only; the recipe screen selects entries from the supplied databases. The recipe window's New/Open menu entries are disabled; use the main window for those actions. Save and Save As both offer a destination picker.
+Disabled controls mark unfinished features. Remaining linked session workflows, the standalone mash designer, inventory, database editing, the remaining settings screens, most calculators, printing and original help are not implemented. Yeast and water characteristics are read-only; the recipe screen selects entries from the supplied databases. The recipe window's New/Open menu entries are disabled; use the main window for those actions. Save and Save As both offer a destination picker.
 
 Mash temperatures display in Fahrenheit or Celsius, and water in US quarts/gallons or liters. New Celsius edits round to the nearest whole Fahrenheit degree required by the original format; accepting unchanged displays preserves original values. Thermal mass is editable in the detailed schedule, with unchanged displays preserving full precision. Settings provides a persistent default for new recipes and loaded presets; existing recipes keep their saved mass. Loading a preset retains the recipe's dough-in water and grain bill, applies the thermal mass default, and recalculates infusion values. Detailed calculations require positive mashable grain and water amounts. Heating infusions whose water is not hotter than the target rest are rejected. Simple/detailed switching retains each schedule rather than converting steps between representations. Changes to mashable grain weight, including locked batch scaling, refresh active detailed calculations while leaving dough-in water fixed. Simple mode retains dormant detailed data; switching back recalculates it. Invalid active mash inputs reject the formulation edit without changing the recipe. Clear the steps or switch to simple mode before removing all mashable grain. Original-runtime validation of mash arithmetic and all mode transitions remains outstanding.
 
@@ -65,6 +65,23 @@ Existing gravity/IBU results remain as saved on opening; relevant recipe changes
 The original program has not yet been made to expose a working window on this PC. Saved files and recovered code are the present comparison reference; a successful round trip in the rebuild does not establish that the original accepts every edited/new file. A Mac build has not been implemented or tested.
 
 ## Brewing sessions
+
+**New Session** chooses a saved `.rec` and opens an independent brewing draft.
+Save an edited recipe before using it here. Cancelling the recipe picker creates
+no session. The draft starts with today's date and blank brewer/assistant names
+and session notes; recipe notes and ingredients transfer from the selected recipe.
+Recipe selection recalculates gravity and initializes actual OG from it, retaining
+saved IBU. Initial FG **1.012** is the original starting value, not a measurement;
+enter actual gravities in Fermentation before using alcohol results. Grain
+temperature starts at 80 F and recipe thermal mass transfers. Active detailed
+mash calculations refresh; dormant caches remain preserved.
+
+Packaging starts disabled, with the original **5 gal** quantity in each column,
+2.3 CO2 volumes, 68 F fermentation and 42 F conditioning temperatures. Enter actual
+package quantities even when recipe batch size differs. Bottling date starts
+unset. Save a `.brw` copy to keep the draft. Close and Save cancellation retain
+the draft. No prior session or supplied brewer identity is used as a template.
+See `analysis/NEW_SESSIONS.md` for evidence, tests and deliberate differences.
 
 **Load Session** opens the four supplied ProMash 1.5 `.brw` files and compatible
 copies. Edit brewer/assistant names and the four **Notes** fields, view **Recipe
@@ -114,7 +131,7 @@ pressure field remains PSI. Printing remains disabled. See
 
 Recipe ingredients remain read-only in sessions. Estimated gravity and IBU display
 the saved values; color uses the current color formula. Actual efficiency remains
-unfinished and shows a dash. New Session, water,
+unfinished and shows a dash. Session recipe editing/replacement, water,
 inventory and printing remain disabled. Fermentation edits do not change brewing
 or bottling dates. See `analysis/SESSION_FORMAT.md` and `analysis/FERMENTATION.md`
 for the recovered layout, evidence, validation and preservation rules.
@@ -127,7 +144,7 @@ Requirements already present on this PC: Visual Studio 2022 C++ tools, Windows S
 .\build.ps1
 ```
 
-The script builds a 32-bit Release executable and runs recipe, mash-graph, preferences/units, mash-integration, and session regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
+The script builds a 32-bit Release executable and runs recipe, mash-graph, preferences/units, mash-integration, existing-session and new-session regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
 
 Verified on this computer:
 
@@ -167,6 +184,7 @@ Verified on this computer:
 - `src/session.h`, `src/session.cpp`, `src/session_ui.inc`: lossless session records, read-only recipe projection and original session/notes dialogs.
 - `src/fermentation_ui.inc`: original fermentation dialog with staged edits and unit-aware temperatures.
 - `tests/session_tests.cpp`: session preservation, field edits, reload and malformed-input regression.
+- `tests/session_creation_tests.cpp`: creation from all 58 recipes, fresh-state isolation, transferred-field preservation, numeric defaults, invalid-input rollback and disk reload.
 - `src/recipe.h`, `src/recipe.cpp`: Windows-independent packed data handling and calculations.
 - `src/mash.h`, `src/mash.cpp`: mash layouts, preset persistence, step operations and recovered calculations.
 - `src/mash_ui.inc`: original mash dialogs connected to the Windows recipe editor.
@@ -193,3 +211,12 @@ formulas with numeric reference tests and exact result preservation. Native UI
 checks covered nested/outer Cancel, DME selection, pressure acceptance and restart
 loading. `Saved Recipes/UI carbonation edited.brw` contains only the five test
 changes documented in `HANDOFF.md`; all 174 original artifacts still hash-match.
+
+The v0.12 milestone enables New Session with traced initialization and recipe
+transfer. Final Release build and all six suites passed, including creation from
+all 58 recipes and unchanged new defaults in all 16 unit combinations. UI checks
+covered picker/close/save cancellation, original packaging defaults, byte-exact
+save and restart/reopen. `Saved Recipes/UI new session.brw` is the BelgianWhite
+verification session with brewer `UI creation brewer`; it is test data. All 174
+original hashes still match. Water/efficiency and session recipe editing remain
+unfinished; original-runtime compatibility is unverified.

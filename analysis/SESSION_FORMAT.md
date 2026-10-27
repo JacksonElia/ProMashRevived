@@ -1,4 +1,4 @@
-# ProMash 1.5 brewing sessions — v0.10
+# ProMash 1.5 brewing sessions — v0.12
 
 ## Evidence and scope
 
@@ -11,9 +11,11 @@ window here. No original-runtime compatibility claim is made.
 
 The workflow opens existing sessions, edits brewer/assistant names, fermentation
 details, measured gravities, dates, bottling records and four notes fields, and saves copies. Recipe
-details and mash graphs use read-only projections. New-session initialization,
-ingredient/mash editing, bottling calculators, efficiency,
-inventory and printing remain unfinished. Read `FERMENTATION.md` for v0.8 evidence.
+details and mash graphs use read-only projections. New-session creation from saved
+recipes is described in `NEW_SESSIONS.md`; carbonation calculators in `BOTTLING.md`.
+Ingredient/mash editing, efficiency, inventory and printing remain unfinished.
+Read `FERMENTATION.md` for v0.8 evidence. Existing-session opening/saving retains
+its preservation rules; creation performs explicit initialization and transfer.
 
 ## Layout
 

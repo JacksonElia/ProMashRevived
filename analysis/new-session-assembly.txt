@@ -1,0 +1,1032 @@
+ProMash new-session static evidence, 2026-10-27
+Source: C:\Users\jackg\Desktop\PromashRevived\Promash\ProMash.exe
+SHA-256: dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36
+Read-only Capstone 5.0.6; existing Ghidra exports cross-referenced.
+No original application execution; no original-runtime equivalence claimed.
+
+PE sections (VA, virtual bytes, raw bytes, raw offset):
+.text: 00401000 0xf0432 0xf1000 0x1000
+.rdata: 004f2000 0x1782 0x2000 0xf2000
+.data: 004f4000 0xa8258 0x18000 0xf4000
+.idata: 0059d000 0x134e 0x2000 0x10c000
+.rsrc: 0059f000 0x39950 0x3a000 0x10e000
+.reloc: 005d9000 0x1a4f1 0x1b000 0x148000
+
+The .data loader-zero virtual tail begins at 0050c000. All serialized session-only global buffers except 004f4a30/34/38/3c are in this tail. Initial zeros therefore represent fresh-process state, not guessed opaque values. 00403280 resets only first bytes of some text fields and leaves much fermentation state from previous sessions. Choosing full fresh-process reset for every revived session is a deliberate isolation decision, not historical reuse parity.
+
+Tail-only serialized map (all fresh BSS/reset zeros except overrides below):
+    0   473 00581e20
+  473   222 00581bc0
+  695    62 00581de0
+  757    32 00592be0
+  789  4028 0057e940
+ 4817  4028 00580140
+ 8845   255 0057f900
+ 9100   255 00592ae0
+ 9355   255 00592480
+ 9610     2 00597e20
+ 9612     2 00592680
+ 9614     2 00592c98
+ 9616     4 004f4a34
+ 9620     4 004f4a38
+ 9624     4 004f4a3c
+ 9628   129 00592820
+ 9757 20480 0058d040
+30237     1 005134a8
+30238     1 005134a9
+30239     1 005134aa
+30240     1 005134ab
+30241     1 005134ac
+30242     1 005134ad
+30243     4 005134b0
+30247     4 005134b4
+30251     4 005134b8
+30255     4 005134bc
+30259     4 005134c0
+30263     4 005134c4
+30267     4 005134c8
+30271     4 005134cc
+30275     4 005134d0
+30279     4 004f4a30
+30283    60 0059aa60
+30343   222 005134e8
+30565   222 005135c8
+30787   222 005136a8
+31009   222 00513788
+31231   222 00513948
+31453   222 00513a28
+31675   222 00513b08
+31897     4 00513f68
+31901     4 00513f6c
+31905     4 00513f70
+31909     4 00513f80
+31913     4 00513f74
+31917     4 00513f78
+31921     4 00513f7c
+31925     4 005134e0
+31929     4 00518754
+31933     4 0051bfec
+31937     4 00508128
+31941     4 0051bff0
+31945 14600 0056f940 (50 records of 292 bytes)
+46545   255 0056f820
+46800     1 00513f84
+46801  5496 005993e0
+
+Initialization / transfer overrides:
+00403280: ActualOG=0x3f8147ae (1.01f), ActualFG=0x3f818937 (1.012f), third measurement=0x3f8147ae; water/other measurement at tail30279=0x40b00000 (5.5f). Header batch/wort5f, efficiency0.85f, boil60, old color35. Simple mash mode2. Detailed init 004cab30: count0, grain temp80, thermal mass0; every empty step color+284=0x000000ff,+288=0x0000ffff; other step bytes0.
+0043eea0 new WM_INIT calls 00429b60 before choosing recipe: fermentation primary temperature68F. Bottling fields: zero date/opaque; CO2=0x40133333 (2.3f); fermTemp68; package flags all0; each packaged volume=initial wort5f; bottled natural1, other modes0; priming types/amounts0; each priming liquid=0x3e0f5c29 (0.14f); each conditioning temp42F; all pressures/days0. No subsequent load-recipe write refreshes these packaged volumes.
+New WM_INIT copies 60 bytes WATER_USAGE.DAT to tail30283 (0059aa60), then derives recipe-dependent fields. This is explicitly saved equipment/water defaults, separate from brewer session records.
+WATER_USAGE.DAT original (15 little endian floats): (7.0, 1.25, 5.75, 12.0, 3.3000001907348633, 1.100000023841858, 1.4399999380111694, 1.0, 0.5, 75.0, 15.0, 1.0, 0.0, 0.25, 0.0)
+Water block indices: [2] tail30291 = [0]-[1]; [3] tail30295 mashed grain pounds; [4] tail30299 mash gallons; [5] tail30303 mash qt/lb when grain nonzero; [6] tail30307 grain absorption default * mashed pounds; [9] tail30319 boil minutes. Other indices retain supplied WATER_USAGE.DAT values. 00466cb0 extract branch skips recomputation of indices2/6 AFTER empty all-grain WM_INIT already established index2=difference,index6=0. Fresh session infusion flag tail30238 is0. Simple mash water=dough-in qt/4. Detailed mash water=sum step water(+280) for heating byte(+255)==0 /4. This follows 0043ed10,00404180,004ca080. Detailed steps are recalculated by004c9d60 using80F before water sum. 0049e730 leaves simple infusion quantities at tail30263/30267/30271/30275 zero because its required water temperatures tail30243/30247/30251/30255 were explicitly reset zero; no inferred infusion is needed.
+Successful recipe load: 0044001c calls004aeb90; mode0 becomes2; grain temperature forced80 at00440027; grain total004aeea0 and mashable total004aeef0;004aef60 recalculates per-grain/total gravity;00440050..70 stores float(estimated points*0.001+1) to ActualOG. ActualFG retains initialized1.012. Saved IBU not recalculated by handler. Detailed mass read from recipe retained by004aeb90.004c9d60 recalculates detailed first strike and infusion fields. Recipe notes/awards/name/style/yeast/water and ingredients are loaded into shared buffers.
+Save-extension mirrors in00404d10: extension+0x14fb (tail52172) <- session flag00592c90; extension+0x153c (tail52237) <-00592c9c; extension+0x1540 (tail52241) <-0059aa54; extension+0x1544 (tail52245) <-00513ebf. All reset0 in fresh session. No linked measurement interaction is inferred.
+
+Recipe selection success path, omitted by old decompiler
+0043ffdf 8d542420                 lea      edx, [esp + 0x20]
+0043ffe3 8d842468080000           lea      eax, [esp + 0x868]
+0043ffea 52                       push     edx
+0043ffeb 50                       push     eax
+0043ffec 55                       push     ebp
+0043ffed c684247408000000         mov      byte ptr [esp + 0x874], 0
+0043fff5 e83315fcff               call     0x40152d
+0043fffa 83c40c                   add      esp, 0xc
+0043fffd 84c0                     test     al, al
+0043ffff 0f8472160000             je       0x441677
+00440005 8a842468080000           mov      al, byte ptr [esp + 0x868]
+0044000c 84c0                     test     al, al
+0044000e 0f8463160000             je       0x441677
+00440014 8d8c2468080000           lea      ecx, [esp + 0x868]
+0044001b 51                       push     ecx
+0044001c e88c12fcff               call     0x4012ad
+00440021 55                       push     ebp
+00440022 e8bb14fcff               call     0x4014e2
+00440027 c7052881500050000000     mov      dword ptr [0x508128], 0x50
+00440031 66c705927c51000100       mov      word ptr [0x517c92], 1
+0044003a e8bc14fcff               call     0x4014fb
+0044003f e82411fcff               call     0x401168
+00440044 8b1504b85100             mov      edx, dword ptr [0x51b804]
+0044004a 52                       push     edx
+0044004b e8ed18fcff               call     0x40193d
+00440050 d90518b85100             fld      dword ptr [0x51b818]
+00440056 dc0d20214f00             fmul     qword ptr [0x4f2120]
+0044005c 83c40c                   add      esp, 0xc
+0044005f dc0520204f00             fadd     qword ptr [0x4f2020]
+00440065 68c0175800               push     0x5817c0
+0044006a 68701f0000               push     0x1f70
+0044006f 55                       push     ebp
+00440070 d91d344a4f00             fstp     dword ptr [0x4f4a34]
+00440076 ff1574d65900             call     dword ptr [0x59d674]
+0044007c 8b35a4d65900             mov      esi, dword ptr [0x59d6a4]
+00440082 6a00                     push     0
+00440084 685a230000               push     0x235a
+00440089 55                       push     ebp
+0044008a ffd6                     call     esi
+0044008c 6a00                     push     0
+0044008e 685b230000               push     0x235b
+00440093 55                       push     ebp
+00440094 ffd6                     call     esi
+00440096 6a00                     push     0
+00440098 685c230000               push     0x235c
+0044009d 55                       push     ebp
+0044009e ffd6                     call     esi
+004400a0 33c0                     xor      eax, eax
+004400a2 a020b85100               mov      al, byte ptr [0x51b820]
+004400a7 83e800                   sub      eax, 0
+004400aa 7418                     je       0x4400c4
+004400ac 48                       dec      eax
+004400ad 740c                     je       0x4400bb
+004400af 48                       dec      eax
+004400b0 751c                     jne      0x4400ce
+004400b2 6a01                     push     1
+004400b4 685b230000               push     0x235b
+004400b9 eb10                     jmp      0x4400cb
+004400bb 6a01                     push     1
+004400bd 685c230000               push     0x235c
+004400c2 eb07                     jmp      0x4400cb
+004400c4 6a01                     push     1
+004400c6 685a230000               push     0x235a
+004400cb 55                       push     ebp
+004400cc ffd6                     call     esi
+004400ce a1006e5000               mov      eax, dword ptr [0x506e00]
+004400d3 68acf64f00               push     0x4ff6ac
+004400d8 50                       push     eax
+004400d9 685c1f0000               push     0x1f5c
+004400de 55                       push     ebp
+004400df e80517fcff               call     0x4017e9
+004400e4 8b0d086e5000             mov      ecx, dword ptr [0x506e08]
+004400ea 6878fa4f00               push     0x4ffa78
+004400ef 51                       push     ecx
+004400f0 686d1f0000               push     0x1f6d
+004400f5 55                       push     ebp
+004400f6 e84916fcff               call     0x401744
+004400fb d90518b85100             fld      dword ptr [0x51b818]
+00440101 dc0d20214f00             fmul     qword ptr [0x4f2120]
+00440107 83c420                   add      esp, 0x20
+0044010a dc0520204f00             fadd     qword ptr [0x4f2020]
+00440110 68fc005000               push     0x5000fc
+00440115 51                       push     ecx
+00440116 d91c24                   fstp     dword ptr [esp]
+00440119 68511f0000               push     0x1f51
+0044011e 55                       push     ebp
+0044011f e8c516fcff               call     0x4017e9
+00440124 d90518b85100             fld      dword ptr [0x51b818]
+0044012a dc0d20214f00             fmul     qword ptr [0x4f2120]
+00440130 83c410                   add      esp, 0x10
+00440133 dc0520204f00             fadd     qword ptr [0x4f2020]
+00440139 6838fc4f00               push     0x4ffc38
+0044013e 51                       push     ecx
+0044013f d91c24                   fstp     dword ptr [esp]
+00440142 e8b418fcff               call     0x4019fb
+00440147 d91c24                   fstp     dword ptr [esp]
+0044014a 68741f0000               push     0x1f74
+0044014f 55                       push     ebp
+00440150 e89416fcff               call     0x4017e9
+00440155 8b151cb85100             mov      edx, dword ptr [0x51b81c]
+0044015b 68acf64f00               push     0x4ff6ac
+00440160 52                       push     edx
+00440161 68471f0000               push     0x1f47
+00440166 55                       push     ebp
+00440167 e87d16fcff               call     0x4017e9
+0044016c 8b0d04b85100             mov      ecx, dword ptr [0x51b804]
+00440172 8d44243c                 lea      eax, [esp + 0x3c]
+00440176 50                       push     eax
+00440177 51                       push     ecx
+00440178 e81310fcff               call     0x401190
+0044017d d95c2438                 fstp     dword ptr [esp + 0x38]
+00440181 8b542438                 mov      edx, dword ptr [esp + 0x38]
+00440185 83c428                   add      esp, 0x28
+00440188 68acf64f00               push     0x4ff6ac
+0044018d 52                       push     edx
+0044018e e82f10fcff               call     0x4011c2
+00440193 d91c24                   fstp     dword ptr [esp]
+00440196 68501f0000               push     0x1f50
+0044019b 55                       push     ebp
+0044019c e84816fcff               call     0x4017e9
+004401a1 d90518b85100             fld      dword ptr [0x51b818]
+004401a7 dc0d20214f00             fmul     qword ptr [0x4f2120]
+004401ad 83c410                   add      esp, 0x10
+004401b0 dc0520204f00             fadd     qword ptr [0x4f2020]
+004401b6 689cf64f00               push     0x4ff69c
+004401bb 51                       push     ecx
+004401bc d91c24                   fstp     dword ptr [esp]
+004401bf e8ee15fcff               call     0x4017b2
+004401c4 d91c24                   fstp     dword ptr [esp]
+004401c7 68771f0000               push     0x1f77
+004401cc 55                       push     ebp
+004401cd e81716fcff               call     0x4017e9
+004401d2 a020b85100               mov      al, byte ptr [0x51b820]
+004401d7 83c410                   add      esp, 0x10
+004401da 3c02                     cmp      al, 2
+004401dc 741d                     je       0x4401fb
+004401de 8b1d78d65900             mov      ebx, dword ptr [0x59d678]
+004401e4 6a01                     push     1
+004401e6 68f6230000               push     0x23f6
+004401eb 55                       push     ebp
+004401ec ffd3                     call     ebx
+004401ee 8b358cd65900             mov      esi, dword ptr [0x59d68c]
+004401f4 50                       push     eax
+004401f5 ffd6                     call     esi
+004401f7 6a01                     push     1
+004401f9 eb1b                     jmp      0x440216
+004401fb 8b1d78d65900             mov      ebx, dword ptr [0x59d678]
+00440201 6a00                     push     0
+00440203 68f6230000               push     0x23f6
+00440208 55                       push     ebp
+00440209 ffd3                     call     ebx
+0044020b 8b358cd65900             mov      esi, dword ptr [0x59d68c]
+00440211 50                       push     eax
+00440212 ffd6                     call     esi
+00440214 6a00                     push     0
+00440216 68ff230000               push     0x23ff
+0044021b 55                       push     ebp
+0044021c ffd3                     call     ebx
+0044021e 50                       push     eax
+0044021f ffd6                     call     esi
+00440221 6a01                     push     1
+00440223 68fd230000               push     0x23fd
+00440228 55                       push     ebp
+00440229 ffd3                     call     ebx
+0044022b 8b358cd65900             mov      esi, dword ptr [0x59d68c]
+00440231 50                       push     eax
+00440232 ffd6                     call     esi
+00440234 6a01                     push     1
+00440236 68f0230000               push     0x23f0
+0044023b 55                       push     ebp
+0044023c ffd3                     call     ebx
+0044023e 50                       push     eax
+0044023f ffd6                     call     esi
+00440241 6a01                     push     1
+00440243 68f7230000               push     0x23f7
+00440248 55                       push     ebp
+00440249 ffd3                     call     ebx
+0044024b 50                       push     eax
+0044024c ffd6                     call     esi
+0044024e 6a01                     push     1
+00440250 68f8230000               push     0x23f8
+00440255 55                       push     ebp
+00440256 ffd3                     call     ebx
+00440258 50                       push     eax
+00440259 ffd6                     call     esi
+0044025b 6a01                     push     1
+0044025d 68f9230000               push     0x23f9
+00440262 55                       push     ebp
+00440263 ffd3                     call     ebx
+00440265 50                       push     eax
+00440266 ffd6                     call     esi
+00440268 6a01                     push     1
+0044026a 68fc230000               push     0x23fc
+0044026f 55                       push     ebp
+00440270 ffd3                     call     ebx
+00440272 50                       push     eax
+00440273 ffd6                     call     esi
+00440275 6a01                     push     1
+00440277 68fb230000               push     0x23fb
+0044027c 55                       push     ebp
+0044027d ffd3                     call     ebx
+0044027f 50                       push     eax
+00440280 ffd6                     call     esi
+00440282 6a01                     push     1
+00440284 68fa230000               push     0x23fa
+00440289 55                       push     ebp
+0044028a ffd3                     call     ebx
+0044028c 50                       push     eax
+0044028d ffd6                     call     esi
+0044028f 6a01                     push     1
+00440291 689e010000               push     0x19e
+00440296 55                       push     ebp
+00440297 ffd3                     call     ebx
+00440299 50                       push     eax
+0044029a ffd6                     call     esi
+0044029c 6a01                     push     1
+0044029e 68441f0000               push     0x1f44
+004402a3 55                       push     ebp
+004402a4 ffd3                     call     ebx
+004402a6 50                       push     eax
+004402a7 ffd6                     call     esi
+004402a9 e8ba0efcff               call     0x401168
+004402ae b90f000000               mov      ecx, 0xf
+004402b3 bee01d5800               mov      esi, 0x581de0
+004402b8 bf00195800               mov      edi, 0x581900
+004402bd d905191e5800             fld      dword ptr [0x581e19]
+004402c3 f3a5                     rep movsd dword ptr es:[edi], dword ptr [esi]
+004402c5 dc0d50204f00             fmul     qword ptr [0x4f2050]
+004402cb d91d886c5700             fstp     dword ptr [0x576c88]
+004402d1 66a5                     movsw    word ptr es:[edi], word ptr [esi]
+004402d3 e83b0efcff               call     0x401113
+004402d8 6a00                     push     0
+004402da e86d16fcff               call     0x40194c
+004402df a020b85100               mov      al, byte ptr [0x51b820]
+004402e4 83c404                   add      esp, 4
+004402e7 3c02                     cmp      al, 2
+004402e9 742f                     je       0x44031a
+004402eb 6a01                     push     1
+004402ed 686e1f0000               push     0x1f6e
+004402f2 55                       push     ebp
+004402f3 ffd3                     call     ebx
+004402f5 8b358cd65900             mov      esi, dword ptr [0x59d68c]
+004402fb 50                       push     eax
+004402fc ffd6                     call     esi
+004402fe 6a01                     push     1
+00440300 68a0050000               push     0x5a0
+00440305 55                       push     ebp
+00440306 ffd3                     call     ebx
+00440308 50                       push     eax
+00440309 ffd6                     call     esi
+0044030b 5f                       pop      edi
+0044030c 5e                       pop      esi
+0044030d 5d                       pop      ebp
+0044030e 33c0                     xor      eax, eax
+00440310 5b                       pop      ebx
+00440311 81c458140000             add      esp, 0x1458
+00440317 c21000                   ret      0x10
+0044031a 6a00                     push     0
+0044031c 686e1f0000               push     0x1f6e
+00440321 55                       push     ebp
+00440322 ffd3                     call     ebx
+00440324 8b358cd65900             mov      esi, dword ptr [0x59d68c]
+0044032a 50                       push     eax
+0044032b ffd6                     call     esi
+0044032d 6a00                     push     0
+0044032f 68ff230000               push     0x23ff
+00440334 55                       push     ebp
+00440335 ffd3                     call     ebx
+00440337 50                       push     eax
+00440338 ffd6                     call     esi
+0044033a 6a00                     push     0
+0044033c 68a0050000               push     0x5a0
+00440341 55                       push     ebp
+00440342 ffd3                     call     ebx
+00440344 50                       push     eax
+00440345 ffd6                     call     esi
+00440347 68485b5100               push     0x515b48
+0044034c 686e1f0000               push     0x1f6e
+00440351 55                       push     ebp
+00440352 ff1574d65900             call     dword ptr [0x59d674]
+00440358 5f                       pop      edi
+00440359 5e                       pop      esi
+0044035a 5d                       pop      ebp
+0044035b 33c0                     xor      eax, eax
+0044035d 5b                       pop      ebx
+0044035e 81c458140000             add      esp, 0x1458
+00440364 c21000                   ret      0x10
+
+Initializer 00403280 (function ends before bound)
+00403280 57                       push     edi
+00403281 687b020000               push     0x27b
+00403286 6a19                     push     0x19
+00403288 e81aea0d00               call     0x4e1ca7
+0040328d 8bf8                     mov      edi, eax
+0040328f b9800f0000               mov      ecx, 0xf80
+00403294 33c0                     xor      eax, eax
+00403296 893d4cc45700             mov      dword ptr [0x57c44c], edi
+0040329c f3ab                     rep stosd dword ptr es:[edi], eax
+0040329e 66ab                     stosw    word ptr es:[edi], ax
+004032a0 6811020000               push     0x211
+004032a5 6a19                     push     0x19
+004032a7 aa                       stosb    byte ptr es:[edi], al
+004032a8 e8fae90d00               call     0x4e1ca7
+004032ad 8bf8                     mov      edi, eax
+004032af b9ea0c0000               mov      ecx, 0xcea
+004032b4 33c0                     xor      eax, eax
+004032b6 893dcc1d5800             mov      dword ptr [0x581dcc], edi
+004032bc f3ab                     rep stosd dword ptr es:[edi], eax
+004032be 684d020000               push     0x24d
+004032c3 6a19                     push     0x19
+004032c5 aa                       stosb    byte ptr es:[edi], al
+004032c6 e8dce90d00               call     0x4e1ca7
+004032cb 8bf8                     mov      edi, eax
+004032cd b9610e0000               mov      ecx, 0xe61
+004032d2 33c0                     xor      eax, eax
+004032d4 893d68c55700             mov      dword ptr [0x57c568], edi
+004032da f3ab                     rep stosd dword ptr es:[edi], eax
+004032dc 687b020000               push     0x27b
+004032e1 6a19                     push     0x19
+004032e3 aa                       stosb    byte ptr es:[edi], al
+004032e4 e8bee90d00               call     0x4e1ca7
+004032e9 8bf8                     mov      edi, eax
+004032eb b9800f0000               mov      ecx, 0xf80
+004032f0 33c0                     xor      eax, eax
+004032f2 893dc41d5800             mov      dword ptr [0x581dc4], edi
+004032f8 f3ab                     rep stosd dword ptr es:[edi], eax
+004032fa 66ab                     stosw    word ptr es:[edi], ax
+004032fc 6811020000               push     0x211
+00403301 6a19                     push     0x19
+00403303 aa                       stosb    byte ptr es:[edi], al
+00403304 e89ee90d00               call     0x4e1ca7
+00403309 8bf8                     mov      edi, eax
+0040330b b9ea0c0000               mov      ecx, 0xcea
+00403310 33c0                     xor      eax, eax
+00403312 893da01b5800             mov      dword ptr [0x581ba0], edi
+00403318 f3ab                     rep stosd dword ptr es:[edi], eax
+0040331a 684d020000               push     0x24d
+0040331f 6a19                     push     0x19
+00403321 aa                       stosb    byte ptr es:[edi], al
+00403322 e880e90d00               call     0x4e1ca7
+00403327 8bf8                     mov      edi, eax
+00403329 b9610e0000               mov      ecx, 0xe61
+0040332e 33c0                     xor      eax, eax
+00403330 893da41c5800             mov      dword ptr [0x581ca4], edi
+00403336 f3ab                     rep stosd dword ptr es:[edi], eax
+00403338 aa                       stosb    byte ptr es:[edi], al
+00403339 b901010000               mov      ecx, 0x101
+0040333e 33c0                     xor      eax, eax
+00403340 bfa0135800               mov      edi, 0x5813a0
+00403345 83c430                   add      esp, 0x30
+00403348 f3ab                     rep stosd dword ptr es:[edi], eax
+0040334a 66ab                     stosw    word ptr es:[edi], ax
+0040334c aa                       stosb    byte ptr es:[edi], al
+0040334d b976000000               mov      ecx, 0x76
+00403352 33c0                     xor      eax, eax
+00403354 bf201e5800               mov      edi, 0x581e20
+00403359 f3ab                     rep stosd dword ptr es:[edi], eax
+0040335b aa                       stosb    byte ptr es:[edi], al
+0040335c b90f000000               mov      ecx, 0xf
+00403361 33c0                     xor      eax, eax
+00403363 bfe01d5800               mov      edi, 0x581de0
+00403368 f3ab                     rep stosd dword ptr es:[edi], eax
+0040336a 66ab                     stosw    word ptr es:[edi], ax
+0040336c b937000000               mov      ecx, 0x37
+00403371 33c0                     xor      eax, eax
+00403373 bfc01b5800               mov      edi, 0x581bc0
+00403378 f3ab                     rep stosd dword ptr es:[edi], eax
+0040337a 66ab                     stosw    word ptr es:[edi], ax
+0040337c b990000000               mov      ecx, 0x90
+00403381 33c0                     xor      eax, eax
+00403383 bf80675800               mov      edi, 0x586780
+00403388 33d2                     xor      edx, edx
+0040338a f3ab                     rep stosd dword ptr es:[edi], eax
+0040338c aa                       stosb    byte ptr es:[edi], al
+0040338d b9ef030000               mov      ecx, 0x3ef
+00403392 33c0                     xor      eax, eax
+00403394 bf40e95700               mov      edi, 0x57e940
+00403399 8815c0175800             mov      byte ptr [0x5817c0], dl
+0040339f f3ab                     rep stosd dword ptr es:[edi], eax
+004033a1 b9ef030000               mov      ecx, 0x3ef
+004033a6 bf40015800               mov      edi, 0x580140
+004033ab f3ab                     rep stosd dword ptr es:[edi], eax
+004033ad b90f000000               mov      ecx, 0xf
+004033b2 bf60aa5900               mov      edi, 0x59aa60
+004033b7 f3ab                     rep stosd dword ptr es:[edi], eax
+004033b9 b937000000               mov      ecx, 0x37
+004033be bfe8345100               mov      edi, 0x5134e8
+004033c3 f3ab                     rep stosd dword ptr es:[edi], eax
+004033c5 66ab                     stosw    word ptr es:[edi], ax
+004033c7 b937000000               mov      ecx, 0x37
+004033cc 33c0                     xor      eax, eax
+004033ce bfc8355100               mov      edi, 0x5135c8
+004033d3 881500f95700             mov      byte ptr [0x57f900], dl
+004033d9 f3ab                     rep stosd dword ptr es:[edi], eax
+004033db 66ab                     stosw    word ptr es:[edi], ax
+004033dd b937000000               mov      ecx, 0x37
+004033e2 33c0                     xor      eax, eax
+004033e4 bfa8365100               mov      edi, 0x5136a8
+004033e9 c605e01d580002           mov      byte ptr [0x581de0], 2
+004033f0 f3ab                     rep stosd dword ptr es:[edi], eax
+004033f2 66ab                     stosw    word ptr es:[edi], ax
+004033f4 b937000000               mov      ecx, 0x37
+004033f9 33c0                     xor      eax, eax
+004033fb bf88375100               mov      edi, 0x513788
+00403400 891504b85100             mov      dword ptr [0x51b804], edx
+00403406 f3ab                     rep stosd dword ptr es:[edi], eax
+00403408 66ab                     stosw    word ptr es:[edi], ax
+0040340a 891500b85100             mov      dword ptr [0x51b800], edx
+00403410 891508b85100             mov      dword ptr [0x51b808], edx
+00403416 8815e02a5900             mov      byte ptr [0x592ae0], dl
+0040341c 881580245900             mov      byte ptr [0x592480], dl
+00403422 668915207e5900           mov      word ptr [0x597e20], dx
+00403429 66891580265900           mov      word ptr [0x592680], dx
+00403430 668915982c5900           mov      word ptr [0x592c98], dx
+00403437 881520b85100             mov      byte ptr [0x51b820], dl
+0040343d c705fc6d50000000a040     mov      dword ptr [0x506dfc], 0x40a00000
+00403447 c705006e50000000a040     mov      dword ptr [0x506e00], 0x40a00000
+00403451 c705046e50009a99593f     mov      dword ptr [0x506e04], 0x3f59999a
+0040345b c705086e50003c000000     mov      dword ptr [0x506e08], 0x3c
+00403465 c7050c6e500023000000     mov      dword ptr [0x506e0c], 0x23
+0040346f 881540d05800             mov      byte ptr [0x58d040], dl
+00403475 881540e05800             mov      byte ptr [0x58e040], dl
+0040347b 881540f05800             mov      byte ptr [0x58f040], dl
+00403481 881540005900             mov      byte ptr [0x590040], dl
+00403487 8815a9345100             mov      byte ptr [0x5134a9], dl
+0040348d 8915b0345100             mov      dword ptr [0x5134b0], edx
+00403493 8915b4345100             mov      dword ptr [0x5134b4], edx
+00403499 8915b8345100             mov      dword ptr [0x5134b8], edx
+0040349f 8915bc345100             mov      dword ptr [0x5134bc], edx
+004034a5 8915c4345100             mov      dword ptr [0x5134c4], edx
+004034ab 8915c8345100             mov      dword ptr [0x5134c8], edx
+004034b1 8915cc345100             mov      dword ptr [0x5134cc], edx
+004034b7 8915d0345100             mov      dword ptr [0x5134d0], edx
+004034bd 891518b85100             mov      dword ptr [0x51b818], edx
+004034c3 c7053c4a4f00ae47813f     mov      dword ptr [0x4f4a3c], 0x3f8147ae
+004034cd c705344a4f00ae47813f     mov      dword ptr [0x4f4a34], 0x3f8147ae
+004034d7 c705384a4f003789813f     mov      dword ptr [0x4f4a38], 0x3f818937
+004034e1 89151cb85100             mov      dword ptr [0x51b81c], edx
+004034e7 c705304a4f000000b040     mov      dword ptr [0x4f4a30], 0x40b00000
+004034f1 8915683f5100             mov      dword ptr [0x513f68], edx
+004034f7 89156c3f5100             mov      dword ptr [0x513f6c], edx
+004034fd 8915703f5100             mov      dword ptr [0x513f70], edx
+00403503 8915743f5100             mov      dword ptr [0x513f74], edx
+00403509 8915783f5100             mov      dword ptr [0x513f78], edx
+0040350f 89157c3f5100             mov      dword ptr [0x513f7c], edx
+00403515 8915803f5100             mov      dword ptr [0x513f80], edx
+0040351b 8915dc345100             mov      dword ptr [0x5134dc], edx
+00403521 8915e0345100             mov      dword ptr [0x5134e0], edx
+00403527 b937000000               mov      ecx, 0x37
+0040352c 33c0                     xor      eax, eax
+0040352e bf68385100               mov      edi, 0x513868
+00403533 f3ab                     rep stosd dword ptr es:[edi], eax
+00403535 66ab                     stosw    word ptr es:[edi], ax
+00403537 b937000000               mov      ecx, 0x37
+0040353c 33c0                     xor      eax, eax
+0040353e bf48395100               mov      edi, 0x513948
+00403543 8815a8345100             mov      byte ptr [0x5134a8], dl
+00403549 f3ab                     rep stosd dword ptr es:[edi], eax
+0040354b 66ab                     stosw    word ptr es:[edi], ax
+0040354d b937000000               mov      ecx, 0x37
+00403552 33c0                     xor      eax, eax
+00403554 bf283a5100               mov      edi, 0x513a28
+00403559 8815843f5100             mov      byte ptr [0x513f84], dl
+0040355f f3ab                     rep stosd dword ptr es:[edi], eax
+00403561 66ab                     stosw    word ptr es:[edi], ax
+00403563 b937000000               mov      ecx, 0x37
+00403568 33c0                     xor      eax, eax
+0040356a bf083b5100               mov      edi, 0x513b08
+0040356f 891554875100             mov      dword ptr [0x518754], edx
+00403575 f3ab                     rep stosd dword ptr es:[edi], eax
+00403577 66ab                     stosw    word ptr es:[edi], ax
+00403579 b937000000               mov      ecx, 0x37
+0040357e 33c0                     xor      eax, eax
+00403580 bfe83b5100               mov      edi, 0x513be8
+00403585 8915f22b5900             mov      dword ptr [0x592bf2], edx
+0040358b f3ab                     rep stosd dword ptr es:[edi], eax
+0040358d 66ab                     stosw    word ptr es:[edi], ax
+0040358f b937000000               mov      ecx, 0x37
+00403594 33c0                     xor      eax, eax
+00403596 bfc83c5100               mov      edi, 0x513cc8
+0040359b 8915ee2b5900             mov      dword ptr [0x592bee], edx
+004035a1 f3ab                     rep stosd dword ptr es:[edi], eax
+004035a3 66ab                     stosw    word ptr es:[edi], ax
+004035a5 b937000000               mov      ecx, 0x37
+004035aa 33c0                     xor      eax, eax
+004035ac bfa83d5100               mov      edi, 0x513da8
+004035b1 c7052881500050000000     mov      dword ptr [0x508128], 0x50
+004035bb f3ab                     rep stosd dword ptr es:[edi], eax
+004035bd 66ab                     stosw    word ptr es:[edi], ax
+004035bf b937000000               mov      ecx, 0x37
+004035c4 33c0                     xor      eax, eax
+004035c6 bf883e5100               mov      edi, 0x513e88
+004035cb 891554aa5900             mov      dword ptr [0x59aa54], edx
+004035d1 f3ab                     rep stosd dword ptr es:[edi], eax
+004035d3 66ab                     stosw    word ptr es:[edi], ax
+004035d5 b95e050000               mov      ecx, 0x55e
+004035da 33c0                     xor      eax, eax
+004035dc bfe0935900               mov      edi, 0x5993e0
+004035e1 89159c2c5900             mov      dword ptr [0x592c9c], edx
+004035e7 f3ab                     rep stosd dword ptr es:[edi], eax
+004035e9 a17c8f5800               mov      eax, dword ptr [0x588f7c]
+004035ee 8815902c5900             mov      byte ptr [0x592c90], dl
+004035f4 a3f0bf5100               mov      dword ptr [0x51bff0], eax
+004035f9 e881e2ffff               call     0x40187f
+004035fe c7057492510000000000     mov      dword ptr [0x519274], 0
+00403608 5f                       pop      edi
+00403609 c3                       ret      
+0040360a 90                       nop      
+0040360b 90                       nop      
+0040360c 90                       nop      
+0040360d 90                       nop      
+0040360e 90                       nop      
+0040360f 90                       nop      
+00403610 cc                       int3     
+00403611 cc                       int3     
+00403612 cc                       int3     
+00403613 cc                       int3     
+00403614 cc                       int3     
+00403615 cc                       int3     
+00403616 cc                       int3     
+00403617 cc                       int3     
+00403618 cc                       int3     
+00403619 cc                       int3     
+0040361a cc                       int3     
+0040361b cc                       int3     
+0040361c cc                       int3     
+0040361d cc                       int3     
+0040361e cc                       int3     
+0040361f cc                       int3     
+00403620 cc                       int3     
+00403621 cc                       int3     
+00403622 cc                       int3     
+00403623 cc                       int3     
+00403624 cc                       int3     
+00403625 cc                       int3     
+00403626 cc                       int3     
+00403627 cc                       int3     
+00403628 cc                       int3     
+00403629 cc                       int3     
+0040362a cc                       int3     
+0040362b cc                       int3     
+0040362c cc                       int3     
+0040362d cc                       int3     
+0040362e cc                       int3     
+0040362f cc                       int3     
+00403630 cc                       int3     
+00403631 cc                       int3     
+00403632 cc                       int3     
+00403633 cc                       int3     
+00403634 cc                       int3     
+00403635 cc                       int3     
+00403636 cc                       int3     
+00403637 cc                       int3     
+00403638 cc                       int3     
+00403639 cc                       int3     
+0040363a cc                       int3     
+0040363b cc                       int3     
+0040363c cc                       int3     
+0040363d cc                       int3     
+0040363e cc                       int3     
+0040363f cc                       int3     
+00403640 cc                       int3     
+00403641 cc                       int3     
+00403642 cc                       int3     
+00403643 cc                       int3     
+00403644 cc                       int3     
+00403645 cc                       int3     
+00403646 cc                       int3     
+00403647 cc                       int3     
+00403648 cc                       int3     
+00403649 cc                       int3     
+0040364a cc                       int3     
+0040364b cc                       int3     
+0040364c cc                       int3     
+0040364d cc                       int3     
+0040364e cc                       int3     
+0040364f cc                       int3     
+00403650 cc                       int3     
+00403651 cc                       int3     
+00403652 cc                       int3     
+00403653 cc                       int3     
+00403654 cc                       int3     
+00403655 cc                       int3     
+00403656 cc                       int3     
+00403657 cc                       int3     
+00403658 cc                       int3     
+00403659 cc                       int3     
+0040365a cc                       int3     
+0040365b cc                       int3     
+0040365c cc                       int3     
+0040365d cc                       int3     
+0040365e cc                       int3     
+0040365f cc                       int3     
+00403660 cc                       int3     
+00403661 cc                       int3     
+00403662 cc                       int3     
+00403663 cc                       int3     
+00403664 cc                       int3     
+00403665 cc                       int3     
+00403666 cc                       int3     
+00403667 cc                       int3     
+00403668 cc                       int3     
+00403669 cc                       int3     
+0040366a cc                       int3     
+0040366b cc                       int3     
+0040366c cc                       int3     
+0040366d cc                       int3     
+0040366e cc                       int3     
+0040366f cc                       int3     
+00403670 cc                       int3     
+00403671 cc                       int3     
+00403672 cc                       int3     
+00403673 cc                       int3     
+00403674 cc                       int3     
+00403675 cc                       int3     
+00403676 cc                       int3     
+00403677 cc                       int3     
+00403678 cc                       int3     
+00403679 cc                       int3     
+0040367a cc                       int3     
+0040367b cc                       int3     
+0040367c cc                       int3     
+0040367d cc                       int3     
+0040367e cc                       int3     
+0040367f cc                       int3     
+00403680 cc                       int3     
+00403681 cc                       int3     
+00403682 cc                       int3     
+00403683 cc                       int3     
+00403684 cc                       int3     
+00403685 cc                       int3     
+00403686 cc                       int3     
+00403687 cc                       int3     
+00403688 cc                       int3     
+00403689 cc                       int3     
+0040368a cc                       int3     
+0040368b cc                       int3     
+0040368c cc                       int3     
+0040368d cc                       int3     
+0040368e cc                       int3     
+0040368f cc                       int3     
+00403690 cc                       int3     
+00403691 cc                       int3     
+00403692 cc                       int3     
+00403693 cc                       int3     
+00403694 cc                       int3     
+00403695 cc                       int3     
+00403696 cc                       int3     
+00403697 cc                       int3     
+00403698 cc                       int3     
+00403699 cc                       int3     
+0040369a cc                       int3     
+0040369b cc                       int3     
+0040369c cc                       int3     
+0040369d cc                       int3     
+0040369e cc                       int3     
+0040369f cc                       int3     
+004036a0 cc                       int3     
+004036a1 cc                       int3     
+004036a2 cc                       int3     
+004036a3 cc                       int3     
+004036a4 cc                       int3     
+004036a5 cc                       int3     
+004036a6 cc                       int3     
+004036a7 cc                       int3     
+004036a8 cc                       int3     
+004036a9 cc                       int3     
+004036aa cc                       int3     
+004036ab cc                       int3     
+004036ac cc                       int3     
+004036ad cc                       int3     
+004036ae cc                       int3     
+004036af cc                       int3     
+004036b0 cc                       int3     
+004036b1 cc                       int3     
+004036b2 cc                       int3     
+004036b3 cc                       int3     
+004036b4 cc                       int3     
+004036b5 cc                       int3     
+004036b6 cc                       int3     
+004036b7 cc                       int3     
+004036b8 cc                       int3     
+004036b9 cc                       int3     
+004036ba cc                       int3     
+004036bb cc                       int3     
+004036bc cc                       int3     
+004036bd cc                       int3     
+004036be cc                       int3     
+004036bf cc                       int3     
+004036c0 cc                       int3     
+004036c1 cc                       int3     
+004036c2 cc                       int3     
+004036c3 cc                       int3     
+004036c4 cc                       int3     
+004036c5 cc                       int3     
+004036c6 cc                       int3     
+004036c7 cc                       int3     
+004036c8 cc                       int3     
+004036c9 cc                       int3     
+004036ca cc                       int3     
+004036cb cc                       int3     
+004036cc cc                       int3     
+004036cd cc                       int3     
+004036ce cc                       int3     
+004036cf cc                       int3     
+004036d0 cc                       int3     
+004036d1 cc                       int3     
+004036d2 cc                       int3     
+004036d3 cc                       int3     
+004036d4 cc                       int3     
+004036d5 cc                       int3     
+004036d6 cc                       int3     
+004036d7 cc                       int3     
+004036d8 cc                       int3     
+004036d9 cc                       int3     
+004036da cc                       int3     
+004036db cc                       int3     
+004036dc cc                       int3     
+004036dd cc                       int3     
+004036de cc                       int3     
+004036df cc                       int3     
+004036e0 cc                       int3     
+004036e1 cc                       int3     
+004036e2 cc                       int3     
+004036e3 cc                       int3     
+004036e4 cc                       int3     
+004036e5 cc                       int3     
+004036e6 cc                       int3     
+004036e7 cc                       int3     
+004036e8 cc                       int3     
+004036e9 cc                       int3     
+004036ea cc                       int3     
+004036eb cc                       int3     
+004036ec cc                       int3     
+004036ed cc                       int3     
+004036ee cc                       int3     
+004036ef cc                       int3     
+004036f0 cc                       int3     
+004036f1 cc                       int3     
+004036f2 cc                       int3     
+004036f3 cc                       int3     
+004036f4 cc                       int3     
+004036f5 cc                       int3     
+004036f6 cc                       int3     
+004036f7 cc                       int3     
+004036f8 cc                       int3     
+004036f9 cc                       int3     
+004036fa cc                       int3     
+004036fb cc                       int3     
+004036fc cc                       int3     
+004036fd cc                       int3     
+004036fe cc                       int3     
+004036ff cc                       int3     
+
+Bottling defaults 00429b60
+00429b60 b944000000               mov      ecx, 0x44
+00429b65 33c0                     xor      eax, eax
+00429b67 890df62b5900             mov      dword ptr [0x592bf6], ecx
+00429b6d 890d31285900             mov      dword ptr [0x592831], ecx
+00429b73 8b0d006e5000             mov      ecx, dword ptr [0x506e00]
+00429b79 a328285900               mov      dword ptr [0x592828], eax
+00429b7e 890d38285900             mov      dword ptr [0x592838], ecx
+00429b84 8bd1                     mov      edx, ecx
+00429b86 890d40285900             mov      dword ptr [0x592840], ecx
+00429b8c b92a000000               mov      ecx, 0x2a
+00429b91 a324285900               mov      dword ptr [0x592824], eax
+00429b96 a320285900               mov      dword ptr [0x592820], eax
+00429b9b a22c285900               mov      byte ptr [0x59282c], al
+00429ba0 c7052d28590033331340     mov      dword ptr [0x59282d], 0x40133333
+00429baa a235285900               mov      byte ptr [0x592835], al
+00429baf a236285900               mov      byte ptr [0x592836], al
+00429bb4 a237285900               mov      byte ptr [0x592837], al
+00429bb9 89153c285900             mov      dword ptr [0x59283c], edx
+00429bbf c6054428590001           mov      byte ptr [0x592844], 1
+00429bc6 a245285900               mov      byte ptr [0x592845], al
+00429bcb a246285900               mov      byte ptr [0x592846], al
+00429bd0 a247285900               mov      byte ptr [0x592847], al
+00429bd5 a248285900               mov      byte ptr [0x592848], al
+00429bda a249285900               mov      byte ptr [0x592849], al
+00429bdf a352285900               mov      dword ptr [0x592852], eax
+00429be4 a34e285900               mov      dword ptr [0x59284e], eax
+00429be9 a34a285900               mov      dword ptr [0x59284a], eax
+00429bee c7055e285900295c0f3e     mov      dword ptr [0x59285e], 0x3e0f5c29
+00429bf8 c7055a285900295c0f3e     mov      dword ptr [0x59285a], 0x3e0f5c29
+00429c02 c70556285900295c0f3e     mov      dword ptr [0x592856], 0x3e0f5c29
+00429c0c 890d6a285900             mov      dword ptr [0x59286a], ecx
+00429c12 890d66285900             mov      dword ptr [0x592866], ecx
+00429c18 890d62285900             mov      dword ptr [0x592862], ecx
+00429c1e a376285900               mov      dword ptr [0x592876], eax
+00429c23 a372285900               mov      dword ptr [0x592872], eax
+00429c28 a36e285900               mov      dword ptr [0x59286e], eax
+00429c2d a382285900               mov      dword ptr [0x592882], eax
+00429c32 a37e285900               mov      dword ptr [0x59287e], eax
+00429c37 a37a285900               mov      dword ptr [0x59287a], eax
+00429c3c c3                       ret      
+00429c3d 90                       nop      
+00429c3e 90                       nop      
+00429c3f 90                       nop      
+00429c40 cc                       int3     
+00429c41 cc                       int3     
+00429c42 cc                       int3     
+00429c43 cc                       int3     
+00429c44 cc                       int3     
+00429c45 cc                       int3     
+00429c46 cc                       int3     
+00429c47 cc                       int3     
+00429c48 cc                       int3     
+00429c49 cc                       int3     
+00429c4a cc                       int3     
+00429c4b cc                       int3     
+00429c4c cc                       int3     
+00429c4d cc                       int3     
+00429c4e cc                       int3     
+00429c4f cc                       int3     
+00429c50 cc                       int3     
+00429c51 cc                       int3     
+00429c52 cc                       int3     
+00429c53 cc                       int3     
+00429c54 cc                       int3     
+00429c55 cc                       int3     
+00429c56 cc                       int3     
+00429c57 cc                       int3     
+00429c58 cc                       int3     
+00429c59 cc                       int3     
+00429c5a cc                       int3     
+00429c5b cc                       int3     
+00429c5c cc                       int3     
+00429c5d cc                       int3     
+00429c5e cc                       int3     
+00429c5f cc                       int3     
+00429c60 cc                       int3     
+00429c61 cc                       int3     
+00429c62 cc                       int3     
+00429c63 cc                       int3     
+00429c64 cc                       int3     
+00429c65 cc                       int3     
+00429c66 cc                       int3     
+00429c67 cc                       int3     
+00429c68 cc                       int3     
+00429c69 cc                       int3     
+00429c6a cc                       int3     
+00429c6b cc                       int3     
+00429c6c cc                       int3     
+00429c6d cc                       int3     
+00429c6e cc                       int3     
+00429c6f cc                       int3     
+00429c70 cc                       int3     
+00429c71 cc                       int3     
+00429c72 cc                       int3     
+00429c73 cc                       int3     
+00429c74 cc                       int3     
+00429c75 cc                       int3     
+00429c76 cc                       int3     
+00429c77 cc                       int3     
+00429c78 cc                       int3     
+00429c79 cc                       int3     
+00429c7a cc                       int3     
+00429c7b cc                       int3     
+00429c7c cc                       int3     
+00429c7d cc                       int3     
+00429c7e cc                       int3     
+00429c7f cc                       int3     
+
+Detailed mash reset004cab30
+004cab30 57                       push     edi
+004cab31 b93f000000               mov      ecx, 0x3f
+004cab36 33c0                     xor      eax, eax
+004cab38 bf20f85600               mov      edi, 0x56f820
+004cab3d f3ab                     rep stosd dword ptr es:[edi], eax
+004cab3f 66ab                     stosw    word ptr es:[edi], ax
+004cab41 c705ecbf510000000000     mov      dword ptr [0x51bfec], 0
+004cab4b c70510b8510000002041     mov      dword ptr [0x51b810], 0x41200000
+004cab55 c705886c570000002040     mov      dword ptr [0x576c88], 0x40200000
+004cab5f c7053919580000002041     mov      dword ptr [0x581939], 0x41200000
+004cab69 c7052881500050000000     mov      dword ptr [0x508128], 0x50
+004cab73 c705f0bf510000000000     mov      dword ptr [0x51bff0], 0
+004cab7d aa                       stosb    byte ptr es:[edi], al
+004cab7e ba5cfa5600               mov      edx, 0x56fa5c
+004cab83 b949000000               mov      ecx, 0x49
+004cab88 33c0                     xor      eax, eax
+004cab8a 8dbae4feffff             lea      edi, [edx - 0x11c]
+004cab90 81c224010000             add      edx, 0x124
+004cab96 f3ab                     rep stosd dword ptr es:[edi], eax
+004cab98 c782dcfeffffff000000     mov      dword ptr [edx - 0x124], 0xff
+004caba2 c782e0feffffffff0000     mov      dword ptr [edx - 0x120], 0xffff
+004cabac 81fa64335700             cmp      edx, 0x573364
+004cabb2 7ccf                     jl       0x4cab83
+004cabb4 5f                       pop      edi
+004cabb5 c3                       ret      
+004cabb6 90                       nop      
+004cabb7 90                       nop      
+004cabb8 90                       nop      
+004cabb9 90                       nop      
+004cabba 90                       nop      
+004cabbb 90                       nop      
+004cabbc 90                       nop      
+004cabbd 90                       nop      
+004cabbe 90                       nop      
+004cabbf 90                       nop      
+004cabc0 cc                       int3     
+004cabc1 cc                       int3     
+004cabc2 cc                       int3     
+004cabc3 cc                       int3     
+004cabc4 cc                       int3     
+004cabc5 cc                       int3     
+004cabc6 cc                       int3     
+004cabc7 cc                       int3     
+004cabc8 cc                       int3     
+004cabc9 cc                       int3     
+004cabca cc                       int3     
+004cabcb cc                       int3     
+004cabcc cc                       int3     
+004cabcd cc                       int3     
+004cabce cc                       int3     
+004cabcf cc                       int3     
+004cabd0 cc                       int3     
+004cabd1 cc                       int3     
+004cabd2 cc                       int3     
+004cabd3 cc                       int3     
+004cabd4 cc                       int3     
+004cabd5 cc                       int3     
+004cabd6 cc                       int3     
+004cabd7 cc                       int3     
+004cabd8 cc                       int3     
+004cabd9 cc                       int3     
+004cabda cc                       int3     
+004cabdb cc                       int3     
+004cabdc cc                       int3     
+004cabdd cc                       int3     
+004cabde cc                       int3     
+004cabdf cc                       int3     
+004cabe0 cc                       int3     
+004cabe1 cc                       int3     
+004cabe2 cc                       int3     
+004cabe3 cc                       int3     
+004cabe4 cc                       int3     
+004cabe5 cc                       int3     
+004cabe6 cc                       int3     
+004cabe7 cc                       int3     
+004cabe8 cc                       int3     
+004cabe9 cc                       int3     
+004cabea cc                       int3     
+004cabeb cc                       int3     
+004cabec cc                       int3     
+004cabed cc                       int3     
+004cabee cc                       int3     
+004cabef cc                       int3     

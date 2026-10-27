@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.11
+# ProMash Revived handoff — v0.12
 
 ## Objective and checkpoint
 
@@ -41,11 +41,11 @@ and design decisions in the relevant analysis/*.md file.
 - Work in this checkout on the current feature branch unless isolation is needed.
   Do not run another editing chat against the same checkout concurrently.
 
-Current checkpoint: v0.11 implementation is complete, built and tested as recorded
-below. Restart/reopen verification finished on 2026-10-27; the preview is closed.
-There is no unfinished implementation from that milestone. New-session creation
-is the next milestone; the broader unfinished areas remain listed under Important
-gaps. Preserve all original files and existing verified behavior while extending it.
+Current checkpoint: v0.12 new-session implementation, final Win32 Release build
+and all six suites are complete. Native creation, cancellation, byte-exact save
+and restart/reopen checks passed on 2026-10-27. Preview is closed; no unfinished
+implementation remains from this milestone. Read analysis/NEW_SESSIONS.md for
+evidence and deliberate differences. Next: session Water Needed and efficiency.
 
 ## Working and verified
 
@@ -56,7 +56,7 @@ gaps. Preserve all original files and existing verified behavior while extending
 - Rager/Garetz/Tinseth recipe calculations. Recipe menu `IBU Formula...` selects
   formulas through original dialogs; Tinseth factor has a second dialog.
   Choices now persist across restarts; opening still preserves saved results.
-- Build and all five test suites pass. All 58 recipes round-trip unchanged;
+- Build and all six test suites pass. All 58 recipes round-trip unchanged;
   explicit historical settings match every saved IBU total/hop within 0.02 IBU.
   Graph tests cover 58 recipes and 11 presets. All 174 originals match inventory.
 - UI checked formula cancel/confirm, both graphs, grid/unit/fill controls, color
@@ -263,19 +263,53 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
   OK left the session clean. Preview closed after verification. No preferences
   changed. All 174 originals match their inventory hashes.
 
+## Completed v0.12 new-session milestone
+
+- Traced initializer 00403280, parent 0043eea0 and recipe transfer, including the
+  successful branch missing from Ghidra pseudocode. Retained Capstone assembly
+  and full serialized address/default map in analysis/new-session-assembly.txt.
+  PE loader-zero storage establishes fresh session-only bytes; no prior brewer's
+  `.brw` supplies defaults.
+- New Session chooses a saved recipe before creating an atomic draft. Names and
+  session notes are blank, date is current local date, shared recipe bytes transfer,
+  grain temperature becomes 80 F, gravity recalculates into starting Actual OG,
+  saved IBU remains and starting FG is 1.012. These are initialization values,
+  not measurements. Transferred recipe thermal mass remains unchanged.
+- Packaging retains 5 gal per column, 2.3 CO2, 68 F fermentation, .14 gal liquid
+  and 42 F conditioning, with packages disabled and no bottling date. Original
+  water defaults and derived fields are populated; water/efficiency UI remains
+  disabled. Differences: picker-first UI, blank names, deterministic fresh state,
+  modern date and preserved dormant detailed caches. See analysis/NEW_SESSIONS.md.
+- Final Win32 Release build and all six suites passed. Creation tests cover all 58
+  recipes, source/shared-field preservation, defaults, independent numeric
+  gravity, extract order, repeated creation, invalid input and disk reload.
+  All 16 unit combinations preserve unchanged new fermentation/bottling defaults;
+  invalid active mash creation rejects atomically.
+- UI: picker Cancel, Close Cancel, Save Cancel, defaults and unchanged Bottling
+  OK passed. Saved `Saved Recipes/UI new session.brw` from BelgianWhite, brewer
+  `UI creation brewer`. Independent expected-byte construction matches all 59,817
+  bytes (SHA-256 835986db126b81c3c0d93dbdd22fbda9ba07a6409454cdec40ff5491df45e001).
+  All 174 original hashes match.
+- Restarted final build and reopened the saved file: brewer, blank assistant,
+  date 2026-10-27, saved IBU, OG/FG and 4.83% ABV persisted. Fermentation displayed
+  fresh zeros and 68 F primary; unchanged OK retained clean state and close
+  required no save prompt. Preview closed afterward. No preferences changed.
+- Original-runtime acceptance, arbitrary x87 parity, native active-detailed
+  creation/metric creation, malformed-picker input and forced write failures were
+  not tested through UI. Core regressions cover active creation, units and invalid
+  inputs. Shared atomic-save behavior is unchanged. No push or publication.
+
 ## Next proposed milestone
 
-Trace new-session initialization from 00403280 and its related defaults, recipe
-selection and session parent paths before enabling New Session. Do not zero-fill
-unknown state or clone another brewer's records. First map each initialized
-block and recipe-to-session transfer, then implement an atomic new-session draft
-with original-format saves and preservation tests. Water/efficiency and other
-linked session workflows can remain disabled until traced. Continue on this
-branch and keep original-runtime limits explicit.
+Restore session Water Needed records and actual efficiency as a coherent staged
+workflow. Start from the 60-byte block at tail30283 and callbacks 00466cb0 /
+00404180 / 0043ed10, then trace efficiency inputs and float stores. Preserve
+transferred and opaque session data. Session recipe replacement/editing remains
+a later workflow. Continue on this branch and keep original-runtime limits explicit.
 
 ## Important gaps
 
-New sessions and linked session workflows, inventory/database editing, most standalone calculators,
+Remaining linked session workflows, inventory/database editing, most standalone calculators,
 standalone mash designer, printing, remaining settings and units are unfinished.
 Pressure-unit preferences, professional sizes, HWE, EBC, user-defined increments and recipe
 defaults are not implemented. Legacy metric rounding still needs runtime comparison.

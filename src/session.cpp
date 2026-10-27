@@ -1,4 +1,5 @@
 #include "session.h"
+#include "mash.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -68,6 +69,64 @@ Session Session::parse(const Bytes& bytes) {
     if(bytes.size()!=prefix+TailSize)throw std::runtime_error("Unsupported or incomplete ProMash 1.5 session layout.");
     Session s{Bytes(bytes.begin(),bytes.begin()+prefix),Bytes(bytes.begin()+prefix,bytes.end())};
     s.validate();return s;
+}
+Session Session::create(const Recipe& source,const SessionDate& date,const Bytes& waterDefaults,float grainAbsorption) {
+    source.validate();date.validate();
+    if(waterDefaults.size()!=60||!std::isfinite(grainAbsorption)||grainAbsorption<=0||grainAbsorption>100)
+        throw std::runtime_error("Invalid new-session water defaults.");
+    for(size_t i=0;i<60;i+=4)if(!std::isfinite(get<float>(waterDefaults,i))||get<float>(waterDefaults,i)<0||get<float>(waterDefaults,i)>100000)
+        throw std::runtime_error("Invalid new-session water defaults.");
+    auto recipe=source;
+    // 00440027 and 004aef60: recipe selection sets grain F to 80 and recalculates
+    // gravity, narrowing each contribution and each running sum. Hops/IBU stay saved.
+    float points=0;
+    for(auto& grain:recipe.grains){
+        double contribution=(double(get<float>(grain,167))-1)*1000*get<float>(grain,521)/recipe.batch();
+        if(grain[165]==1||(grain[165]==4&&grain[166]))contribution*=recipe.efficiency();
+        const float stored=static_cast<float>(contribution);put<float>(grain,525,stored);points+=stored;
+    }
+    put<float>(recipe.header,105,points);
+    auto mash=Mash::fromRecipe(recipe);
+    if(!mash.summary[0])mash.summary[0]=2; // original reader's old single-mash normalization
+    put<int32_t>(mash.detail,Mash::GrainTemperature,80);
+    // Preserve inactive detailed data under the existing revived preservation policy.
+    if(mash.complex())mash.recalculate(mashedGrainWeight(recipe));
+    mash.apply(recipe);
+    auto bytes=recipe.serialize();
+    Session next{Bytes(bytes.begin(),bytes.end()-Recipe::TailSize),Bytes(TailSize)};
+    // Shared regions of the recipe reader and session writer, including opaque bytes.
+    std::copy(recipe.tail.begin(),recipe.tail.begin()+757,next.tail.begin());
+    std::copy(recipe.tail.begin()+757,recipe.tail.begin()+9068,next.tail.begin()+789);
+    std::copy(recipe.tail.begin()+9068,recipe.tail.end(),next.tail.begin()+Detail);
+    // Remaining session globals live in the original PE's loader-zero .data tail.
+    // 00403280 / 00429b60 explicitly override these fresh-process defaults.
+    put<int32_t>(next.tail,757+Fermentation::PrimaryTemperature,68);
+    put<float>(next.tail,ActualOG,static_cast<float>(double(points)*.001+1));
+    put<float>(next.tail,ActualFG,1.012f);put<float>(next.tail,9624,1.01f);
+    const size_t bottle=BottlingOffset;
+    put<float>(next.tail,bottle+13,2.3f);put<int32_t>(next.tail,bottle+17,68);
+    next.tail[bottle+36]=1;
+    for(size_t offset:{24,28,32})put<float>(next.tail,bottle+offset,5);
+    for(size_t offset:{54,58,62})put<float>(next.tail,bottle+offset,.14f);
+    for(size_t offset:{66,70,74})put<int32_t>(next.tail,bottle+offset,42);
+    put<float>(next.tail,30279,5.5f); // 004f4a30, explicitly reset by 00403280
+    std::copy(waterDefaults.begin(),waterDefaults.end(),next.tail.begin()+WaterUsage);
+    const float pounds=mashedGrainWeight(recipe);
+    double mashQuarts=mash.quarts();
+    if(mash.complex()){
+        mashQuarts=0;
+        for(size_t i=0;i<mash.count();++i){auto step=mash.step(i);if(!step[Mash::Heat])mashQuarts+=get<float>(step,Mash::Amount);}
+    }
+    const float gallons=static_cast<float>(mashQuarts*.25);
+    put<float>(next.tail,WaterUsage+12,pounds);put<float>(next.tail,WaterUsage+16,gallons);
+    // Zero grain retains the supplied ratio, matching the original nonzero guard.
+    if(pounds!=0)put<float>(next.tail,WaterUsage+20,static_cast<float>(double(gallons)*4/pounds));
+    put<float>(next.tail,WaterUsage+36,static_cast<float>(recipe.boil()));
+    // Empty all-grain WM_INIT runs 00466cb0 before recipe selection. Extract
+    // selection skips the second absorption update, retaining that initial zero.
+    put<float>(next.tail,WaterUsage+8,get<float>(waterDefaults,0)-get<float>(waterDefaults,4));
+    put<float>(next.tail,WaterUsage+24,recipe.header[125]==2?0:grainAbsorption*pounds);
+    next.brewDate(date);next.validate();return next;
 }
 void Session::validate() const {
     if(prefix.size()!=prefixSize(prefix)||tail.size()!=TailSize)throw std::runtime_error("Invalid session record sizes.");
