@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.12
+# ProMash Revived handoff — v0.13
 
 ## Objective and checkpoint
 
@@ -13,7 +13,8 @@ Current Git branch: `codex/persistent-settings-units`, continued from
 The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
 The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is `d625933`.
 The v0.9 hydrometer milestone is `3aef9e5`; v0.10 dates/bottling is `9d33f9f`.
-The v0.11 carbonation milestone is `a4cfd6e`; subsequent commits update documentation. Original source artifacts are in
+The v0.11 carbonation milestone is `a4cfd6e`; v0.12 session creation is `b728e17`.
+Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Required documentation and continuation workflow
@@ -41,11 +42,11 @@ and design decisions in the relevant analysis/*.md file.
 - Work in this checkout on the current feature branch unless isolation is needed.
   Do not run another editing chat against the same checkout concurrently.
 
-Current checkpoint: v0.12 new-session implementation, final Win32 Release build
-and all six suites are complete. Native creation, cancellation, byte-exact save
-and restart/reopen checks passed on 2026-10-27. Preview is closed; no unfinished
-implementation remains from this milestone. Read analysis/NEW_SESSIONS.md for
-evidence and deliberate differences. Next: session Water Needed and efficiency.
+Current checkpoint: v0.13 session water/efficiency milestone is complete. Final
+Win32 Release build and all eight suites passed. Native edits/cancellation,
+unchanged/edited byte checks and final-build restart/reopen passed on 2026-10-27.
+Preview is closed; no unfinished implementation remains from this milestone.
+No preferences changed. Next: pre-boil efficiency targets and water defaults.
 
 ## Working and verified
 
@@ -56,7 +57,7 @@ evidence and deliberate differences. Next: session Water Needed and efficiency.
 - Rager/Garetz/Tinseth recipe calculations. Recipe menu `IBU Formula...` selects
   formulas through original dialogs; Tinseth factor has a second dialog.
   Choices now persist across restarts; opening still preserves saved results.
-- Build and all six test suites pass. All 58 recipes round-trip unchanged;
+- Build and all eight test suites pass. All 58 recipes round-trip unchanged;
   explicit historical settings match every saved IBU total/hop within 0.02 IBU.
   Graph tests cover 58 recipes and 11 presets. All 174 originals match inventory.
 - UI checked formula cancel/confirm, both graphs, grid/unit/fill controls, color
@@ -299,13 +300,53 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
   not tested through UI. Core regressions cover active creation, units and invalid
   inputs. Shared atomic-save behavior is unchanged. No push or publication.
 
+## Completed v0.13 water/efficiency milestone
+
+- Recovered Water Needed callback 0046cbe0, calculations 00466cb0/00466c90 and
+  Efficiency0042ca10/0042c760 with potential helpers 004af1b0/230/2f0. Focused
+  assembly and maps are retained in analysis/water-usage-assembly.txt,
+  efficiency-assembly.txt, EFFICIENCY_EVIDENCE.md and WATER_AND_EFFICIENCY.md.
+- Water Needed stages nine inputs in the 60-byte record at tail 30283. Live
+  previews include mash, kettle, boil and cooling volumes; OK saves only water
+  inputs/derived fields, Cancel discards the draft. Grain/mash/ratio/boil are
+  read-only. Untouched values retain precision and original bytes.
+- Efficiency stages recorded gallons 52237, SG 52241 and location byte 52172,
+  independent of Fermentation OG. Fermenter readings add cooling-adjusted
+  equipment losses. Main displays the recovered result; missing/unsupported
+  readings show a dash. Nested Hydro stages SG precisely; outer Cancel discards it.
+- Supplied PROMSYS absorption/cooling/evaporation mode are read-only. Save As
+  Default, water settings, pre-boil efficiency targets, session recipe/mash editing,
+  water profiles, inventory and printing remain unfinished. No startup/open-time
+  measurement defaults or recalculation writes. Unknown locations stay opaque.
+- Release build and all eight suites passed: numeric refs, classification,
+  percentage/absolute/extract water branches, four sessions/all 16 units, no-op
+  precision, field isolation, invalid rollback, linked losses and disk reload.
+- UI: unchanged Water/Efficiency OK saved `UI water efficiency unchanged.brw`,
+  byte-identical to Red Ale. Water top-up trial Cancel restored0.50 gal. Efficiency
+  accepted Hydro correction plus volume trial were discarded by outer Cancel;
+  nested Cancel retained pending volume/location.
+- `Saved Recipes/UI water efficiency edited.brw` differs only in top-up 0.75 gal,
+  kettle loss 1.25 gal, recorded volume 7.8f gal and fermenter flag 1; all other bytes,
+  including cancelled Hydro SG and Fermentation OG, match Red Ale. Main result
+  is91.64%. SHA-25605bb87710375b15ed64a50184c3e88906c4191bbd03dadab99cea01633c89881.
+  All 174 originals hash-match.
+- Restarted final build and reopened edited copy: top-up 0.75 gal, kettle loss 1.25 gal,
+  recorded volume 7.80 gal, fermenter location, corrected losses 1.44 gal, total 9.24 gal
+  and 91.64% efficiency persisted. Unchanged Water/Efficiency OK retained clean
+  state; session closed without a save prompt. Preview closed afterward. Saved
+  file hash unchanged, originals rechecked, no preferences changed.
+- Native metric/absolute-evaporation/extract-only paths, unsupported Hydro range
+  rejection, unknown-location recovery and forced save failure remain UI-untested.
+  Portable tests cover units/branches/bounds. Original-runtime parity remains
+  unverified. Use this checkout/branch and commit locally; do not push or publish.
+
 ## Next proposed milestone
 
-Restore session Water Needed records and actual efficiency as a coherent staged
-workflow. Start from the 60-byte block at tail30283 and callbacks 00466cb0 /
-00404180 / 0043ed10, then trace efficiency inputs and float stores. Preserve
-transferred and opaque session data. Session recipe replacement/editing remains
-a later workflow. Continue on this branch and keep original-runtime limits explicit.
+Complete pre-boil target projections in Efficiency and persistent water defaults /
+absorption, cooling and evaporation settings. Trace0042ca10 target branches and
+004af0e0; preserve saved results on unchanged acceptance and avoid changing the
+original WATER_USAGE.DAT. Session recipe/mash editing and water profile workflows
+follow after their transfer/rollback paths are mapped. Keep runtime limits explicit.
 
 ## Important gaps
 

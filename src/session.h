@@ -1,5 +1,7 @@
 #pragma once
 #include "recipe.h"
+#include "water_usage.h"
+#include "efficiency.h"
 #include <optional>
 
 namespace promash {
@@ -34,6 +36,7 @@ struct Session {
     static constexpr size_t BottlingOffset=9628;
     static constexpr size_t Notes=9757, NoteSize=4096, Detail=31933;
     static constexpr size_t WaterUsage=30283;
+    static constexpr size_t EfficiencyLocation=52172,EfficiencyVolume=52237,EfficiencyGravity=52241;
     Bytes prefix,tail;
     static Session parse(const Bytes&);
     // Fresh-process defaults and explicit recipe transfer, never a saved brewer's session.
@@ -54,6 +57,11 @@ struct Session {
     Bottling bottling() const;
     void bottling(const Bottling&);
     Fermentation fermentation() const;
+    WaterUsageRecord waterUsage() const;
+    void waterUsage(const WaterUsageRecord&,const WaterParameters&);
+    EfficiencyMeasurement efficiencyMeasurement() const;
+    void efficiencyMeasurement(const EfficiencyMeasurement&);
+    std::optional<EfficiencyResult> efficiency(float coolingShrinkage) const;
     // Validate changed fields only; preserve legacy values and opaque bytes on no-op edits.
     void fermentation(const Fermentation&);
 };

@@ -189,6 +189,51 @@ void Session::bottling(const Bottling& next){
 Fermentation Session::fermentation() const {
     validate();return {Bytes(tail.begin()+757,tail.begin()+789),get<float>(tail,ActualOG),get<float>(tail,ActualFG)};
 }
+WaterUsageRecord Session::waterUsage() const {
+    validate();return {Bytes(tail.begin()+WaterUsage,tail.begin()+WaterUsage+WaterUsageRecord::Size)};
+}
+void Session::waterUsage(const WaterUsageRecord& next,const WaterParameters& p){
+    const auto before=waterUsage();
+    if(next.fields.size()!=WaterUsageRecord::Size)throw std::runtime_error("Invalid session water record size.");
+    if(next.fields==before.fields)return;
+    const bool extract=recipe().header[125]==2;
+    for(size_t i=0;i<15;++i){
+        if(std::equal(next.fields.begin()+i*4,next.fields.begin()+(i+1)*4,before.fields.begin()+i*4))continue;
+        if(i==2||i==3||i==4||i==5||i==6||i==9||(extract&&(i==0||i==1||i==8)))
+            throw std::runtime_error("Calculated water fields must be preserved.");
+        const auto value=get<float>(next.fields,i*4);
+        if(!std::isfinite(value)||value<0||value>5000)throw std::runtime_error("Water input must be between 0 and 5000 in original gallons or percent per hour.");
+    }
+    auto result=calculateWaterUsage(next,extract,p);
+    if(!result||result->intoKettle<0||result->afterBoil<0||result->toChillers<0||result->toFermenter<0)
+        throw std::runtime_error("The water inputs produce an invalid or negative available volume.");
+    auto staged=tail;std::copy(result->record.fields.begin(),result->record.fields.end(),staged.begin()+WaterUsage);tail=std::move(staged);
+}
+EfficiencyMeasurement Session::efficiencyMeasurement() const {
+    validate();return {get<float>(tail,EfficiencyVolume),get<float>(tail,EfficiencyGravity),tail[EfficiencyLocation]!=0};
+}
+void Session::efficiencyMeasurement(const EfficiencyMeasurement& next){
+    const auto before=efficiencyMeasurement();
+    const bool volumeChanged=std::memcmp(&before.volumeGallons,&next.volumeGallons,4)!=0;
+    const bool gravityChanged=std::memcmp(&before.gravity,&next.gravity,4)!=0;
+    const bool locationChanged=before.inFermenter!=next.inFermenter;
+    if(!volumeChanged&&!gravityChanged&&!locationChanged)return;
+    if(volumeChanged&&(!std::isfinite(next.volumeGallons)||next.volumeGallons<=0||next.volumeGallons>100000))
+        throw std::runtime_error("Recorded efficiency volume must be above 0 and at most 100000 gallons.");
+    if(gravityChanged&&(!std::isfinite(next.gravity)||next.gravity<1||next.gravity>5))
+        throw std::runtime_error("Recorded efficiency gravity must be between 1.000 and 5.000 SG.");
+    auto staged=tail;
+    if(volumeChanged)put<float>(staged,EfficiencyVolume,next.volumeGallons);
+    if(gravityChanged)put<float>(staged,EfficiencyGravity,next.gravity);
+    if(locationChanged)staged[EfficiencyLocation]=next.inFermenter?1:0;
+    tail=std::move(staged);
+}
+std::optional<EfficiencyResult> Session::efficiency(float coolingShrinkage) const {
+    if(tail.at(EfficiencyLocation)>1)return std::nullopt;
+    const auto water=waterUsage();
+    const float losses=static_cast<float>(double(get<float>(water.fields,56))+get<float>(water.fields,52)+get<float>(water.fields,48)+get<float>(water.fields,44));
+    return mashEfficiency(recipe(),efficiencyMeasurement(),losses,coolingShrinkage);
+}
 void Session::fermentation(const Fermentation& next) {
     const auto previous=fermentation();
     if(next.fields.size()!=Fermentation::Size)throw std::runtime_error("Invalid fermentation record size.");

@@ -1,0 +1,118 @@
+Original ProMash.exe SHA256 dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36
+Read-only Capstone 5.0.6; static evidence, not original runtime.
+Water callback thunk00401352 ->0046cbe0; pure formula00466cb0.
+00466c90 mov eax, dword ptr [esp + 4]
+00466c94 fld dword ptr [0x5023c0]
+00466c9a fmul dword ptr [eax + 0xc]
+00466c9d ret 
+00466c9e nop 
+00466c9f nop 
+00466ca0 int3 
+00466ca1 int3 
+00466ca2 int3 
+00466ca3 int3 
+00466ca4 int3 
+00466ca5 int3 
+00466ca6 int3 
+00466ca7 int3 
+00466ca8 int3 
+00466ca9 int3 
+00466caa int3 
+00466cab int3 
+00466cac int3 
+00466cad int3 
+00466cae int3 
+00466caf int3 
+00466cb0 mov al, byte ptr [0x51b820]
+00466cb5 push ebx
+00466cb6 mov ebx, dword ptr [esp + 0x10]
+00466cba push esi
+00466cbb cmp al, 2
+00466cbd push edi
+00466cbe jne 0x466cd9
+00466cc0 mov al, byte ptr [esp + 0x1c]
+00466cc4 test al, al
+00466cc6 jne 0x466cd9
+00466cc8 mov esi, dword ptr [esp + 0x14]
+00466ccc mov eax, dword ptr [esi + 0x1c]
+00466ccf mov dword ptr [0x518794], eax
+00466cd4 fld dword ptr [esi + 0x1c]
+00466cd7 jmp 0x466d1e
+00466cd9 mov esi, dword ptr [esp + 0x14]
+00466cdd push ebx
+00466cde push esi
+00466cdf fld dword ptr [esi]
+00466ce1 fadd dword ptr [esi + 0x1c]
+00466ce4 fadd dword ptr [esi + 0x10]
+00466ce7 fstp dword ptr [0x518794]
+00466ced fld dword ptr [esi]
+00466cef fsub dword ptr [esi + 4]
+00466cf2 fstp dword ptr [esi + 8]
+00466cf5 call 0x401a82
+00466cfa fst dword ptr [0x5187a0]
+00466d00 fstp dword ptr [esi + 0x18]
+00466d03 fld dword ptr [esi + 0x10]
+00466d06 fsub dword ptr [0x5187a0]
+00466d0c add esp, 8
+00466d0f fst dword ptr [0x51879c]
+00466d15 fadd dword ptr [esi + 0x1c]
+00466d18 fadd dword ptr [esi + 8]
+00466d1b fsub dword ptr [esi + 0x20]
+00466d1e fst dword ptr [0x518798]
+00466d24 fld dword ptr [esi + 0x38]
+00466d27 fadd dword ptr [esi + 0x34]
+00466d2a mov al, byte ptr [0x51875c]
+00466d2f test al, al
+00466d31 fadd dword ptr [esi + 0x30]
+00466d34 fadd dword ptr [esi + 0x2c]
+00466d37 fstp dword ptr [0x5187b0]
+00466d3d jne 0x466d61
+00466d3f fld dword ptr [esi + 0x28]
+00466d42 fmul qword ptr [0x4f2100]
+00466d48 fld dword ptr [esi + 0x24]
+00466d4b fmul qword ptr [0x4f20f0]
+00466d51 fmulp st(1)
+00466d53 fmul st(1)
+00466d55 fsubr st(1)
+00466d57 fstp dword ptr [0x5187a4]
+00466d5d fstp st(0)
+00466d5f jmp 0x466d75
+00466d61 fld dword ptr [esi + 0x24]
+00466d64 fmul qword ptr [0x4f20f0]
+00466d6a fmul dword ptr [esi + 0x28]
+00466d6d fsubp st(1)
+00466d6f fstp dword ptr [0x5187a4]
+00466d75 fld dword ptr [0x5187a4]
+00466d7b fsub dword ptr [0x5187b0]
+00466d81 mov edi, dword ptr [esp + 0x10]
+00466d85 test edi, edi
+00466d87 fstp dword ptr [0x5187a8]
+00466d8d fld dword ptr [0x502378]
+00466d93 fmul dword ptr [0x5187a8]
+00466d99 fsubr dword ptr [0x5187a8]
+00466d9f fstp dword ptr [0x5187ac]
+00466da5 je 0x466fc5
+00466dab cmp byte ptr [0x51b820], 2
+00466db2 jne 0x466e2a
+00466db4 mov al, byte ptr [esp + 0x1c]
+00466db8 test al, al
+00466dba jne 0x466e2a
+00466dbc push 0x4ff69c
+00466dc1 push 0
+00466dc3 push 0x42b
+00466dc8 push edi
+00466dc9 call 0x4017e9
+00466dce push 0x4ff69c
+00466dd3 push 0
+00466dd5 push 0x7e3
+00466dda push edi
+00466ddb call 0x4017e9
+00466de0 push 0x4ff69c
+00466de5 push 0
+00466de7 push 0x7e6
+00466dec push edi
+00466ded call 0x4017e9
+00466df2 mov al, byte ptr [esp + 0x50]
+00466df6 add esp, 0x30
+00466df9 test al, al
+00466dfb je 0x466e12

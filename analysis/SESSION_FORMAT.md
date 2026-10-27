@@ -1,4 +1,4 @@
-# ProMash 1.5 brewing sessions — v0.12
+# ProMash 1.5 brewing sessions — v0.13
 
 ## Evidence and scope
 
@@ -13,7 +13,8 @@ The workflow opens existing sessions, edits brewer/assistant names, fermentation
 details, measured gravities, dates, bottling records and four notes fields, and saves copies. Recipe
 details and mash graphs use read-only projections. New-session creation from saved
 recipes is described in `NEW_SESSIONS.md`; carbonation calculators in `BOTTLING.md`.
-Ingredient/mash editing, efficiency, inventory and printing remain unfinished.
+Water usage and efficiency are restored in v0.13; read WATER_AND_EFFICIENCY.md.
+Ingredient/mash editing, inventory and printing remain unfinished.
 Read `FERMENTATION.md` for v0.8 evidence. Existing-session opening/saving retains
 its preservation rules; creation performs explicit initialization and transfer.
 
@@ -54,7 +55,8 @@ unambiguous YYYY-MM-DD; only explicit date acceptance modifies these words. Its 
 Missing/nonpositive/nonfinite readings display a dash and retain their bytes.
 Estimated gravity/IBU remain saved values. Estimated color uses the current color
 formula. Alcohol by volume uses the recovered Balling calculation in v0.8;
-actual efficiency is not yet calculated and shows a dash.
+actual efficiency now uses the separate volume/SG/location fields at tail
+52237/52241/52172 and equipment losses. Unsupported/missing inputs show a dash.
 
 `0042edd0` maps session notes: mash at `0058d040`, fermentation at `0058e040`,
 tasting at `0058f040`, problems at `00590040`. Thus the first four 4096-byte

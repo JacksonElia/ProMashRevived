@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.12 new brewing session preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.13 session water and efficiency preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -129,10 +129,32 @@ Calculator results show ounces/grams/pounds/kilograms or PSI/kPa; the session
 pressure field remains PSI. Printing remains disabled. See
 `analysis/BOTTLING.md` for mappings, preservation rules and deliberate differences.
 
+**Water Needed** edits sparge water/deadspace, kettle top-up, lauter loss,
+evaporation and kettle/hopback/chiller/other losses. Results preview volumes
+through mash, boil and cooling. Grain, mash water, ratio and boil time retain
+their session values and are read-only. Volumes and grain follow Settings.
+Absorption, cooling shrinkage and evaporation method use the supplied original
+system configuration; their editors and Save As Default remain unfinished.
+OK stages the water draft; Cancel discards it. Accepting unchanged displays
+preserves all bytes. Invalid new inputs and negative available volumes reject
+without partial changes. Save the session to retain edits.
+
+**Efficiency** records its own measured volume, SG and kettle/fermenter location.
+These measurements are separate from Fermentation Actual OG. Fermenter mode adds
+back cooling-adjusted equipment losses from Water Needed. The main session shows
+the recovered mash efficiency. Missing/unsupported measurements or no mashable
+grain show a dash. Opening does not invent missing readings. The original's
+values above 100% are retained as calculated; there is no artificial cap.
+Hydro Calc stages corrected recorded SG at full precision. Nested Cancel retains
+pending parent fields; outer Cancel also discards accepted corrections. Plato is
+read-only. Raw/Water Needed pre-boil target columns remain dash; post-boil targets
+and point comparisons are displayed. Extract-only mash efficiency stays disabled.
+See `analysis/WATER_AND_EFFICIENCY.md` for mappings, formulas and differences.
+
 Recipe ingredients remain read-only in sessions. Estimated gravity and IBU display
-the saved values; color uses the current color formula. Actual efficiency remains
-unfinished and shows a dash. Session recipe editing/replacement, water,
-inventory and printing remain disabled. Fermentation edits do not change brewing
+the saved values; color uses the current color formula. Session recipe
+editing/replacement, water profiles, inventory and printing remain disabled.
+Fermentation edits do not change brewing
 or bottling dates. See `analysis/SESSION_FORMAT.md` and `analysis/FERMENTATION.md`
 for the recovered layout, evidence, validation and preservation rules.
 
@@ -144,7 +166,7 @@ Requirements already present on this PC: Visual Studio 2022 C++ tools, Windows S
 .\build.ps1
 ```
 
-The script builds a 32-bit Release executable and runs recipe, mash-graph, preferences/units, mash-integration, existing-session and new-session regression suites. It does not need Ghidra or network access. Close the running preview before rebuilding.
+The script builds a 32-bit Release executable and runs eight regression suites: recipes, mash graphs, preferences/units, mash integration, existing sessions, new sessions, efficiency calculations, and water/session integration. It does not need Ghidra or network access. Close the running preview before rebuilding.
 
 Verified on this computer:
 
@@ -185,6 +207,9 @@ Verified on this computer:
 - `src/fermentation_ui.inc`: original fermentation dialog with staged edits and unit-aware temperatures.
 - `tests/session_tests.cpp`: session preservation, field edits, reload and malformed-input regression.
 - `tests/session_creation_tests.cpp`: creation from all 58 recipes, fresh-state isolation, transferred-field preservation, numeric defaults, invalid-input rollback and disk reload.
+- `src/water_usage.h/cpp`, `src/water_usage_ui.inc`: recovered session water calculation and staged Water Needed dialog.
+- `src/efficiency.h/cpp`, `src/efficiency_ui.inc`: measured mash efficiency and staged original dialog with Hydro Calc.
+- `tests/water_session_tests.cpp`, `tests/efficiency_tests.cpp`: numeric references, units, byte isolation, linked losses, rollback and persistence.
 - `src/recipe.h`, `src/recipe.cpp`: Windows-independent packed data handling and calculations.
 - `src/mash.h`, `src/mash.cpp`: mash layouts, preset persistence, step operations and recovered calculations.
 - `src/mash_ui.inc`: original mash dialogs connected to the Windows recipe editor.
@@ -218,5 +243,13 @@ all 58 recipes and unchanged new defaults in all 16 unit combinations. UI checks
 covered picker/close/save cancellation, original packaging defaults, byte-exact
 save and restart/reopen. `Saved Recipes/UI new session.brw` is the BelgianWhite
 verification session with brewer `UI creation brewer`; it is test data. All 174
-original hashes still match. Water/efficiency and session recipe editing remain
-unfinished; original-runtime compatibility is unverified.
+original hashes still match. Water/efficiency were unfinished at that checkpoint and are restored in v0.13.
+Session recipe editing and original-runtime compatibility remain unfinished.
+
+The v0.13 milestone restores session Water Needed and measured mash Efficiency
+with staged edits, loss compensation and nested Hydro Calc. Final Release build
+and all eight suites pass. Native checks covered unchanged byte-exact saves,
+water cancellation, nested/outer cancellation, field-isolated edits and final-build
+restart/reopen. `Saved Recipes/UI water efficiency edited.brw` contains the four
+test edits documented in HANDOFF.md; all 174 originals still hash-match. Pre-boil
+target projections and persistent water defaults/settings are the next milestone.
