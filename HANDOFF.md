@@ -1,4 +1,4 @@
-# ProMash Revived handoff — v0.10
+# ProMash Revived handoff — v0.11
 
 ## Objective and checkpoint
 
