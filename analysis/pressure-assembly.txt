@@ -1,0 +1,60 @@
+Forced carbonation pressure: focused static evidence, 2026-10-26
+
+Artifact: Promash/ProMash.exe
+SHA256: dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36
+Sources: analysis/carbonation-recovery/0042fca0.c and .asm (Ghidra focused export); reconstructed/functions/00430090_FUN_00430090.c; reconstructed/dialogs.json.
+Binary constants below decoded directly as little-endian doubles by Python struct. This is static evidence, not original runtime parity.
+
+Callback thunk00401735 ->0042fca0; resource BATCHFORCEDCARBDIALOG.
+
+Inputs supplied by caller00430090:
+  T=float(int conditioning temperature F), global00592384.
+  V=float desired CO2 volumes, global00592340.
+  Packaged gallons is copied to0058d008, but this callback does not read it.
+  Bottle button1111 (0x457): T from00592862, accepted PSI to0059286e.
+  Keg button1113 (0x459): T from00592866, accepted PSI to00592872.
+  Tank button1115 (0x45b): T from0059286a, accepted PSI to00592876.
+
+Formula, preserving observed operation grouping:
+  P = (((T*0.173354 + 4.24267)*V - (T*0.0101059 + 16.699))
+       + (T*T)*0.00116512) - (V*V)*0.0684226
+  PSI = float(P)
+  kPa = float(P*6.8948)
+  All operations use x87; all six coefficients and kPa multiplier are binary64 memory constants.
+  The decompiler casts coefficients to float, but assembly explicitly uses FMUL/FADD double ptr.
+  At0042fd2c FST float[005134a4] stores PSI without popping; 0042fd37 FMUL double[004f2060] uses unrounded accumulator; 0042fd3d FSTP float[0050d158] stores kPa.
+  Thus kPa derives from unrounded P, not reloaded rounded PSI.
+
+Constants (VA, decoded double, raw little-endian bytes):
+  004f2268 0.173354 88bd50c07630c63f
+  004f2258 4.24267 9ce1067c7ef81040
+  004f2248 0.0101059 bf21f9ef66b2843f
+  004f2238 16.699 6de7fba9f1b23040
+  004f2228 0.00116512 a647f012de16533f
+  004f2218 0.0684226 88aa4ebd2484b13f
+  004f2060 6.8948 dcd7817346941b40
+
+Child resource/control and acceptance behavior:
+  1109 (0x455) Edit: PSI output, format %6.2f.
+  1110 (0x456) Edit: kPa output, format %6.2f.
+  Command handlers restore output text, rather than accepting typed values.
+  OK10060 (0x274c) copies005134a4 to0058d004, EndDialog(...,1).
+  Cancel2 EndDialog(...,0), without copying output.
+  WM_INITDIALOG calculates output. No child input fields, validation, clamps, or spin controls.
+  Parent copies result only after nonzero child dialog return; nested Cancel therefore preserves package pressure.
+  Parent pressure edit display optionally multiplies accepted PSI by6.8948 for its pressure unit preference.
+
+Bounds and reconstruction choices:
+  Parent edits permit desiredCO2 0..10 and conditioningF 0..300, pressure0..10000; child formula has no bounds or negative clamp.
+  Formula can yield negative PSI for low carbonation. Rejecting an unusable negative result instead of committing it is a reconstruction validation choice, not original observed behavior.
+  Suggested portable implementation uses double arithmetic in this grouping and explicit float stores, with finite inputs/results checked. Exact arbitrary x87-vs-double last-bit parity is not established.
+
+Representative vectors calculated from recovered expression (not original runtime fixtures):
+  T=42, V=float(2.299999952316284): PSI=11.074005126953125, kPa=76.3530502319336; rawP=11.074005191523051
+  T=42, V=float(2.5): PSI=13.313027381896973, kPa=91.79066467285156; rawP=13.31302763
+  T=68, V=float(2.299999952316284): PSI=24.51006317138672, kPa=168.9919891357422; rawP=24.51006397660281
+  T=32, V=float(2.5): PSI=8.218048095703125, kPa=56.66179656982422; rawP=8.218047829999998
+  T=0, V=float(0.0): PSI=-16.698999404907227, kPa=-115.13626861572266; rawP=-16.699
+  T=300, V=float(10.0): PSI=640.7764892578125, kPa=4418.025390625; rawP=640.77647
+  T=40, V=float(0.5): PSI=-9.66773509979248, kPa=-66.65709686279297; rawP=-9.667734650000002
+  T=40, V=float(1.0): PSI=-4.130636692047119, kPa=-28.47991371154785; rawP=-4.130636600000002

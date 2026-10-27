@@ -12,8 +12,8 @@ Current Git branch: `codex/persistent-settings-units`, continued from
 `feature/rea-calculation-recovery` at `58527bc` (v0.4 implementation `ceb451c`).
 The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
 The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is `d625933`.
-The v0.9 hydrometer milestone is `3aef9e5`; v0.10 dates/bottling is the latest
-commit (`git log -1`). Original source artifacts are in
+The v0.9 hydrometer milestone is `3aef9e5`; v0.10 dates/bottling is `9d33f9f`.
+The v0.11 carbonation milestone is the latest commit (`git log -1`). Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
 
 ## Working and verified
@@ -198,23 +198,55 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
   bottling changes. Preview closed after verification. No preferences changed.
 - All 174 original hashes match inventory.
 
+## Completed v0.11 milestone
+
+- Restored natural and forced carbonation calculators for all three package
+  columns. Corn sugar/DME use current target CO2, fermentation temperature and
+  packaged gallons; pressure uses target CO2 and the selected conditioning F.
+  Original result dialogs show oz/g/lb/kg or PSI/kPa, with widened read-only
+  result controls. Session pressure editing remains PSI.
+- Recovered callbacks 0042f340/0042fca0 from the existing analysis database with
+  a focused read-only Ghidra export. Binary constants and x87 stores are retained
+  in analysis/priming-assembly.txt, pressure-assembly.txt and carbonation-recovery/.
+  Read analysis/BOTTLING.md for formulas, float stores and deliberate differences.
+- Calculator OK changes only its result in the outer draft at full precision.
+  Nested Cancel preserves pending parent edits. Outer Cancel discards accepted
+  results. Changing inputs or choosing a preset does not silently recalculate.
+- Low/Medium/High set CO2 to 1.8/2.3/2.8; indicators follow the original ranges.
+  Calc enablement follows package/method selection. Other remains manual because
+  the original uses the corn-sugar branch without ingredient-specific adjustment.
+- Finite/range checks reject negative or oversized calculated results without
+  applying changes. Original-runtime and arbitrary x87 last-bit parity remain
+  unverified. Existing manual values and untouched legacy bytes remain preserved.
+- Final Win32 Release build and all five test suites pass. New checks cover
+  independent numeric references, float stores, DME doubling, invalid inputs,
+  all three result destinations, byte isolation and exact reload in oz/g units.
+- Native UI: corn sugar 3.86 oz / 109.29 g and DME 7.71 oz / 218.58 g at 2.3 CO2,
+  68 F and 5 gal; keg pressure 11.07 PSI / 76.35 kPa at 42 F. Nested Cancel,
+  accepted-calculation outer Cancel, presets and Other enablement were checked.
+- `Saved Recipes/UI carbonation edited.brw` differs from Red Ale only in CO2
+  (2 -> float 2.3), keg enabled (1), bottled priming type (DME), bottled priming
+  (7.7101240158081055 oz) and keg pressure (11.074005126953125 PSI). Exact byte
+  comparison confirms no other changes and full result precision.
+- Restart/reopen on 2026-10-27 verified all five saved values; unchanged Bottling
+  OK left the session clean. Preview closed after verification. No preferences
+  changed. All 174 originals match their inventory hashes.
+
 ## Next proposed milestone
 
-Trace and restore the bottling priming and pressure calculators before enabling
-buttons 1110–1115. Start with callback 00430090 (cases 0x456–0x45b), follow the
-modal calculator callbacks and calculation helpers, and verify constants and
-float stores rather than guessing missing x87 operands. Preserve the current
-manual record/draft/date behavior. Carbonation presets 5108–5110 are statically
-mapped to 1.8/2.3/2.8 but remain disabled pending the linked workflow.
-New-session initialization must be traced from 00403280 and related defaults
-before enabling New Session; do not zero-fill unknown state or clone another
-brewer's records. Continue on this branch. Keep original-runtime limits explicit.
+Trace new-session initialization from 00403280 and its related defaults, recipe
+selection and session parent paths before enabling New Session. Do not zero-fill
+unknown state or clone another brewer's records. First map each initialized
+block and recipe-to-session transfer, then implement an atomic new-session draft
+with original-format saves and preservation tests. Water/efficiency and other
+linked session workflows can remain disabled until traced. Continue on this
+branch and keep original-runtime limits explicit.
 
 ## Important gaps
 
 New sessions and linked session workflows, inventory/database editing, most standalone calculators,
 standalone mash designer, printing, remaining settings and units are unfinished.
-Pressure, professional sizes, HWE, EBC, user-defined increments and recipe
+Pressure-unit preferences, professional sizes, HWE, EBC, user-defined increments and recipe
 defaults are not implemented. Legacy metric rounding still needs runtime comparison.
 Original EXE has not yet exposed a working window on this PC: static analysis
 and saved files are the oracle, not proof of complete runtime equivalence.

@@ -1,4 +1,5 @@
 #include "hydrometer.h"
+#include "carbonation.h"
 #include "session.h"
 #include "mash.h"
 #include "preferences.h"
@@ -77,6 +78,49 @@ void hydrometerChecks(){
     }
     for(float bad:{0.f,.849f,2.001f,std::numeric_limits<float>::infinity()})rejects([&]{hydrometerCorrection(bad,60,60);});
 }
+void carbonationChecks(){
+    // Independent 50-digit Decimal evaluation, with float inputs and observed stores.
+    const double priming[][7]={{2.3,68,5,3.8550620079040527,109.29100799560547,.2409413754940033,.10929100960493088},
+        {2.8,75,10,10.843555450439453,307.414794921875,.6777222156524658,.30741479992866516},
+        {1.8,60,1,.4341106712818146,12.307037353515625,.02713191695511341,.012307037599384785}};
+    for(const auto& v:priming){
+        const auto a=naturalCarbonation(static_cast<float>(v[0]),static_cast<float>(v[1]),static_cast<float>(v[2]),false);
+        require(a.ounces==v[3]&&a.grams==v[4]&&a.pounds==v[5]&&a.kilograms==v[6],"Priming reference or float store differs");
+        const auto d=naturalCarbonation(static_cast<float>(v[0]),static_cast<float>(v[1]),static_cast<float>(v[2]),true);
+        require(d.ounces==2*a.ounces&&d.grams==2*a.grams&&d.pounds==2*a.pounds&&d.kilograms==2*a.kilograms,"DME must double each stored sugar result once");
+    }
+    const double pressure[][4]={{2.3,40,10.105709075927734,69.67684173583984},
+        {2.8,68,32.350955963134766,223.05337524414062},{1.8,60,13.026426315307617,89.81460571289062}};
+    for(const auto& v:pressure){auto p=forcedCarbonation(static_cast<float>(v[0]),static_cast<float>(v[1]));
+        require(p.psi==v[2]&&p.kpa==v[3],"Pressure reference, constant or live kPa expression differs");}
+    require(naturalCarbonation(2.3f,68,10,false).ounces==2*naturalCarbonation(2.3f,68,5,false).ounces,"Priming volume scaling differs");
+    require(forcedCarbonation(2.3f,68).psi>forcedCarbonation(2.3f,40).psi,"Pressure temperature dependence differs");
+    for(float bad:{-1.f,11.f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}){
+        rejects([&]{naturalCarbonation(bad,68,5,false);});rejects([&]{forcedCarbonation(bad,40);});
+    }
+    for(float bad:{-1.f,301.f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}){
+        rejects([&]{naturalCarbonation(2.3f,bad,5,false);});rejects([&]{forcedCarbonation(2.3f,bad);});
+    }
+    for(float bad:{0.f,-1.f,10001.f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()})
+        rejects([&]{naturalCarbonation(2.3f,68,bad,false);});
+    rejects([]{naturalCarbonation(0,68,5,false);});rejects([]{forcedCarbonation(0,40);});
+    rejects([]{naturalCarbonation(10,68,10000,true);});
+}
+void carbonationRecordChecks(const Session& s,const Bytes& bytes){
+    for(int col=0;col<3;++col)for(bool natural:{false,true}){
+        auto draft=s.bottling();const size_t offset=(natural?42:78)+4*col;
+        const float value=natural?naturalCarbonation(2.3f,68,5,true).ounces:forcedCarbonation(2.3f,40).psi;
+        put<float>(draft.fields,offset,value);
+        require(s.serialize()==bytes,"Unaccepted calculation changed source session");
+        for(bool metric:{false,true}){
+            const double scale=natural&&metric?28.349523125:1;
+            auto accepted=draft;
+            put<float>(accepted.fields,offset,editedQuantity(displayNumber(value*scale,2),value,scale,2,0,10000));
+            auto copy=s;copy.bottling(accepted);onlyRange(bytes,copy.serialize(),s.prefix.size()+Session::BottlingOffset+offset,4);
+            require(get<float>(Session::parse(copy.serialize()).bottling().fields,offset)==value,"Calculated result lost precision on acceptance/reload");
+        }
+    }
+}
 void dateChecks(){
     for(const char* value:{"0001-01-01","9999-12-31","2000-02-29","2024-02-29"})require(SessionDate::parse(value).str()==value,"Valid date did not roundtrip");
     for(const char* value:{"1900-02-29","2100-02-29","2023-02-29","2024-04-31","0000-01-01","2024-00-01","2024-13-01","2024-01-00","2024-1-01","2024/01/01","2024-01-01x","202x-01-01"})rejects([&]{SessionDate::parse(value);});
@@ -138,7 +182,7 @@ void bottlingChecks(const Session& s,const Bytes& bytes){
     copy=s;put<int32_t>(copy.tail,757+14,std::numeric_limits<int32_t>::max());rejects([&]{copy.suggestedBottlingDate();});
 }
 int main(int argc,char** argv){try{
-    hydrometerChecks();dateChecks();
+    hydrometerChecks();dateChecks();carbonationChecks();
     require(argc==2,"Supply originals directory");fs::path root(argv[1]);int count=0;
     // Independent high-precision evaluations of the recovered cubic/Balling expression,
     // with the three observed float stores. These are not original-runtime measurements.
@@ -159,7 +203,7 @@ int main(int argc,char** argv){try{
         auto bytes=read(file.path());auto s=Session::parse(bytes);auto r=s.recipe();
         require(s.serialize()==bytes,"Session roundtrip changed bytes");
         fermentationChecks(s,bytes);
-        bottlingChecks(s,bytes);
+        bottlingChecks(s,bytes);carbonationRecordChecks(s,bytes);
         for(bool og:{true,false}){
             auto outer=s;auto f=outer.fermentation();
             require(hydrometerCorrection(og?f.originalGravity:f.finalGravity,60,60)==(og?f.originalGravity:f.finalGravity),"Unchanged correction altered legacy SG");

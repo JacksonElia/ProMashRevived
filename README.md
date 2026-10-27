@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.10 session dates and bottling preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.11 bottling calculator preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -103,13 +103,18 @@ conditioning days, natural/forced carbonation, priming type and amount,
 fermentation/conditioning temperatures and manually entered pressure. Volumes
 and temperatures follow Settings; priming weight follows the hop weight unit.
 Pressure is explicitly PSI. OK applies the whole draft; Cancel discards it,
-including nested date changes. Save a copy to retain changes. Carbonation presets,
-priming/pressure calculators and printing remain disabled. See
+including nested date and calculator changes. Save a copy to retain changes.
+Low/Medium/High presets set 1.8/2.3/2.8 CO2 volumes. Calc previews corn-sugar or
+DME priming amounts, or forced-carbonation pressure, from the current inputs;
+OK applies only that result at full precision. Changing inputs does not silently
+recalculate existing amounts. Other priming ingredients require manual amounts.
+Calculator results show ounces/grams/pounds/kilograms or PSI/kPa; the session
+pressure field remains PSI. Printing remains disabled. See
 `analysis/BOTTLING.md` for mappings, preservation rules and deliberate differences.
 
 Recipe ingredients remain read-only in sessions. Estimated gravity and IBU display
 the saved values; color uses the current color formula. Actual efficiency remains
-unfinished and shows a dash. New Session, bottling calculators, water,
+unfinished and shows a dash. New Session, water,
 inventory and printing remain disabled. Fermentation edits do not change brewing
 or bottling dates. See `analysis/SESSION_FORMAT.md` and `analysis/FERMENTATION.md`
 for the recovered layout, evidence, validation and preservation rules.
@@ -181,3 +186,10 @@ Verified on this computer:
 REA 6.5.0 is installed and has successfully analyzed the original Tinseth function. Its evidence and local launcher are documented in `analysis/REA_SETUP.md`. REA is a development tool; the rebuilt application does not depend on it.
 
 The next work is to establish a running original reference, extend brewing sessions and restore the remaining settings, and continue the remaining calculators and database workflows.
+
+
+The v0.11 carbonation milestone adds recovered corn-sugar/DME and forced-pressure
+formulas with numeric reference tests and exact result preservation. Native UI
+checks covered nested/outer Cancel, DME selection, pressure acceptance and restart
+loading. `Saved Recipes/UI carbonation edited.brw` contains only the five test
+changes documented in `HANDOFF.md`; all 174 original artifacts still hash-match.
