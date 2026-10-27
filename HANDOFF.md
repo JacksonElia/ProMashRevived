@@ -13,8 +13,39 @@ Current Git branch: `codex/persistent-settings-units`, continued from
 The v0.5 settings milestone is `f5e7667`; v0.6 mash integration is `89c22d2`.
 The v0.7 existing-session milestone is `ada42eb`; v0.8 fermentation is `d625933`.
 The v0.9 hydrometer milestone is `3aef9e5`; v0.10 dates/bottling is `9d33f9f`.
-The v0.11 carbonation milestone is the latest commit (`git log -1`). Original source artifacts are in
+The v0.11 carbonation milestone is `a4cfd6e`; subsequent commits update documentation. Original source artifacts are in
 `Promash/`; do not modify them. Do not push or publish without authorization.
+
+## Required documentation and continuation workflow
+
+User instruction (2026-10-27): with every meaningful change, update at least one
+project Markdown file to record what was implemented, what was actually tested
+and confirmed working, and what still needs work. Update this handoff at every
+milestone and before handing work to a new chat. Keep README.md current when
+features, limitations or build/run instructions change; keep detailed evidence
+and design decisions in the relevant analysis/*.md file.
+
+- Read this handoff and relevant project documentation before making changes.
+  Inspect Git status and recent commits so existing work is not lost or repeated.
+- Record test/build outcomes and relevant UI checks, including cancellation,
+  save/reload, precision and original-file preservation where applicable.
+  Distinguish verified behavior, static evidence, assumptions and untested paths.
+  Never mark an unavailable or skipped check as passed.
+- Keep remaining gaps and the next concrete steps explicit. If interrupted,
+  record unfinished changes, blockers and the exact place to resume.
+- Continue autonomously through routine decisions. Build and run appropriate
+  regression tests, update documentation, and commit completed milestones locally.
+  Ask only when essential information or authorization is missing.
+- Use the existing user Git identity for author and committer; do not add AI
+  co-author attribution. Do not change signing configuration or identity.
+- Work in this checkout on the current feature branch unless isolation is needed.
+  Do not run another editing chat against the same checkout concurrently.
+
+Current checkpoint: v0.11 implementation is complete, built and tested as recorded
+below. Restart/reopen verification finished on 2026-10-27; the preview is closed.
+There is no unfinished implementation from that milestone. New-session creation
+is the next milestone; the broader unfinished areas remain listed under Important
+gaps. Preserve all original files and existing verified behavior while extending it.
 
 ## Working and verified
 
