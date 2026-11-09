@@ -1,3 +1,26 @@
+INT_PTR CALLBACK WaterSettingsProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
+    auto* p=reinterpret_cast<Preferences*>(GetWindowLongPtrA(w,DWLP_USER));
+    try {
+        auto label=[&]{set(w,20124,SendDlgItemMessageA(w,20123,CB_GETCURSEL,0,0)==1?"Default evaporation (US gal / hour)":"Default evaporation (% / hour)");};
+        if(msg==WM_INITDIALOG){p=reinterpret_cast<Preferences*>(lp);SetWindowLongPtrA(w,DWLP_USER,lp);
+            number(w,20121,p->water.grainAbsorption,6);number(w,20122,p->water.coolingShrinkage*100,4);
+            SendDlgItemMessageA(w,20123,CB_ADDSTRING,0,reinterpret_cast<LPARAM>("Percent per hour"));
+            SendDlgItemMessageA(w,20123,CB_ADDSTRING,0,reinterpret_cast<LPARAM>("US gallons per hour"));
+            SendDlgItemMessageA(w,20123,CB_SETCURSEL,p->water.evaporationByVolume?1:0,0);
+            number(w,20125,p->waterDefaults.inputs[4],4);label();center(w,GetParent(w));return TRUE;}
+        if(msg==WM_CLOSE||(msg==WM_COMMAND&&LOWORD(wp)==IDCANCEL)){EndDialog(w,IDCANCEL);return TRUE;}
+        if(msg!=WM_COMMAND||!p)return FALSE;
+        if(LOWORD(wp)==20123&&HIWORD(wp)==CBN_SELCHANGE){label();return TRUE;}
+        if(LOWORD(wp)==IDOK){auto next=*p;
+            next.water.grainAbsorption=editedQuantity(field(w,20121),p->water.grainAbsorption,1,6,.000001,100);
+            next.water.coolingShrinkage=editedQuantity(field(w,20122),p->water.coolingShrinkage,100,4,0,.999999);
+            const auto method=SendDlgItemMessageA(w,20123,CB_GETCURSEL,0,0);
+            if(method<0||method>1)throw std::runtime_error("Choose an evaporation method.");
+            next.water.evaporationByVolume=method==1;
+            next.waterDefaults.inputs[4]=editedQuantity(field(w,20125),p->waterDefaults.inputs[4],1,4,0,5000);
+            next.validate();*p=next;EndDialog(w,IDOK);return TRUE;}
+    }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
+}
 // Deliberately limited to settings already supported by the calculation core.
 INT_PTR CALLBACK PreferencesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     auto* p=reinterpret_cast<Preferences*>(GetWindowLongPtrA(w,DWLP_USER));
@@ -22,6 +45,10 @@ INT_PTR CALLBACK PreferencesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
             center(w,GetParent(w));return TRUE;
         }
         if(msg==WM_CLOSE || (msg==WM_COMMAND&&LOWORD(wp)==IDCANCEL)){EndDialog(w,IDCANCEL);return TRUE;}
+        if(msg==WM_COMMAND&&LOWORD(wp)==20116&&p){auto next=*p;
+            const auto result=DialogBoxParamA(instance,MAKEINTRESOURCEA(20033),w,WaterSettingsProc,reinterpret_cast<LPARAM>(&next));
+            if(result==-1)throw std::runtime_error("Could not open water settings.");
+            if(result==IDOK)*p=next;return TRUE;}
         if(msg==WM_COMMAND&&LOWORD(wp)==IDOK&&p) {
             auto next=*p;auto& c=next.calculations;
             auto choice=[&](int id){return static_cast<int>(SendDlgItemMessageA(w,id,CB_GETCURSEL,0,0));};

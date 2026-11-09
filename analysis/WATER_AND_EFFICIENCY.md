@@ -98,10 +98,10 @@ Cancel discards accepted corrections too. Finite recorded SG above 2 is retained
 and Hydro reports its supported2.000 limit. A missing reading may start Hydro at
 1.000, applied only on explicit acceptance. Plato remains read-only.
 
-Post-boil targets and points comparisons display; the two pre-boil target columns
-remain dash pending complete target recovery. Save As Default, water settings,
-water profiles, session recipe/mash editing, inventory and printing remain
-unfinished. No preference schema changes or original configuration writes.
+At the v0.13 checkpoint, pre-boil targets and water defaults/settings were pending.
+They are restored in v0.14; see PREBOIL_TARGETS.md and WATER_DEFAULTS.md for evidence,
+schema 4 persistence and current checks. Water profiles, session recipe/mash editing,
+inventory and printing remain unfinished. Original configuration stays read-only.
 
 ## Verified and pending
 

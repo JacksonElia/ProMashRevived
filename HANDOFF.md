@@ -1,4 +1,161 @@
-# ProMash Revived handoff — v0.13
+# ProMash Revived handoff — v0.14 complete
+
+## Start here — verified state as of 2026-11-09
+
+This file is the durable handoff for a new ChatGPT account. Read this section
+before the historical milestone notes below. The user wants a faithful, editable
+replacement for their father's ProMash, starting with Windows. Preserve every
+file in Promash/ and all verified behavior. Do not invent unknown legacy state,
+and never use a supplied brewer's session as a new-session template.
+
+- Workspace: C:\Users\jackg\Desktop\PromashRevived.
+- Branch: codex/persistent-settings-units. The v0.13 starting commit is d86527f.
+  The v0.14 commit is the newest local commit once this checkpoint is committed;
+  inspect git log -1 rather than relying on a copied hash.
+- Version 0.14.0 is implemented: original recipe-based new-session creation
+  (v0.12), session water and measured efficiency (v0.13), then pre-boil targets
+  and persistent water settings/defaults (v0.14). Do not redo those milestones.
+- Local Win32 Release build and all nine CTest suites passed after the final
+  source and Help changes. Native UI, restart and save/reload checks described
+  below passed. The original EXE has no working window on this PC, so no
+  original-runtime parity is claimed.
+- All 174 original files under Promash/ match analysis/inventory.json by
+  independent SHA-256 and size check; there are no extra files there.
+- The per-user preferences file was restored after tests through the app UI.
+  It is schema 4, with original Rager/Morey choices, US units, Fahrenheit,
+  thermal mass 0, hydrometer 60 F, absorption 0.12 US gal/lb, cooling 4%,
+  percent evaporation at 15%/hour, and all nine default water fields matching
+  the supplied WATER_USAGE.DAT. In particular, sparge deadspace is 1.25 gal
+  (field 1) and kettle top-up is 1.00 gal (field 7). A fresh session displayed
+  both values. Do not leave future test preferences changed.
+- No active delegated edits need collecting. The app preview was closed after
+  verification. Ignored Saved Recipes/ contains test copies, never reference
+  defaults. No push or publication was done.
+
+## What the latest milestone does
+
+- Efficiency now shows two independent pre-boil target columns (raw and
+  Water Needed), each with volume, SG and Plato. Calculations follow recovered
+  recipe/water paths, the supplied wort/batch mode and original float-store
+  boundaries. They do not fill in missing measured efficiency readings.
+- Settings > Water settings saves absorption, cooling shrinkage, evaporation
+  method and default rate in the user profile. Nested acceptance is staged by
+  parent Settings: parent Cancel discards it. Existing sessions retain their
+  saved evaporation rate while calculations use the chosen method.
+- Water Needed > Save As Default immediately persists nine editable fields
+  for future sessions even if the current Water Needed dialog is cancelled.
+  Recipe grain, mash water, ratio and boil time remain recipe-derived. Extract
+  sessions retain disabled mash-input defaults. Original PROMSYS.DAT and
+  WATER_USAGE.DAT are read-only.
+- Preferences schema 4 strictly loads v1–3, inheriting supplied water values
+  without rewriting older files. The app and resource metadata are 0.14.0.
+
+Source map: src/efficiency.h and .cpp, src/efficiency_ui.inc,
+src/water_usage.h and .cpp, src/water_usage_ui.inc, src/preferences.h and .cpp,
+src/preferences_ui.inc, src/session_ui.inc, src/windows_main.cpp and src/app.rc.
+Regression: tests/efficiency_tests.cpp, tests/water_defaults_tests.cpp and
+tests/preferences_tests.cpp; CMakeLists.txt registers the ninth suite. Evidence:
+analysis/PREBOIL_TARGETS.md, analysis/preboil-targets-assembly.txt,
+analysis/WATER_DEFAULTS.md, analysis/WATER_AND_EFFICIENCY.md,
+analysis/NEW_SESSIONS.md and analysis/SESSION_FORMAT.md.
+
+## Checks actually performed
+
+1. Full build: .\build.ps1 built Win32 Release. All nine CTest suites passed
+   with zero failures. A first water-default test had a text-mode CRLF fixture
+   error; it was corrected to binary writing and the full subsequent run passed.
+2. Regression includes v1–3 preference migration, schema-4 round-trip and
+   validation, new-session default application, original-byte preservation,
+   all four original sessions, both evaporation methods, wort/batch modes,
+   independent target availability and invalid/overflow boundaries.
+3. Native Settings: nested Water OK then parent Cancel left the prior schema-3
+   file untouched and reopened absorption at 0.12. Explicit parent OK saved
+   0.13. A fresh BelgianWhite recipe-created session showed 1.14 gal absorbed
+   for 8.75 lb. All test settings were later restored as listed above.
+4. Native Save As Default: a fresh session had top-up 1.00. Saving top-up 1.25
+   as default, then cancelling Water Needed, left that session at 1.00 and
+   stored the separate future default 1.25. After restart, a new session used
+   1.25. Saved copies were 59,817 bytes each and differed at only byte 37833,
+   inside water field 7 (top-up), with no transferred brewer identity.
+5. Native pre-boil UI: in percent mode with the test top-up 1.25, raw was
+   5.88 gal / SG 1.042 and Water Needed 7.86 gal / SG 1.031. After restoring
+   supplied top-up 1.00, a fresh session showed Water Needed 7.70 gal /
+   SG 1.032, with raw unchanged and measured volume/SG still zero.
+6. Native metric/absolute mode: 1.5 US gal/hour displayed as 5.68 L/hour.
+   Raw target was 24.61 L / SG 1.038, Water Needed 29.15 L / SG 1.032,
+   post-boil 18.93 L / SG 1.049. Water Needed showed 29.15 L into kettle
+   and 23.47 L after boil. Saved and reopened the session copy; accepting
+   Water Needed and Efficiency unchanged kept it clean and SHA-256 identical.
+7. The supplied WATER_USAGE.DAT fields were checked directly against restored
+   preferences. All 174 original-file inventory hashes and sizes matched.
+   git diff --check reported no whitespace errors (Git printed only line-ending
+   conversion warnings). No supplied artifact was edited.
+
+Saved UI evidence in ignored Saved Recipes/:
+
+- UI water defaults cancelled.brw: 59,817 bytes, top-up 1.00, absorption
+  1.1374999284744263, SHA-256
+  2f203f49a79f5cf1d65f660eec1bf7b20a8ee1eafc37b52fcfca92a626715944.
+- UI water defaults new.brw: 59,817 bytes, top-up 1.25, SHA-256
+  def5c30ecccee61e42d9eb973279fd1708cf9ee4a6fc47ea362e595b6b3f678b.
+- UI water absolute metric.brw: 59,817 bytes, absolute-rate 1.5, SHA-256
+  115105947b9131098b0886cdc88e9a8ed1f813ab8680aad38afc3eeed34e781e.
+These copies came from BelgianWhite.rec, not another brewer's .brw file. The
+absolute-mode copy retained the same hash after closing and reopening. Native
+UI coverage is limited to that recipe and those two modes; broader combinations
+have numeric tests. An unchanged existing supplied session through the final
+v0.14 UI was not separately checked, although all four have byte-preservation
+regression and the preceding v0.13 native session no-op check passed.
+
+## Exact continuation instructions for the new account
+
+1. Confirm the workspace exists on that account/machine. Read this HANDOFF.md,
+   README.md and relevant analysis documents before any edit. Inspect git
+   status --short --branch and git log -5 --oneline. If this v0.14 commit is
+   present and status is clean, start the next milestone. If it is absent, keep
+   the existing changes, run the final checks, update this file and commit them.
+2. Build with .\build.ps1 from repository root. The expected supported run is
+   build/Release/ProMashRevived.exe beside its art/ and data/ directories.
+   Run the nine CTest suites and inspect failures before new implementation.
+   Use ignored Saved Recipes/ for UI copies; do not write into Promash/.
+3. Next coherent milestone: trace session recipe details editing and recipe
+   replacement transaction/rollback in the original before enabling those
+   controls. Start from reconstructed/ callbacks and analysis/NEW_SESSIONS.md,
+   SESSION_FORMAT.md, RECIPE_FORMAT.md and MASH_FORMAT.md. Locate the exact
+   original initialization, transfer and rollback paths. Preserve untouched
+   session tail bytes and historical saved results. Do not infer missing state
+   from a different brewer's record. Follow with session water-profile
+   workflows once their behavior is recovered.
+4. For each meaningful code change, update a project Markdown file with what
+   changed, what was actually tested, and what remains unfinished. Update
+   HANDOFF.md at each milestone and before stopping, including exact partial
+   work, test results and next steps. Distinguish verified behavior from
+   assumptions and untested paths.
+5. Build, run appropriate regression tests, verify UI and save/reload for the
+   affected feature, compare relevant original bytes and all 174 source hashes,
+   then commit a complete milestone locally on the requested branch. Use the
+   user's existing Git identity without AI co-author attribution. Never push,
+   publish or alter original Promash/ files.
+6. Original-runtime equivalence is unverified. Remaining major product areas:
+   session recipe editing/replacement, water profiles, standalone mash designer,
+   inventory, database editing, remaining settings/calculators, printing/help,
+   Mac port and eventual UI modernization. Disabled controls represent gaps.
+   Do not claim any of these complete without implementation and verification.
+
+Suggested new-chat prompt:
+
+> Continue ProMash Revived in C:\Users\jackg\Desktop\PromashRevived on
+> codex/persistent-settings-units. Read HANDOFF.md first, then README.md and
+> relevant analysis. Inspect Git status and recent commits. Preserve all
+> original Promash/ files and verified behavior. Start from the latest committed
+> milestone; trace session recipe editing/replacement in the original before
+> implementing it. Do not invent unknown legacy state or copy another brewer's
+> records as defaults. With every meaningful change update project Markdown
+> with actual tests and unfinished work. Update HANDOFF.md before stopping so
+> another chat can continue. Build, run regressions, verify UI and save/reload,
+> and commit completed milestones locally using my Git identity with no AI
+> co-author. Do not push or publish. Continue autonomously through routine
+> decisions; ask only when essential information or authorization is missing.
 
 ## Objective and checkpoint
 
@@ -42,7 +199,7 @@ and design decisions in the relevant analysis/*.md file.
 - Work in this checkout on the current feature branch unless isolation is needed.
   Do not run another editing chat against the same checkout concurrently.
 
-Current checkpoint: v0.13 session water/efficiency milestone is complete. Final
+Historical v0.13 checkpoint: session water/efficiency milestone is complete. Final
 Win32 Release build and all eight suites passed. Native edits/cancellation,
 unchanged/edited byte checks and final-build restart/reopen passed on 2026-10-27.
 Preview is closed; no unfinished implementation remains from this milestone.
@@ -340,7 +497,7 @@ settings UI: `src/preferences_ui.inc`; tests: `tests/preferences_tests.cpp`.
   Portable tests cover units/branches/bounds. Original-runtime parity remains
   unverified. Use this checkout/branch and commit locally; do not push or publish.
 
-## Next proposed milestone
+## Next proposed milestone at the v0.13 checkpoint (now in progress above)
 
 Complete pre-boil target projections in Efficiency and persistent water defaults /
 absorption, cooling and evaporation settings. Trace0042ca10 target branches and

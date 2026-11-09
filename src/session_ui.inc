@@ -100,7 +100,7 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(msg!=WM_COMMAND)return FALSE;
         switch(LOWORD(wp)){
         case 8004:saveSession(w,*d);return TRUE;
-        case 9215:{commitSessionNames(w,*d);EfficiencyDialog draft{d->session,waterParameters.coolingShrinkage,d->session.efficiencyMeasurement().gravity};
+        case 9215:{commitSessionNames(w,*d);EfficiencyDialog draft{d->session,waterParameters.coolingShrinkage,d->session.efficiencyMeasurement().gravity,false,suppliedWortEqualsBatch,waterParameters};
             auto result=DialogBoxParamA(instance,"BATCHEFFDIALOG",w,EfficiencyProc,reinterpret_cast<LPARAM>(&draft));
             if(result==-1)throw std::runtime_error("Could not open session efficiency.");
             if(result==IDOK&&draft.session.tail!=d->session.tail){d->session=std::move(draft.session);d->dirty=true;fillSession(w,*d);}return TRUE;}
@@ -124,7 +124,7 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             if(result==IDOK&&draft.tail!=d->session.tail){d->session=std::move(draft);d->dirty=true;sessionTitle(w,*d);}return TRUE;}
         case 9200:sessionDetails(w,d->session);return TRUE;
         case 9206:showMashGraph(w,Mash::fromRecipe(d->session.recipe()));return TRUE;
-        case 415:MessageBoxA(w,"Use New Session on the main window to choose a saved recipe, or Load Session to open an existing ProMash 1.5 brewing session. Then edit brewer/assistant names, Fermentation specifics, brewing dates, Bottling records and Notes, then Save a copy. Recipe Details and Mash Graph are read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency uses its separately recorded volume, SG and measurement location, with equipment-loss compensation in fermenter mode. Estimated color uses your current color formula.\n\nBottling quantities are entered manually; use its date editor to calculate a date from brewing date and fermentation days. Dates never change automatically. New sessions start with blank names and notes, today's date, recalculated OG, saved IBU, starting FG 1.012 and original bottling defaults. These initial gravities are not measurements. Water Needed stages sparge, top-up, evaporation and losses with calculated volume previews. Efficiency records its own measurements; neither changes Fermentation OG. Recipe edits, pre-boil efficiency targets, water defaults/settings, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
+        case 415:MessageBoxA(w,"Use New Session on the main window to choose a saved recipe, or Load Session to open an existing ProMash 1.5 brewing session. Then edit brewer/assistant names, Fermentation specifics, brewing dates, Bottling records and Notes, then Save a copy. Recipe Details and Mash Graph are read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency uses its separately recorded volume, SG and measurement location, with equipment-loss compensation in fermenter mode. Estimated color uses your current color formula.\n\nBottling quantities are entered manually; use its date editor to calculate a date from brewing date and fermentation days. Dates never change automatically. New sessions start with blank names and notes, today's date, recalculated OG, saved IBU, starting FG 1.012 and original bottling defaults. These initial gravities are not measurements. Water Needed stages sparge, top-up, evaporation and losses with calculated volume previews. Efficiency records its own measurements; neither changes Fermentation OG. Pre-boil target columns use recipe and water inputs. Water settings persist through Settings; Save As Default immediately saves editable water inputs for future sessions. Session recipe edits, water profiles, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
 }
@@ -133,11 +133,9 @@ void openSession(HWND w,bool create=false){
     SessionDocument d;
     if(create){
         const auto source=Recipe::parse(read(path));
-        const auto system=read(appDir/L"data/PROMSYS.DAT");
-        if(system.size()!=1580)throw std::runtime_error("Unsupported new-session system defaults.");
-        auto absorption=get<float>(system,0x5a4);if(absorption<=0)absorption=.2f; // 004881a0 fallback
+        const auto seed=preferences.waterDefaults.apply({read(appDir/L"data/WATER_USAGE.DAT")});
         SYSTEMTIME today{};GetLocalTime(&today);
-        d.session=Session::create(source,{today.wYear,today.wMonth,today.wDay},read(appDir/L"data/WATER_USAGE.DAT"),absorption);
+        d.session=Session::create(source,{today.wYear,today.wMonth,today.wDay},seed.fields,waterParameters.grainAbsorption);
         d.dirty=true;
     }else{d.session=Session::parse(read(path));d.path=path;}
     if(DialogBoxParamA(instance,"BATCH1DIALOG",w,SessionProc,reinterpret_cast<LPARAM>(&d))==-1)

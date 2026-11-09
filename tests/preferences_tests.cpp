@@ -30,14 +30,16 @@ int main(int argc,char** argv){try{
         p.calculations.tinsethVolumeFactor=1.2345678f;p.calculations.firstWortPercent=-17;p.calculations.formAdjustment=false;
         require(sameCalculations(p.calculations,Preferences::parse(p.serialize()).calculations),"Calculation floats changed during persistence");}
     rejects([&]{Preferences::parse(serialized+"ibu=0\n");});rejects([&]{Preferences::parse(serialized+"extra=0\n");});
-    for(auto change:{std::pair<const char*,const char*>{"version=3","version=4"},{"ibu=0","ibu=3"},{"color=0","color=-1"},
+    for(auto change:{std::pair<const char*,const char*>{"version=4","version=5"},{"ibu=0","ibu=3"},{"color=0","color=-1"},
         {"metric_grain=1","metric_grain=2"},{"celsius=1","celsius=0.5"},{"utilization=1","utilization=0"},
         {"utilization=1","utilization=nan"},{"utilization=1","utilization=inf"},{"utilization=1","utilization=2junk"},
         {"first_wort_percent=5","first_wort_percent=101"},{"mash_thermal_mass=0","mash_thermal_mass=-1"},
         {"mash_thermal_mass=0","mash_thermal_mass=nan"},{"mash_thermal_mass=0","mash_thermal_mass=100001"},
         {"hydrometer_calibration_f=60","hydrometer_calibration_f=31"},
         {"hydrometer_calibration_f=60","hydrometer_calibration_f=213"},
-        {"hydrometer_calibration_f=60","hydrometer_calibration_f=nan"}}){
+        {"hydrometer_calibration_f=60","hydrometer_calibration_f=nan"},
+        {"water_absorption=","water_absorption=-"},{"water_cooling=","water_cooling=1"},
+        {"water_evaporation_absolute=0","water_evaporation_absolute=2"},{"water_default_0=7","water_default_0=5001"}}){
         auto invalid=serialized;auto pos=invalid.find(change.first);require(pos!=std::string::npos,"Bad test fixture");invalid.replace(pos,std::strlen(change.first),change.second);
         rejects([&]{Preferences::parse(invalid);});
     }
@@ -46,12 +48,13 @@ int main(int argc,char** argv){try{
     require(Preferences::parse(p.serialize()).serialize()==p.serialize(),"Thermal default lost precision");
     p.hydrometerCalibrationF=68.123456f;
     require(Preferences::parse(p.serialize()).hydrometerCalibrationF==p.hydrometerCalibrationF,"Calibration precision lost");
-    auto v2=serialized;v2.replace(0,9,"version=2");v2.erase(v2.find("hydrometer_calibration_f="));
+    auto v3=serialized;v3.replace(0,9,"version=3");v3.erase(v3.find("water_absorption="));
+    auto v2=v3;v2.replace(0,9,"version=2");v2.erase(v2.find("hydrometer_calibration_f="));
     require(Preferences::parse(v2,0,68).hydrometerCalibrationF==68,"v2 calibration migration failed");
     require(Preferences::suppliedHydrometerCalibration(root/"PROMSYS.DAT")==60,"Supplied calibration differs");
     for(float bad:{31.f,213.f,std::numeric_limits<float>::infinity()}){p.hydrometerCalibrationF=bad;rejects([&]{p.validate();});}
     p.hydrometerCalibrationF=60;
-    auto legacy=serialized;legacy.replace(0,9,"version=1");legacy.erase(legacy.find("mash_thermal_mass="));
+    auto legacy=v3;legacy.replace(0,9,"version=1");legacy.erase(legacy.find("mash_thermal_mass="));
     auto migrated=Preferences::parse(legacy,.27f);
     require(migrated.mashThermalMass==.27f&&sameCalculations(migrated.calculations,defaults)&&migrated.units.celsius&&migrated.units.metricGrain,"v1 migration lost choices or default");
     auto missingCalibration=serialized;missingCalibration.erase(missingCalibration.find("hydrometer_calibration_f="));

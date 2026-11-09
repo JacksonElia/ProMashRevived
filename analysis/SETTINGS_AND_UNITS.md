@@ -130,3 +130,13 @@ recalculation or alter stored session measurements. Fractional F is retained.
 See HYDROMETER.md for the recovered source and explicit compatibility limits.
 Tests cover missing/invalid calibration, exact float persistence and file reload,
 v2 migration without rewrite, and unchanged existing calculation/unit choices.
+
+## v0.14 water settings and defaults
+
+Schema 4 adds absorption, cooling shrinkage, evaporation method and nine editable
+water defaults. Versions 1–3 inherit the supplied water configuration without
+rewriting the file. Water-only changes do not trigger recipe recalculation.
+Nested Water settings is part of the parent Settings transaction; parent Cancel
+discards it. Save As Default within a session saves immediately and independently
+of that session draft. See WATER_DEFAULTS.md and HANDOFF.md for field isolation,
+full-precision migration/restart tests, UI verification and remaining limitations.

@@ -1,5 +1,6 @@
 #pragma once
 #include "recipe.h"
+#include <array>
 #include <optional>
 
 namespace promash {
@@ -12,6 +13,15 @@ struct WaterParameters {
 struct WaterUsageRecord {
     static constexpr size_t Size=60;
     Bytes fields;
+};
+struct WaterDefaults {
+    static constexpr std::array<size_t,9> Indices={0,1,7,8,10,11,12,13,14};
+    // Supplied WATER_USAGE.DAT's editable inputs, not a saved brewer's session.
+    std::array<float,9> inputs={7,1.25f,1,.5f,15,1,0,.25f,0};
+    void validate() const;
+    static WaterDefaults fromRecord(const WaterUsageRecord&);
+    WaterDefaults updated(const WaterUsageRecord&,bool extract=false) const;
+    WaterUsageRecord apply(const WaterUsageRecord&) const;
 };
 struct WaterTotals {
     WaterUsageRecord record;

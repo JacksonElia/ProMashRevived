@@ -1,4 +1,5 @@
-struct EfficiencyDialog {Session session;float shrinkage;float gravityReference;bool filling=false;};
+struct EfficiencyDialog {Session session;float shrinkage;float gravityReference;bool filling=false;
+    bool wortEqualsBatch=true;WaterParameters water;};
 EfficiencyMeasurement readEfficiencyDraft(HWND w,const EfficiencyDialog& d){
     auto reading=d.session.efficiencyMeasurement();
     reading.volumeGallons=editedQuantity(field(w,1521),reading.volumeGallons,units.volumeScale(),2,0.000001,100000);
@@ -31,9 +32,16 @@ INT_PTR CALLBACK EfficiencyProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             CheckDlgButton(w,1200,d->session.tail[Session::EfficiencyLocation]==1?BST_CHECKED:BST_UNCHECKED);
             number(w,1517,recipe.batch()*units.volumeScale(),2);number(w,1519,1+get<float>(recipe.header,105)*.001,3);
             const double sg=1+get<float>(recipe.header,105)*.001;number(w,1520,259-259/sg,2);number(w,1529,recipe.efficiency()*100,2);
-            for(int id:{1518,1534,1535,1550,1551,1552})set(w,id,"-");
+            const auto targets=efficiencyTargets(recipe,d->session.waterUsage(),d->water,d->wortEqualsBatch);
+            auto target=[&](int volume,int gravity,int plato,const std::optional<EfficiencyTarget>& value){
+                if(value){const double sg=value->gravity();number(w,volume,value->volumeGallons*units.volumeScale(),2);
+                    number(w,gravity,sg,3);number(w,plato,259-259/sg,2);
+                }else for(int id:{volume,gravity,plato})set(w,id,"-");
+            };
+            target(1518,1534,1535,targets.rawPreBoil);target(1550,1551,1552,targets.waterNeededPreBoil);
             readonly(w,{1517,1519,1520,1524,1529,1398,1399,1400,1401,1402,1403,1404,1405,1538,1539,1518,1534,1535,1550,1551,1552});
             disable(w,{414,1526});set(w,1528,std::string("Target volume (")+units.volumeLabel()+")");
+            for(int id:{1536,1553})set(w,id,std::string("Target volume (")+units.volumeLabel()+")");
             set(w,1531,std::string("Recorded volume (")+units.volumeLabel()+")");
             set(w,1542,"Enter measured volume and SG. Fermenter mode adds equipment losses with cooling correction. These readings are separate from Fermentation OG.");
             d->filling=false;previewEfficiency(w,*d);center(w,GetParent(w));return TRUE;
@@ -56,7 +64,7 @@ INT_PTR CALLBACK EfficiencyProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             if(result==-1)throw std::runtime_error("Could not open the efficiency hydrometer calculator.");
             if(result==IDOK){d->gravityReference=hydro.result;number(w,1523,hydro.result,3);previewEfficiency(w,*d);}return TRUE;
         }
-        if(id==415){MessageBoxA(w,"Enter recorded volume, SG and measurement location. Results use the recovered mash-potential formula. Fermenter mode adds recorded equipment losses after cooling. OK stages these three fields; Cancel discards all edits, including accepted hydrometer corrections. Save the session to keep them. Fermentation OG is independent.\n\nMissing or unsupported inputs show a dash. Opening does not invent measurements. Plato is read-only. Pre-boil targets, printing and extract-only mash efficiency remain unfinished.","Session efficiency",MB_OK);return TRUE;}
+        if(id==415){MessageBoxA(w,"Enter recorded volume, SG and measurement location. Results use the recovered mash-potential formula. Fermenter mode adds recorded equipment losses after cooling. OK stages these three fields; Cancel discards all edits, including accepted hydrometer corrections. Save the session to keep them. Fermentation OG is independent.\n\nPre-boil targets use the recipe and Water Needed inputs with the current evaporation and absorption settings. The supplied wort/batch-size system mode determines their gravity basis. They do not change with measured efficiency. Missing or unsupported inputs show a dash. Opening does not invent measurements. Plato is read-only. Printing and extract-only mash efficiency remain unfinished.","Session efficiency",MB_OK);return TRUE;}
         if(id==10060){auto next=d->session;next.efficiencyMeasurement(readEfficiencyDraft(w,*d));d->session=std::move(next);EndDialog(w,IDOK);return TRUE;}
         if(!d->filling&&((HIWORD(wp)==EN_CHANGE&&(id==1521||id==1523))||id==1199||id==1200)){previewEfficiency(w,*d);return TRUE;}
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;

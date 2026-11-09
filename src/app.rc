@@ -1,7 +1,7 @@
 #include <windows.h>
 1 VERSIONINFO
-FILEVERSION 0,13,0,0
-PRODUCTVERSION 0,13,0,0
+FILEVERSION 0,14,0,0
+PRODUCTVERSION 0,14,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -11,7 +11,7 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "ProMash Revived - editable reconstruction milestone"
       VALUE "ProductName", "ProMash Revived"
-      VALUE "ProductVersion", "0.13.0"
+      VALUE "ProductVersion", "0.14.0"
     END
   END
   BLOCK "VarFileInfo"
@@ -40,6 +40,25 @@ FONT 8, "MS Shell Dlg"
 BEGIN
   EDITTEXT 20201, 8, 8, 344, 244, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
   DEFPUSHBUTTON "Close", IDOK, 292, 262, 60, 16
+END
+
+20033 DIALOGEX 0, 0, 340, 182
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Water settings"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT "Grain absorption (US gal / lb)", -1, 10, 12, 220, 10
+  EDITTEXT 20121, 240, 10, 90, 14, ES_AUTOHSCROLL
+  LTEXT "Cooling shrinkage (%)", -1, 10, 34, 220, 10
+  EDITTEXT 20122, 240, 32, 90, 14, ES_AUTOHSCROLL
+  LTEXT "Evaporation method", -1, 10, 56, 150, 10
+  COMBOBOX 20123, 180, 54, 150, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+  LTEXT "Default evaporation (% / hour)", 20124, 10, 78, 220, 10
+  EDITTEXT 20125, 240, 76, 90, 14, ES_AUTOHSCROLL
+  LTEXT "Changing method retains the numeric rate. Set the default rate for the selected method; existing sessions keep their saved rate.", -1, 10, 100, 320, 24
+  LTEXT "Settings OK saves these values. Settings Cancel discards them.", -1, 10, 132, 320, 12
+  DEFPUSHBUTTON "OK", IDOK, 220, 160, 50, 16
+  PUSHBUTTON "Cancel", IDCANCEL, 280, 160, 50, 16
 END
 
 20020 DIALOGEX 0, 0, 340, 344
@@ -75,6 +94,7 @@ BEGIN
   LTEXT "Hydrometer calibration (F, 32-212)", -1, 10, 273, 225, 10
   EDITTEXT 20115, 240, 271, 90, 14, ES_AUTOHSCROLL
   LTEXT "Celsius edits round to whole Fahrenheit degrees in the original file format.\nChanging calculations recalculates the open recipe. Units alone preserve it.", -1, 10, 295, 320, 24
+  PUSHBUTTON "Water settings...", 20116, 10, 322, 100, 16
   DEFPUSHBUTTON "OK", IDOK, 220, 322, 50, 16
   PUSHBUTTON "Cancel", IDCANCEL, 280, 322, 50, 16
 END

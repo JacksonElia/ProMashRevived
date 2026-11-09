@@ -37,7 +37,7 @@ INT_PTR CALLBACK WaterProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             number(w,2018,extract?0:get<float>(record.fields,20)*units.ratioScale(),2);
             number(w,2042,extract?0:get<float>(record.fields,16)*units.volumeScale(),2);
             number(w,2026,get<float>(record.fields,36),2);
-            readonly(w,{2017,2018,2042,2026,1067,2019,2022,2044,2025,2039,2041,2040});disable(w,{414,3});
+            readonly(w,{2017,2018,2042,2026,1067,2019,2022,2044,2025,2039,2041,2040});disable(w,{414});
             // The recovered 2029 scrollbar belongs to evaporation; boil time has none.
             set(w,1229,std::string("Grain (")+units.grainLabel()+")");set(w,1228,units.ratioLabel());
             set(w,1232,std::string("Sparge (")+units.volumeLabel()+")");set(w,1230,std::string("Mash (")+units.volumeLabel()+")");
@@ -58,7 +58,10 @@ INT_PTR CALLBACK WaterProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         }
         if(msg!=WM_COMMAND)return FALSE;
         const int id=LOWORD(wp);
-        if(id==415){MessageBoxA(w,"Edit sparge, top-up, evaporation and equipment losses. Results preview the current inputs. OK stages the water record; Cancel discards the entire draft. Save the session to keep changes. Unchanged OK preserves saved bytes.\n\nGrain, mash water, ratio and boil time retain their session values. Absorption, cooling and evaporation method use the supplied system settings. Save As Default and printing remain unfinished.","Session water usage",MB_OK);return TRUE;}
+        if(id==415){MessageBoxA(w,"Edit sparge, top-up, evaporation and equipment losses. Results preview the current inputs. OK stages the water record; Cancel discards session edits. Save the session to keep changes. Unchanged OK preserves saved bytes.\n\nSave As Default immediately saves supported editable inputs for future sessions, even if you then Cancel. It retains the mash defaults disabled for extract recipes. Grain, mash water, ratio and boil time come from each new recipe. Absorption, cooling and evaporation method are in Settings > Water settings. Printing remains unfinished.","Session water usage",MB_OK);return TRUE;}
+        if(id==3){auto next=preferences;next.waterDefaults=next.waterDefaults.updated(readWaterDraft(w,*d),d->session.recipe().header[125]==2);
+            persistPreferences(next);preferences=next;
+            MessageBoxA(w,"Water defaults saved for new sessions. Cancel will still discard session edits.","Water defaults saved",MB_OK|MB_ICONINFORMATION);return TRUE;}
         if(id==10060){auto next=d->session;next.waterUsage(readWaterDraft(w,*d),d->parameters);d->session=std::move(next);EndDialog(w,IDOK);return TRUE;}
         if(HIWORD(wp)==EN_CHANGE&&!d->filling){for(const auto& f:waterFields)if(f.id==id){previewWater(w,*d);return TRUE;}}
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;

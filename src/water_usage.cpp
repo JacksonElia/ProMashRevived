@@ -13,6 +13,24 @@ WaterParameters WaterParameters::fromSystem(const Bytes& bytes){
     if(p.grainAbsorption<=0)p.grainAbsorption=.2f; // original 004881a0 fallback
     p.validate();return p;
 }
+void WaterDefaults::validate() const {
+    for(float value:inputs)if(!std::isfinite(value)||value<0||value>5000)
+        throw std::runtime_error("Water defaults must be finite values between 0 and 5000 in original gallons or percent per hour.");
+}
+WaterDefaults WaterDefaults::fromRecord(const WaterUsageRecord& record){return WaterDefaults{}.updated(record);}
+WaterDefaults WaterDefaults::updated(const WaterUsageRecord& record,bool extract) const {
+    if(record.fields.size()!=WaterUsageRecord::Size)throw std::runtime_error("Invalid water defaults record size.");
+    auto next=*this;
+    for(size_t i=0;i<Indices.size();++i){
+        if(extract&&(Indices[i]==0||Indices[i]==1||Indices[i]==8))continue;
+        next.inputs[i]=get<float>(record.fields,Indices[i]*4);
+    }
+    next.validate();return next;
+}
+WaterUsageRecord WaterDefaults::apply(const WaterUsageRecord& seed) const {
+    validate();if(seed.fields.size()!=WaterUsageRecord::Size)throw std::runtime_error("Invalid water defaults seed record.");
+    auto next=seed;for(size_t i=0;i<Indices.size();++i)put<float>(next.fields,Indices[i]*4,inputs[i]);return next;
+}
 std::optional<WaterTotals> calculateWaterUsage(const WaterUsageRecord& source,bool extract,const WaterParameters& p){
     p.validate();if(source.fields.size()!=WaterUsageRecord::Size)return std::nullopt;
     auto value=[&](size_t i){return get<float>(source.fields,i*4);};

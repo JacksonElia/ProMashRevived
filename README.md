@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.13 session water and efficiency preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.14 water defaults and pre-boil targets preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -133,8 +133,16 @@ pressure field remains PSI. Printing remains disabled. See
 evaporation and kettle/hopback/chiller/other losses. Results preview volumes
 through mash, boil and cooling. Grain, mash water, ratio and boil time retain
 their session values and are read-only. Volumes and grain follow Settings.
-Absorption, cooling shrinkage and evaporation method use the supplied original
-system configuration; their editors and Save As Default remain unfinished.
+**Settings > Water settings** persists absorption, cooling shrinkage, evaporation
+method and default evaporation rate. Absorption is explicitly US gal/lb and cooling
+is percent. Changing evaporation method retains the numeric rate; enter the rate
+for the selected method. Existing sessions retain their saved rate and use the
+current method for calculations. **Save As Default** immediately saves the nine
+editable water inputs for future sessions, even if Water Needed is then cancelled.
+Recipe-specific mash, grain, ratio and boil values still come from the selected
+recipe. Extract sessions retain the prior defaults for disabled mash inputs.
+Preferences schema 4 migrates older files without rewriting on load. Original
+PROMSYS.DAT and WATER_USAGE.DAT remain untouched. See `analysis/WATER_DEFAULTS.md`.
 OK stages the water draft; Cancel discards it. Accepting unchanged displays
 preserves all bytes. Invalid new inputs and negative available volumes reject
 without partial changes. Save the session to retain edits.
@@ -147,8 +155,13 @@ grain show a dash. Opening does not invent missing readings. The original's
 values above 100% are retained as calculated; there is no artificial cap.
 Hydro Calc stages corrected recorded SG at full precision. Nested Cancel retains
 pending parent fields; outer Cancel also discards accepted corrections. Plato is
-read-only. Raw/Water Needed pre-boil target columns remain dash; post-boil targets
-and point comparisons are displayed. Extract-only mash efficiency stays disabled.
+read-only. Raw pre-boil targets project from recipe volume and evaporation;
+Water Needed targets use the session's mash/sparge/top-up inputs. Both display
+volume, SG and Plato independently of recorded efficiency measurements. Their
+gravity basis follows the supplied wort/batch system setting. Missing or invalid
+inputs show a dash in the affected column. Post-boil targets and point comparisons
+remain displayed. Extract-only mash efficiency stays disabled. See
+`analysis/PREBOIL_TARGETS.md` for recovered arithmetic and validation boundaries.
 See `analysis/WATER_AND_EFFICIENCY.md` for mappings, formulas and differences.
 
 Recipe ingredients remain read-only in sessions. Estimated gravity and IBU display
@@ -252,4 +265,10 @@ and all eight suites pass. Native checks covered unchanged byte-exact saves,
 water cancellation, nested/outer cancellation, field-isolated edits and final-build
 restart/reopen. `Saved Recipes/UI water efficiency edited.brw` contains the four
 test edits documented in HANDOFF.md; all 174 originals still hash-match. Pre-boil
-target projections and persistent water defaults/settings are the next milestone.
+target projections and persistent water defaults/settings are restored in v0.14.
+
+The v0.14 integrated Release build and all nine suites pass. Native verification
+has confirmed nested Settings cancellation, explicit water-default saving,
+restart use in new sessions, percentage pre-boil targets and byte-isolated copies.
+Final metric/absolute-mode UI and save/reload checks are recorded in HANDOFF.md;
+consult its current checkpoint for the latest completion and commit status.

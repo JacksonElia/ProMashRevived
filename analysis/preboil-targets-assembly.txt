@@ -1,0 +1,185 @@
+Read-only Capstone 5.0.6 decode of Promash/ProMash.exe
+SHA256 dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36
+Static evidence only; no original execution. Focused instruction ranges, not complete runtime coverage.
+
+
+Original default mode
+00487c60 32c0                     xor      al, al
+00487c62 b101                     mov      cl, 1
+00487c64 a2fb8e5800               mov      byte ptr [0x588efb], al
+00487c69 a2fc8e5800               mov      byte ptr [0x588efc], al
+00487c6e a2fd8e5800               mov      byte ptr [0x588efd], al
+00487c73 a2fe8e5800               mov      byte ptr [0x588efe], al
+00487c78 880dff8e5800             mov      byte ptr [0x588eff], cl
+00487c7e 880d008f5800             mov      byte ptr [0x588f00], cl
+
+System buffer -> live mode
+0048842b 8a15fc8e5800             mov      dl, byte ptr [0x588efc]
+00488431 8815947c5100             mov      byte ptr [0x517c94], dl
+00488437 8a15ff8e5800             mov      dl, byte ptr [0x588eff]
+0048843d 8815917c5100             mov      byte ptr [0x517c91], dl
+
+Settings init checks checkbox820
+0048da11 33c0                     xor      eax, eax
+0048da13 83c410                   add      esp, 0x10
+0048da16 a0ff8e5800               mov      al, byte ptr [0x588eff]
+0048da1b 50                       push     eax
+0048da1c 6834030000               push     0x334
+0048da21 56                       push     esi
+0048da22 ffd7                     call     edi
+0048da24 a0ff8e5800               mov      al, byte ptr [0x588eff]
+0048da29 84c0                     test     al, al
+0048da2b 744f                     je       0x48da7c
+
+WM_COMMAND820 route
+0048de38 25ffff0000               and      eax, 0xffff
+0048de3d 3d3b030000               cmp      eax, 0x33b
+0048de42 0f8fb7070000             jg       0x48e5ff
+0048de48 0f8475070000             je       0x48e5c3
+0048de4e 3d34030000               cmp      eax, 0x334
+0048de53 0f8fee040000             jg       0x48e347
+0048de59 0f8437030000             je       0x48e196
+
+Checkbox820 toggle
+0048e196 8a1dff8e5800             mov      bl, byte ptr [0x588eff]
+0048e19c 8b742414                 mov      esi, dword ptr [esp + 0x14]
+0048e1a0 84db                     test     bl, bl
+0048e1a2 0f94c0                   sete     al
+0048e1a5 33c9                     xor      ecx, ecx
+0048e1a7 a2ff8e5800               mov      byte ptr [0x588eff], al
+0048e1ac 8ac8                     mov      cl, al
+0048e1ae 51                       push     ecx
+0048e1af 6834030000               push     0x334
+0048e1b4 56                       push     esi
+0048e1b5 ff15a4d65900             call     dword ptr [0x59d6a4]
+0048e1bb a0ff8e5800               mov      al, byte ptr [0x588eff]
+0048e1c0 84c0                     test     al, al
+0048e1c2 0f8422010000             je       0x48e2ea
+
+Alternate-wort contribution helper
+004af0e0 8b4c2404                 mov      ecx, dword ptr [esp + 4]
+004af0e4 d90570214f00             fld      dword ptr [0x4f2170]
+004af0ea 85c9                     test     ecx, ecx
+004af0ec 0f8e89000000             jle      0x4af17b
+004af0f2 56                       push     esi
+004af0f3 8bf1                     mov      esi, ecx
+004af0f5 8b0dcc1d5800             mov      ecx, dword ptr [0x581dcc]
+004af0fb 33c0                     xor      eax, eax
+004af0fd 8a9408a5000000           mov      dl, byte ptr [eax + ecx + 0xa5]
+004af104 80fa01                   cmp      dl, 1
+004af107 7432                     je       0x4af13b
+004af109 80fa04                   cmp      dl, 4
+004af10c 750b                     jne      0x4af119
+004af10e 8a9408a6000000           mov      dl, byte ptr [eax + ecx + 0xa6]
+004af115 84d2                     test     dl, dl
+004af117 7522                     jne      0x4af13b
+004af119 d98408a7000000           fld      dword ptr [eax + ecx + 0xa7]
+004af120 dc2520204f00             fsub     qword ptr [0x4f2020]
+004af126 dc0db8224f00             fmul     qword ptr [0x4f22b8]
+004af12c d88c0809020000           fmul     dword ptr [eax + ecx + 0x209]
+004af133 d835fc6d5000             fdiv     dword ptr [0x506dfc]
+004af139 eb26                     jmp      0x4af161
+004af13b d98408a7000000           fld      dword ptr [eax + ecx + 0xa7]
+004af142 dc2520204f00             fsub     qword ptr [0x4f2020]
+004af148 dc0db8224f00             fmul     qword ptr [0x4f22b8]
+004af14e d88c0809020000           fmul     dword ptr [eax + ecx + 0x209]
+004af155 d835fc6d5000             fdiv     dword ptr [0x506dfc]
+004af15b d80d046e5000             fmul     dword ptr [0x506e04]
+004af161 d99c080d020000           fstp     dword ptr [eax + ecx + 0x20d]
+004af168 8b0dcc1d5800             mov      ecx, dword ptr [0x581dcc]
+004af16e 0511020000               add      eax, 0x211
+004af173 4e                       dec      esi
+004af174 d84408fc                 fadd     dword ptr [eax + ecx - 4]
+004af178 7583                     jne      0x4af0fd
+004af17a 5e                       pop      esi
+004af17b c3                       ret      
+
+Base selector, raw pre-boil volume/points
+0042cea7 a0917c5100               mov      al, byte ptr [0x517c91]
+0042ceac 83c438                   add      esp, 0x38
+0042ceaf 84c0                     test     al, al
+0042ceb1 741a                     je       0x42cecd
+0042ceb3 8b0d18b85100             mov      ecx, dword ptr [0x51b818]
+0042ceb9 8b15006e5000             mov      edx, dword ptr [0x506e00]
+0042cebf 890de83f5100             mov      dword ptr [0x513fe8], ecx
+0042cec5 8915e43f5100             mov      dword ptr [0x513fe4], edx
+0042cecb eb1f                     jmp      0x42ceec
+0042cecd 8b0d04b85100             mov      ecx, dword ptr [0x51b804]
+0042ced3 a1fc6d5000               mov      eax, dword ptr [0x506dfc]
+0042ced8 51                       push     ecx
+0042ced9 a3e43f5100               mov      dword ptr [0x513fe4], eax
+0042cede e87a48fdff               call     0x40175d
+0042cee3 d91de83f5100             fstp     dword ptr [0x513fe8]
+0042cee9 83c404                   add      esp, 4
+0042ceec a05c875100               mov      al, byte ptr [0x51875c]
+0042cef1 84c0                     test     al, al
+0042cef3 752e                     jne      0x42cf23
+0042cef5 d90588aa5900             fld      dword ptr [0x59aa88]
+0042cefb dc0d00214f00             fmul     qword ptr [0x4f2100]
+0042cf01 db05086e5000             fild     dword ptr [0x506e08]
+0042cf07 dc0df0204f00             fmul     qword ptr [0x4f20f0]
+0042cf0d dec9                     fmulp    st(1)
+0042cf0f dc2d20204f00             fsubr    qword ptr [0x4f2020]
+0042cf15 dc3d20204f00             fdivr    qword ptr [0x4f2020]
+0042cf1b d80de43f5100             fmul     dword ptr [0x513fe4]
+0042cf21 eb18                     jmp      0x42cf3b
+0042cf23 db05086e5000             fild     dword ptr [0x506e08]
+0042cf29 dc0df0204f00             fmul     qword ptr [0x4f20f0]
+0042cf2f d80d88aa5900             fmul     dword ptr [0x59aa88]
+0042cf35 d805e43f5100             fadd     dword ptr [0x513fe4]
+0042cf3b d91dd43f5100             fstp     dword ptr [0x513fd4]
+0042cf41 d905e43f5100             fld      dword ptr [0x513fe4]
+0042cf47 d80de83f5100             fmul     dword ptr [0x513fe8]
+0042cf4d 8b15d43f5100             mov      edx, dword ptr [0x513fd4]
+0042cf53 689cf64f00               push     0x4ff69c
+0042cf58 52                       push     edx
+0042cf59 d835d43f5100             fdiv     dword ptr [0x513fd4]
+0042cf5f d91dd83f5100             fstp     dword ptr [0x513fd8]
+
+Water Needed pre-boil volume/points
+0042cfd2 d9057caa5900             fld      dword ptr [0x59aa7c]
+0042cfd8 d80570aa5900             fadd     dword ptr [0x59aa70]
+0042cfde a0967c5100               mov      al, byte ptr [0x517c96]
+0042cfe3 50                       push     eax
+0042cfe4 6860aa5900               push     0x59aa60
+0042cfe9 d80560aa5900             fadd     dword ptr [0x59aa60]
+0042cfef d91d94875100             fstp     dword ptr [0x518794]
+0042cff5 d90560aa5900             fld      dword ptr [0x59aa60]
+0042cffb d82564aa5900             fsub     dword ptr [0x59aa64]
+0042d001 d91d68aa5900             fstp     dword ptr [0x59aa68]
+0042d007 e8764afdff               call     0x401a82
+0042d00c d91578aa5900             fst      dword ptr [0x59aa78]
+0042d012 d90570aa5900             fld      dword ptr [0x59aa70]
+0042d018 d8e1                     fsub     st(1)
+0042d01a 83c418                   add      esp, 0x18
+0042d01d d80568aa5900             fadd     dword ptr [0x59aa68]
+0042d023 689cf64f00               push     0x4ff69c
+0042d028 d8057caa5900             fadd     dword ptr [0x59aa7c]
+0042d02e d82580aa5900             fsub     dword ptr [0x59aa80]
+0042d034 d91ddc3f5100             fstp     dword ptr [0x513fdc]
+0042d03a 8b0ddc3f5100             mov      ecx, dword ptr [0x513fdc]
+0042d040 ddd8                     fstp     st(0)
+0042d042 d905e43f5100             fld      dword ptr [0x513fe4]
+0042d048 d80de83f5100             fmul     dword ptr [0x513fe8]
+0042d04e 51                       push     ecx
+0042d04f d835dc3f5100             fdiv     dword ptr [0x513fdc]
+0042d055 d91de03f5100             fstp     dword ptr [0x513fe0]
+
+Absorption helper
+00466c90 8b442404                 mov      eax, dword ptr [esp + 4]
+00466c94 d905c0235000             fld      dword ptr [0x5023c0]
+00466c9a d8480c                   fmul     dword ptr [eax + 0xc]
+00466c9d c3                       ret      
+00466c9e 90                       nop      
+00466c9f 90                       nop      
+00466ca0 cc                       int3     
+00466ca1 cc                       int3     
+00466ca2 cc                       int3     
+00466ca3 cc                       int3     
+
+Read original double constants by VA/file offset:
+0x4f2020 1.0
+0x4f20f0 0.016666666666666666
+0x4f2100 0.01
+0x4f2120 0.001
+0x4f22b8 1000.0
