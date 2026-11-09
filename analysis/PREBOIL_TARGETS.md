@@ -1,4 +1,4 @@
-# Efficiency pre-boil targets — v0.14 in progress
+# Efficiency pre-boil targets — v0.14 complete
 
 Read HANDOFF.md, README.md, WATER_AND_EFFICIENCY.md and
 EFFICIENCY_EVIDENCE.md before changes. Original artifact SHA-256:

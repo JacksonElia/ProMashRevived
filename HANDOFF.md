@@ -9,9 +9,9 @@ file in Promash/ and all verified behavior. Do not invent unknown legacy state,
 and never use a supplied brewer's session as a new-session template.
 
 - Workspace: C:\Users\jackg\Desktop\PromashRevived.
-- Branch: codex/persistent-settings-units. The v0.13 starting commit is d86527f.
-  The v0.14 commit is the newest local commit once this checkpoint is committed;
-  inspect git log -1 rather than relying on a copied hash.
+- Branch: codex/persistent-settings-units. The v0.13 starting commit is d86527f;
+  the completed v0.14 code milestone is local commit 87379a3. A subsequent
+  handoff-only documentation commit may be HEAD; inspect git log -3.
 - Version 0.14.0 is implemented: original recipe-based new-session creation
   (v0.12), session water and measured efficiency (v0.13), then pre-boil targets
   and persistent water settings/defaults (v0.14). Do not redo those milestones.
