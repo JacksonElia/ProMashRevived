@@ -146,6 +146,41 @@ Recipe Session::recipe() const {
     bytes.insert(bytes.end(),tail.begin()+Detail,tail.begin()+Detail+14868); // detailed mash
     return Recipe::parse(bytes);
 }
+void Session::applyRecipe(const Recipe& edited,const WaterParameters& parameters) {
+    validate();edited.validate();parameters.validate();
+    const auto bytes=edited.serialize();
+    const auto original=recipe();
+    if(bytes==original.serialize())return;
+    Session staged=*this;
+    staged.prefix.assign(bytes.begin(),bytes.end()-Recipe::TailSize);
+    std::copy(edited.tail.begin(),edited.tail.begin()+757,staged.tail.begin());
+    std::copy(edited.tail.begin()+757,edited.tail.begin()+9068,staged.tail.begin()+789);
+    std::copy(edited.tail.begin()+9068,edited.tail.end(),staged.tail.begin()+Detail);
+    // 0043eea0 command 5000 calls 00439400 after the recipe dialog closes.
+    // That path recomputes mashed pounds and retains the prior mash ratio.
+    const float pounds=mashedGrainWeight(edited);
+    if(pounds!=mashedGrainWeight(original)){
+        const float ratio=get<float>(staged.tail,WaterUsage+20);
+        const float previousGallons=get<float>(staged.tail,WaterUsage+16);
+        if(!std::isfinite(ratio)||ratio<0||!std::isfinite(previousGallons)||previousGallons<0)
+            throw std::runtime_error("Unsupported saved mash-water values.");
+        const float gallons=ratio>0?static_cast<float>(double(pounds)*ratio*.25):previousGallons;
+        if(!std::isfinite(gallons)||gallons<0||gallons>100000)
+            throw std::runtime_error("Edited grain bill produces invalid mash water.");
+        put<float>(staged.tail,WaterUsage+12,pounds);
+        put<float>(staged.tail,WaterUsage+16,gallons);
+        if(pounds>0)put<float>(staged.tail,WaterUsage+20,static_cast<float>(double(gallons)*4/pounds));
+        if(edited.header[125]!=2){
+            const float absorbed=static_cast<float>(double(parameters.grainAbsorption)*pounds);
+            if(!std::isfinite(absorbed)||absorbed<0||absorbed>100000)
+                throw std::runtime_error("Edited grain bill produces invalid absorption.");
+            put<float>(staged.tail,WaterUsage+24,absorbed);
+            put<float>(staged.tail,WaterUsage+8,get<float>(staged.tail,WaterUsage)-get<float>(staged.tail,WaterUsage+4));
+        }
+    }
+    if(edited.boil()!=original.boil())put<float>(staged.tail,WaterUsage+36,static_cast<float>(edited.boil()));
+    staged.validate();*this=std::move(staged);
+}
 Bytes Session::serialize() const {
     validate();Bytes bytes=prefix;bytes.insert(bytes.end(),tail.begin(),tail.end());return bytes;
 }

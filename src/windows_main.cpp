@@ -195,7 +195,7 @@ INT_PTR CALLBACK IngredientProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return FALSE;
 }
 
-struct Document { Recipe recipe; fs::path path; bool dirty = false, filling = false; };
+struct Document { Recipe recipe; fs::path path; bool dirty = false, filling = false, embedded = false; };
 #include "mash_ui.inc"
 void styleFields(HWND w, const Recipe& r, int mixedId = 8051) {
     set(w, 8036, text(r.header, 126, 55)); set(w, 8035, text(r.header, 181, 55));
@@ -476,24 +476,28 @@ INT_PTR CALLBACK RecipeProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             SendDlgItemMessageA(w,8026,LB_SETTABSTOPS,5,reinterpret_cast<LPARAM>(grainTabs));SendDlgItemMessageA(w,8025,LB_SETTABSTOPS,5,reinterpret_cast<LPARAM>(hopTabs));
             SendDlgItemMessageA(w,8048,EM_LIMITTEXT,84,0);
             readonly(w,{8017,8052,8007,8016,8049,8050});
-            for(int menuId:{40027,40004,414})EnableMenuItem(GetMenu(w),menuId,MF_BYCOMMAND|MF_GRAYED);
-            if(!AppendMenuA(GetMenu(w),MF_STRING,20010,"&IBU Formula..."))throw std::runtime_error("Could not add the IBU formula menu.");
-            AppendMenuA(GetMenu(w),MF_STRING,20011,"&Settings...");
-            DrawMenuBar(w);
+            if(!d->embedded){
+                for(int menuId:{40027,40004,414})EnableMenuItem(GetMenu(w),menuId,MF_BYCOMMAND|MF_GRAYED);
+                if(!AppendMenuA(GetMenu(w),MF_STRING,20010,"&IBU Formula..."))throw std::runtime_error("Could not add the IBU formula menu.");
+                AppendMenuA(GetMenu(w),MF_STRING,20011,"&Settings...");
+                DrawMenuBar(w);
+            }
             disable(w,{9050,9051,9052,1352,8042,8010,1199,414,8044,8018,8027,8001});
             CheckDlgButton(w,1490,BST_CHECKED);disable(w,{1490});set(w,1455,"Pts / Lbs");
             fillRecipe(w,*d);center(w,GetParent(w));return TRUE;
         }
         if(!d)return FALSE;
-        if(msg==WM_CLOSE){closeDocument(w,*d);return TRUE;}
+        if(msg==WM_CLOSE){if(d->embedded)EndDialog(w,IDCANCEL);else closeDocument(w,*d);return TRUE;}
         if(msg!=WM_COMMAND)return FALSE;
         const int id=LOWORD(wp),event=HIWORD(wp);
         if(d->filling)return FALSE;
+        if(d->embedded && id==IDCANCEL){EndDialog(w,IDCANCEL);return TRUE;}
+        if(d->embedded && id==10060){commitHeader(w,*d);EndDialog(w,IDOK);return TRUE;}
         if(id==IDCANCEL || id==10060){closeDocument(w,*d);return TRUE;}
         if(id==415){help(w);return TRUE;}
         if(id==20010){chooseIbuFormula(w,*d);return TRUE;}
         if(id==20011){choosePreferences(w,d);return TRUE;}
-        if(id==8004||id==40037){saveDocument(w,*d);return TRUE;}
+        if(id==8004||id==40037||(d->embedded&&id==3)){saveDocument(w,*d);return TRUE;}
         if(event==EN_KILLFOCUS && (id==8048||id==8028||id==8000||id==8019||id==8045)) {if(commitHeader(w,*d))fillRecipe(w,*d);return TRUE;}
         const bool grain = id==8024||id==8023||id==8020||id==8022||id==8021||(id==8026&&event==LBN_DBLCLK);
         const bool hop = id==8015||id==8014||id==8011||id==8013||id==8012||id==8046||id==8047||(id==8025&&event==LBN_DBLCLK);

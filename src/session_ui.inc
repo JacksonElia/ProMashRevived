@@ -34,25 +34,6 @@ INT_PTR CALLBACK SessionNotesProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
 }
-INT_PTR CALLBACK SessionDetailsProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
-    if(msg==WM_INITDIALOG){set(w,20201,*reinterpret_cast<const std::string*>(lp));center(w,GetParent(w));return TRUE;}
-    if(msg==WM_CLOSE||(msg==WM_COMMAND&&(LOWORD(wp)==IDOK||LOWORD(wp)==IDCANCEL))){EndDialog(w,IDOK);return TRUE;}return FALSE;
-}
-void sessionDetails(HWND w,const Session& s){
-    auto r=s.recipe();std::ostringstream out;
-    out<<r.name()<<"\r\n\r\nGrains ("<<units.grainLabel()<<")\r\n";
-    for(const auto& g:r.grains)out<<fmt(get<float>(g,521)*units.grainScale(),3)<<"  "<<text(g,0,110)<<"\r\n";
-    out<<"\r\nHops ("<<units.hopLabel()<<", minutes)\r\n";
-    for(const auto& h:r.hops)out<<fmt(get<float>(h,625)*units.hopScale(),3)<<"  "<<text(h,0,55)<<"  "<<get<int16_t>(h,629)<<" min\r\n";
-    out<<"\r\nExtras\r\n";
-    for(const auto& e:r.extras)out<<fmt(get<float>(e,extra::Amount))<<" "<<extra::amountUnit(e[extra::AmountUnit])<<"  "<<text(e,0,55)<<"\r\n";
-    out<<"\r\nYeast: "<<text(r.tail,0,55)<<"\r\nWater: "<<text(r.tail,water::TailOffset,water::NameSize)
-       <<"\r\n\r\nRecipe notes\r\n"<<text(r.tail,Recipe::NoteOffset,4028)
-       <<"\r\n\r\nRecipe awards\r\n"<<text(r.tail,Recipe::NoteOffset+4028,4028);
-    const auto content=out.str();
-    if(DialogBoxParamA(instance,MAKEINTRESOURCEA(20031),w,SessionDetailsProc,reinterpret_cast<LPARAM>(&content))==-1)
-        throw std::runtime_error("Could not open session recipe details.");
-}
 void fillSession(HWND w,SessionDocument& d){
     auto r=d.session.recipe();set(w,9204,d.session.brewer());set(w,9203,d.session.assistant());set(w,9214,d.session.date());
     SendDlgItemMessageA(w,9204,EM_LIMITTEXT,254,0);SendDlgItemMessageA(w,9203,EM_LIMITTEXT,254,0);
@@ -76,7 +57,7 @@ void fillSession(HWND w,SessionDocument& d){
     CheckDlgButton(w,r.header[125]==2?9051:r.header[125]==1?9052:9050,BST_CHECKED);
     disable(w,{8037,9213,9211,9210,414});dateButton(w,1457);
     EnableWindow(GetDlgItem(w,9215),r.header[125]!=2);
-    set(w,9200,"Recipe Details");set(w,9206,"Mash Graph");
+    set(w,9200,"Edit Ingredients");set(w,9206,"Mash Graph");
     // The original Mash Program button is an automatic check box; use a regular button.
     auto graph=GetDlgItem(w,9206);SetWindowLongPtrA(graph,GWL_STYLE,(GetWindowLongPtrA(graph,GWL_STYLE)&~BS_TYPEMASK)|BS_PUSHBUTTON);
     sessionTitle(w,d);
@@ -122,9 +103,15 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
             auto result=DialogBoxParamA(instance,"BATCHNOTESDIALOG",w,SessionNotesProc,reinterpret_cast<LPARAM>(&draft));
             if(result==-1)throw std::runtime_error("Could not open session notes.");
             if(result==IDOK&&draft.tail!=d->session.tail){d->session=std::move(draft);d->dirty=true;sessionTitle(w,*d);}return TRUE;}
-        case 9200:sessionDetails(w,d->session);return TRUE;
+        case 9200:{commitSessionNames(w,*d);Document draft;draft.recipe=d->session.recipe();draft.embedded=true;
+            auto result=DialogBoxParamA(instance,"BATCHRECIPEDIALOG",w,RecipeProc,reinterpret_cast<LPARAM>(&draft));
+            if(result==-1)throw std::runtime_error("Could not open the session ingredient editor.");
+            if(result==IDOK&&draft.recipe.serialize()!=d->session.recipe().serialize()){
+                auto next=d->session;next.applyRecipe(draft.recipe,waterParameters);
+                d->session=std::move(next);d->dirty=true;fillSession(w,*d);
+            }return TRUE;}
         case 9206:showMashGraph(w,Mash::fromRecipe(d->session.recipe()));return TRUE;
-        case 415:MessageBoxA(w,"Use New Session on the main window to choose a saved recipe, or Load Session to open an existing ProMash 1.5 brewing session. Then edit brewer/assistant names, Fermentation specifics, brewing dates, Bottling records and Notes, then Save a copy. Recipe Details and Mash Graph are read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency uses its separately recorded volume, SG and measurement location, with equipment-loss compensation in fermenter mode. Estimated color uses your current color formula.\n\nBottling quantities are entered manually; use its date editor to calculate a date from brewing date and fermentation days. Dates never change automatically. New sessions start with blank names and notes, today's date, recalculated OG, saved IBU, starting FG 1.012 and original bottling defaults. These initial gravities are not measurements. Water Needed stages sparge, top-up, evaporation and losses with calculated volume previews. Efficiency records its own measurements; neither changes Fermentation OG. Pre-boil target columns use recipe and water inputs. Water settings persist through Settings; Save As Default immediately saves editable water inputs for future sessions. Session recipe edits, water profiles, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
+        case 415:MessageBoxA(w,"Use New Session on the main window to choose a saved recipe, or Load Session to open an existing ProMash 1.5 brewing session. Then edit brewer/assistant names, ingredients, Fermentation specifics, brewing dates, Bottling records and Notes, then Save a copy. Edit Ingredients uses a draft: OK keeps recipe changes in this session; Cancel discards them. Save As writes a separate recipe copy. Mash Graph is read-only.\n\nFermentation edits measured OG/FG and updates displayed alcohol by volume using the recovered Balling calculation. Full attenuation uses estimated OG with FG 1.000; actual alcohol uses measured OG/FG. Missing or unsupported readings show a dash. Actual efficiency uses its separately recorded volume, SG and measurement location, with equipment-loss compensation in fermenter mode. Estimated color uses your current color formula.\n\nBottling quantities are entered manually; use its date editor to calculate a date from brewing date and fermentation days. Dates never change automatically. New sessions start with blank names and notes, today's date, recalculated OG, saved IBU, starting FG 1.012 and original bottling defaults. These initial gravities are not measurements. Water Needed stages sparge, top-up, evaporation and losses with calculated volume previews. Efficiency records its own measurements; neither changes Fermentation OG. Pre-boil target columns use recipe and water inputs. Water settings persist through Settings; Save As Default immediately saves editable water inputs for future sessions. Session recipe replacement, water profiles, inventory and printing remain unfinished. Opening and unchanged saves preserve the original file bytes.","Brewing session preview",MB_OK|MB_ICONINFORMATION);return TRUE;
         }
     }catch(const std::exception& e){error(w,e);return TRUE;}return FALSE;
 }

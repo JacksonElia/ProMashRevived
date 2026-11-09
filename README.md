@@ -2,7 +2,7 @@
 
 This project now builds and runs as an editable C++ Windows application. It uses the supplied ProMash 1.5.a artwork, menus and dialog layouts, with reconstructed file handling and recipe behavior. It does **not** launch or depend on the original executable at runtime.
 
-This is the **v0.14 water defaults and pre-boil targets preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
+This is the **v0.15 brewing-session ingredient editor preview**, **not yet a complete replacement for ProMash**. Full functionality remains the project goal. The recovered pseudocode in `reconstructed/` is reference material; the buildable source is in `src/`.
 
 ## Run
 
@@ -272,3 +272,14 @@ has confirmed nested Settings cancellation, explicit water-default saving,
 restart use in new sessions, percentage pre-boil targets and byte-isolated copies.
 Final metric/absolute-mode UI and save/reload checks are recorded in HANDOFF.md;
 consult its current checkpoint for the latest completion and commit status.
+
+The v0.15 session **Edit Ingredients** button opens the original session recipe
+layout. Edit a staged recipe and press OK to keep it in the session, or Cancel
+to discard it. Save As writes a separate `.rec` copy. Accepting a grain edit
+updates estimated recipe results and calculated Water Needed grain/mash inputs;
+recorded actual OG/FG and session-only notes remain separate. The Release build
+and all nine suites passed. The UI check used BelgianWhite.rec: a cancelled
+4-to-5 lb edit reverted, an accepted edit persisted through save/reload, and
+Water Needed displayed 9.75 lb grain and 1.17 gal absorption. See HANDOFF.md
+and analysis/SESSION_RECIPE_EDITING.md for exact evidence and limits. Recipe
+replacement via **Pick Recipe** remains unfinished.

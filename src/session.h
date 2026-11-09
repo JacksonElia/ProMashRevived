@@ -43,8 +43,10 @@ struct Session {
     static Session create(const Recipe&,const SessionDate&,const Bytes& waterDefaults,float grainAbsorption);
     Bytes serialize() const;
     void validate() const;
-    // A read-only projection, never written back over session-specific records.
+    // Projection of the recipe-owned regions within the brewing session.
     Recipe recipe() const;
+    // Accept an edited recipe draft without replacing session-only records.
+    void applyRecipe(const Recipe&,const WaterParameters&);
     std::string brewer() const { return text(tail,Brewer,255); }
     std::string assistant() const { return text(tail,Assistant,255); }
     void names(const std::string& brewer,const std::string& assistant);

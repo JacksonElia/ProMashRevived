@@ -199,9 +199,14 @@ int main(int argc,char** argv){try{
         require(!alcoholByVolume(invalid,1),"Invalid OG produced alcohol");
         require(!alcoholByVolume(1.05f,invalid),"Invalid FG produced alcohol");
     }
+    const auto parameters=WaterParameters::fromSystem(read(root/"PROMSYS.DAT"));
     for(const auto& file:fs::directory_iterator(root))if(file.path().extension()==".brw"){
         auto bytes=read(file.path());auto s=Session::parse(bytes);auto r=s.recipe();
         require(s.serialize()==bytes,"Session roundtrip changed bytes");
+        auto recipeAccepted=s;recipeAccepted.applyRecipe(r,parameters);
+        require(recipeAccepted.serialize()==bytes,"Unchanged legacy recipe acceptance changed bytes");
+        auto renamed=r;renamed.name("Session recipe rename");recipeAccepted.applyRecipe(renamed,parameters);
+        require(recipeAccepted.tail==s.tail,"Legacy recipe rename changed session-only bytes");
         fermentationChecks(s,bytes);
         bottlingChecks(s,bytes);carbonationRecordChecks(s,bytes);
         for(bool og:{true,false}){
@@ -243,6 +248,43 @@ int main(int argc,char** argv){try{
         ++count;
     }
     require(count==4,"Incomplete session corpus");
+    // Session ingredient edits are a draft until accepted. Variable recipe records
+    // may move the tail, but session-only values must stay at their own offsets.
+    const auto water=read(root/"WATER_USAGE.DAT");
+    auto session=Session::create(Recipe::parse(read(root/"BelgianWhite.rec")),{2024,2,29},water,parameters.grainAbsorption);
+    session.names("Session-only brewer", "Assistant");session.note(0,"Session-only mash note");
+    auto measurement=session.fermentation();measurement.originalGravity=1.070f;measurement.finalGravity=1.015f;session.fermentation(measurement);
+    const auto unchangedBytes=session.serialize();
+    auto draft=session.recipe();draft.name("Discarded draft");
+    require(session.serialize()==unchangedBytes,"Unaccepted recipe draft changed session");
+    auto accepted=session;accepted.applyRecipe(accepted.recipe(),parameters);
+    require(accepted.serialize()==unchangedBytes,"Unchanged recipe acceptance changed session bytes");
+    auto named=session.recipe();named.name("Renamed in session");
+    accepted.applyRecipe(named,parameters);
+    require(accepted.tail==session.tail,"Recipe rename changed session-only bytes");
+    require(accepted.recipe().name()=="Renamed in session","Recipe rename did not transfer");
+    accepted=session;
+    draft=session.recipe();draft.name("Session edited recipe");
+    if(!draft.grains.empty()){
+        auto before=draft;auto grain=draft.grains.front();put<float>(grain,521,get<float>(grain,521)+1);
+        draft.grains.push_back(grain);recalculateRecipeEdit(before,draft,Settings{});
+    }
+    const auto priorTail=session.tail;accepted.applyRecipe(draft,parameters);
+    require(accepted.recipe().serialize()==draft.serialize(),"Edited session recipe did not transfer exactly");
+    require(accepted.prefix.size()==draft.serialize().size()-Recipe::TailSize,"Variable ingredient prefix size differs");
+    for(size_t i=0;i<priorTail.size();++i){
+        const bool shared=i<757||(i>=789&&i<9100)||(i>=Session::Detail&&i<Session::Detail+14868);
+        const bool waterDerived=(i>=Session::WaterUsage+8&&i<Session::WaterUsage+28)||
+            (i>=Session::WaterUsage+36&&i<Session::WaterUsage+40);
+        if(!shared&&!waterDerived)require(accepted.tail[i]==priorTail[i],"Session-only byte changed after ingredient edit");
+    }
+    require(accepted.brewer()=="Session-only brewer"&&accepted.note(0)=="Session-only mash note","Brewer identity or notes changed after recipe edit");
+    require(accepted.fermentation().originalGravity==1.070f&&accepted.fermentation().finalGravity==1.015f,"Measured gravity changed after recipe edit");
+    require(get<float>(accepted.tail,Session::WaterUsage+12)==mashedGrainWeight(draft),"Water grain pounds did not follow recipe edit");
+    require(Session::parse(accepted.serialize()).serialize()==accepted.serialize(),"Edited session save/reload changed bytes");
+    auto malformed=draft;malformed.tail.pop_back();auto stable=accepted.serialize();
+    rejects([&]{accepted.applyRecipe(malformed,parameters);});
+    require(accepted.serialize()==stable,"Invalid recipe partially changed session");
     auto red=Session::parse(read(root/"010398_RedAle.brw"));
     require(red.brewer()=="Jeffrey Donovan"&&red.date()=="1998-01-03","Known session metadata differs");
     require(red.note(0).find("Mash went very well.")==0,"Known mash note differs");

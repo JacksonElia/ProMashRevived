@@ -1,4 +1,65 @@
-# ProMash Revived handoff — v0.14 complete
+# ProMash Revived handoff — v0.15 session ingredient editing
+
+## Current continuation checkpoint — 2026-11-09
+
+Version 0.15.0 is implemented on `codex/persistent-settings-units` in this
+worktree. This chat began from clean v0.14 commit `673bc74`; the v0.15 local
+commit is pending at this documentation checkpoint. If this section still says
+pending, inspect `git status --short --branch` and `git log -5 --oneline` first:
+keep the source edits, run the final checks and commit locally. Do not reset
+the tree or start another feature before completing this milestone. No push
+or publication is authorized.
+
+The original session control 9200 opens `BATCHRECIPEDIALOG`; its callback
+`00439630` snapshots recipe state through `004ae300`, restores it on Cancel
+through `004ae5d0`, and sends command 5000 to parent `0043eea0` on close.
+The parent refreshes recipe fields and calls `00439400` for mash/water
+dependencies. These findings are static evidence from the original EXE,
+not original-runtime observation. The full map is in
+`analysis/SESSION_RECIPE_EDITING.md`.
+
+The rebuild now opens that recovered session recipe layout from **Edit
+Ingredients**. It stages recipe changes, discards Cancel/window close, commits
+OK, and offers Save As as a separate `.rec` copy. `Session::applyRecipe` accepts
+only the variable recipe prefix and the three known shared tail regions,
+preserving actual OG/FG, brewer names, session notes and other session-only
+records. Grain weight changes update Water Needed grain pounds, mash volume at
+the saved ratio, absorption and net sparge; boil changes update its time.
+Rename and unchanged acceptance do not rewrite saved water values. The old
+read-only session recipe summary is gone. The picker is still disabled: original
+command `0x9c44` calls `00459500` and reinitializes the parent, so replacement
+reset behavior must be traced separately before implementation.
+
+Final Win32 Release `build.ps1` passed, including all nine CTest suites. Added
+session regression for unchanged acceptance and rename isolation on all four
+supplied sessions, variable ingredient count, shared-range transfer, preserved
+actual OG/FG and identity,
+water grain update, exact save/reload and invalid edit rollback. Native UI
+using BelgianWhite.rec confirmed grain 4.00 -> 5.00 lb then Cancel reopened at
+4.00; repeating and accepting displayed estimated OG 1.054 and IBU 18.5 while
+actual OG/FG stayed 1.049/1.012. Water Needed displayed 9.75 lb grain,
+2.79 gal mash water, 1.14 qt/lb and 1.17 gal absorption. Saved and reopened
+`Saved Recipes/UI ingredient edit v15.brw`: 59,817 bytes, SHA-256
+`1d896fdee0916fd3a363642772d40d8231cdd930f197c3ad877588a7e0e4faaa`.
+The reopened session had the edited calculated display and remained clean on
+unchanged recipe acceptance. The final binary was also launched after the
+name-only water-preservation refinement and dead-summary removal. It reopened
+the saved edit, displayed the same values, opened the ingredient layout and
+accepted it unchanged while the session stayed clean. The preview was closed.
+All 174 `Promash/` files match inventory sizes and hashes. No source original
+or user preference was modified in this milestone.
+
+Next after the v0.15 commit: investigate `00459500` and parent `0x9c44`
+selection/reinitialization, distinguishing fresh session creation from recipe
+replacement within an existing session. Test Cancel/rollback and which
+session-only fields reset. Preserve opaque bytes and measured readings unless
+the original proves otherwise; never copy another brewer's `.brw` as defaults.
+Then implement replacement as its own milestone with build, nine suites,
+native save/reload, inventory check, Markdown evidence and local commit.
+Afterward continue water-profile, inventory and printing workflows in
+evidence-backed milestones. Style, yeast/water, extras/notes and Save As within
+the new embedded dialog were not individually exercised in UI this time;
+the common standalone recipe actions have prior regression/UI coverage.
 
 ## Start here — verified state as of 2026-11-09
 
@@ -9,16 +70,16 @@ file in Promash/ and all verified behavior. Do not invent unknown legacy state,
 and never use a supplied brewer's session as a new-session template.
 
 - Workspace: C:\Users\jackg\Desktop\PromashRevived.
-- Branch: codex/persistent-settings-units. The v0.13 starting commit is d86527f;
-  the completed v0.14 code milestone is local commit 87379a3. A subsequent
-  handoff-only documentation commit may be HEAD; inspect git log -3.
-- Version 0.14.0 is implemented: original recipe-based new-session creation
-  (v0.12), session water and measured efficiency (v0.13), then pre-boil targets
-  and persistent water settings/defaults (v0.14). Do not redo those milestones.
-- Local Win32 Release build and all nine CTest suites passed after the final
-  source and Help changes. Native UI, restart and save/reload checks described
-  below passed. The original EXE has no working window on this PC, so no
-  original-runtime parity is claimed.
+- Branch: codex/persistent-settings-units. The v0.14 code commit is 87379a3
+  and its handoff commit is 673bc74. Inspect git log for the v0.15 commit.
+- Version 0.15.0 is implemented in the worktree: recipe-based new-session
+  creation (v0.12), session water and measured efficiency (v0.13), pre-boil
+  targets and persistent water defaults (v0.14), and staged session recipe
+  editing (v0.15). Do not redo these milestones.
+- Local Win32 Release build and all nine CTest suites passed on final v0.15
+  source. Native UI and save/reload checks for the preceding v0.15 build and
+  v0.14 final build passed as described above and below. The original EXE has
+  no working window on this PC, so no original-runtime parity is claimed.
 - All 174 original files under Promash/ match analysis/inventory.json by
   independent SHA-256 and size check; there are no extra files there.
 - The per-user preferences file was restored after tests through the app UI.
@@ -32,7 +93,7 @@ and never use a supplied brewer's session as a new-session template.
   verification. Ignored Saved Recipes/ contains test copies, never reference
   defaults. No push or publication was done.
 
-## What the latest milestone does
+## Prior milestone v0.14 — retained for context
 
 - Efficiency now shows two independent pre-boil target columns (raw and
   Water Needed), each with volume, SG and Plato. Calculations follow recovered
@@ -111,21 +172,21 @@ regression and the preceding v0.13 native session no-op check passed.
 
 1. Confirm the workspace exists on that account/machine. Read this HANDOFF.md,
    README.md and relevant analysis documents before any edit. Inspect git
-   status --short --branch and git log -5 --oneline. If this v0.14 commit is
-   present and status is clean, start the next milestone. If it is absent, keep
-   the existing changes, run the final checks, update this file and commit them.
+   status --short --branch and git log -5 --oneline. If v0.15 is committed and
+   status clean, start the next milestone. If changes remain, keep them, run
+   the final checks, update this file and commit them locally.
 2. Build with .\build.ps1 from repository root. The expected supported run is
    build/Release/ProMashRevived.exe beside its art/ and data/ directories.
    Run the nine CTest suites and inspect failures before new implementation.
    Use ignored Saved Recipes/ for UI copies; do not write into Promash/.
-3. Next coherent milestone: trace session recipe details editing and recipe
-   replacement transaction/rollback in the original before enabling those
-   controls. Start from reconstructed/ callbacks and analysis/NEW_SESSIONS.md,
-   SESSION_FORMAT.md, RECIPE_FORMAT.md and MASH_FORMAT.md. Locate the exact
-   original initialization, transfer and rollback paths. Preserve untouched
-   session tail bytes and historical saved results. Do not infer missing state
-   from a different brewer's record. Follow with session water-profile
-   workflows once their behavior is recovered.
+3. Next coherent milestone: trace session recipe replacement through original
+   `0043eea0` command `0x9c44`, `00459500`, and parent `WM_INITDIALOG` before
+   enabling Pick Recipe. Start from analysis/SESSION_RECIPE_EDITING.md,
+   NEW_SESSIONS.md, SESSION_FORMAT.md, RECIPE_FORMAT.md and MASH_FORMAT.md.
+   Determine exactly which session-specific records are retained or reset,
+   how Cancel rolls back, and whether the original asks to save modified
+   recipes. Preserve untouched bytes and historical readings; do not import
+   another brewer's records as defaults. Follow with water-profile workflows.
 4. For each meaningful code change, update a project Markdown file with what
    changed, what was actually tested, and what remains unfinished. Update
    HANDOFF.md at each milestone and before stopping, including exact partial
