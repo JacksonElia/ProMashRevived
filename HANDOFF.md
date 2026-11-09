@@ -2,13 +2,12 @@
 
 ## Current continuation checkpoint — 2026-11-09
 
-Version 0.15.0 is implemented on `codex/persistent-settings-units` in this
-worktree. This chat began from clean v0.14 commit `673bc74`; the v0.15 local
-commit is pending at this documentation checkpoint. If this section still says
-pending, inspect `git status --short --branch` and `git log -5 --oneline` first:
-keep the source edits, run the final checks and commit locally. Do not reset
-the tree or start another feature before completing this milestone. No push
-or publication is authorized.
+Version 0.15.0 is implemented and locally committed as `078ef7a` on
+`codex/persistent-settings-units`. This chat began from clean v0.14 handoff
+commit `673bc74`. The v0.15 code, tests and analysis are in `078ef7a`; this
+final handoff update may be a later documentation-only commit. Inspect
+`git status --short --branch` and `git log -5 --oneline` before editing. No
+push or publication was done or authorized.
 
 The original session control 9200 opens `BATCHRECIPEDIALOG`; its callback
 `00439630` snapshots recipe state through `004ae300`, restores it on Cancel
@@ -61,6 +60,13 @@ evidence-backed milestones. Style, yeast/water, extras/notes and Save As within
 the new embedded dialog were not individually exercised in UI this time;
 the common standalone recipe actions have prior regression/UI coverage.
 
+For replacement analysis, use checked-in decompilation under
+`reconstructed/functions/` and the parent initialization assembly in
+`analysis/new-session-assembly.txt`. This chat opened the original PE in REA,
+but follow-up instruction/procedure calls stalled for several minutes, so
+avoid relying on a fresh REA response as the only evidence. The `004018e3`
+dialog thunk to `00439630` was independently confirmed from local PE bytes.
+
 ## Start here — verified state as of 2026-11-09
 
 This file is the durable handoff for a new ChatGPT account. Read this section
@@ -70,8 +76,8 @@ file in Promash/ and all verified behavior. Do not invent unknown legacy state,
 and never use a supplied brewer's session as a new-session template.
 
 - Workspace: C:\Users\jackg\Desktop\PromashRevived.
-- Branch: codex/persistent-settings-units. The v0.14 code commit is 87379a3
-  and its handoff commit is 673bc74. Inspect git log for the v0.15 commit.
+- Branch: codex/persistent-settings-units. The v0.14 code commit is 87379a3,
+  its handoff commit is 673bc74, and v0.15 code milestone is 078ef7a.
 - Version 0.15.0 is implemented in the worktree: recipe-based new-session
   creation (v0.12), session water and measured efficiency (v0.13), pre-boil
   targets and persistent water defaults (v0.14), and staged session recipe
@@ -91,7 +97,8 @@ and never use a supplied brewer's session as a new-session template.
   both values. Do not leave future test preferences changed.
 - No active delegated edits need collecting. The app preview was closed after
   verification. Ignored Saved Recipes/ contains test copies, never reference
-  defaults. No push or publication was done.
+  defaults. Git commit 078ef7a used the existing JacksonElia identity with no
+  AI co-author attribution. No push or publication was done.
 
 ## Prior milestone v0.14 — retained for context
 
@@ -198,7 +205,7 @@ regression and the preceding v0.13 native session no-op check passed.
    user's existing Git identity without AI co-author attribution. Never push,
    publish or alter original Promash/ files.
 6. Original-runtime equivalence is unverified. Remaining major product areas:
-   session recipe editing/replacement, water profiles, standalone mash designer,
+   session recipe replacement, water profiles, standalone mash designer,
    inventory, database editing, remaining settings/calculators, printing/help,
    Mac port and eventual UI modernization. Disabled controls represent gaps.
    Do not claim any of these complete without implementation and verification.
@@ -209,7 +216,7 @@ Suggested new-chat prompt:
 > codex/persistent-settings-units. Read HANDOFF.md first, then README.md and
 > relevant analysis. Inspect Git status and recent commits. Preserve all
 > original Promash/ files and verified behavior. Start from the latest committed
-> milestone; trace session recipe editing/replacement in the original before
+> milestone; trace session recipe replacement in the original before
 > implementing it. Do not invent unknown legacy state or copy another brewer's
 > records as defaults. With every meaningful change update project Markdown
 > with actual tests and unfinished work. Update HANDOFF.md before stopping so
