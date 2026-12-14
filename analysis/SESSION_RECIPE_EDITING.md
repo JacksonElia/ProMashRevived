@@ -11,9 +11,13 @@ state through `004ae300` during initialization. Cancel (2) calls `004ae5d0`
 then closes; OK (10060) copies the name field then closes. On close it sends
 parent command 5000. The parent refreshes recipe-derived fields and calls
 `00439400`, which recalculates mash/water dependencies via `004aeef0` and
-`00466cb0`. `004aeef0` sums mashed grain pounds. The parent picker command
-`0x9c44` goes through `00459500` and reinitializes the parent; that replacement
-path needs separate analysis.
+`00466cb0`. `004aeef0` sums mashed grain pounds. The separate `Pick Recipe`
+control is 8037 (`0x1f65`). Its parent command calls `00459190`, whose file
+dialog filters `.rec` recipe files. Command `0x9c44` instead calls `00459500`,
+whose dialog filters `.brw` brewing-session files, then reinitializes the
+parent. The actual transfer after `00459190` needs instruction-level analysis:
+the exported `0043eea0` pseudocode returns immediately after the picker and
+omits known reachable initialization blocks.
 
 The session writer has a variable recipe prefix followed by 52,297 bytes of
 session tail. `Session::recipe()` already projects the recipe prefix plus
@@ -79,8 +83,9 @@ switching remain disabled, so replacement reset behavior is not inferred.
 
 ## Remaining work
 
-Investigate session recipe replacement (`0x9c44`, `00459500`, parent
-reinitialization) and its reset/cancel behavior before enabling Pick Recipe.
+Investigate `Pick Recipe` (8037/`0x1f65`, `00459190`) and the subsequent
+recipe-transfer path, including its reset/cancel behavior, before enabling it.
+Keep command `0x9c44`/`00459500` separate as existing `.brw` session loading.
 Compare the original live program on a machine where it runs if available.
 UI exercise of style, yeast/water, extras/notes, Save As, unusual unit/mash
 combinations and edited existing supplied `.brw` sessions remains untested in

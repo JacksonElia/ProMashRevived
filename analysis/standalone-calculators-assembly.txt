@@ -1,0 +1,1767 @@
+Static read-only disassembly, source SHA-256 dcb88e95d49b86ffd5b3286b3ce2e8345861ff095e2291e46732fe5b9e00aa36
+Capstone 5.0.6
+Range 00401037..0040103c
+00401037: jmp 0x4439d0
+Range 004018fc..00401901
+004018fc: jmp 0x4451e0
+Range 00401663..00401668
+00401663: jmp 0x448d70
+Range 004434e0..00443780
+004434e0: fld qword ptr [0x4f2208]
+004434e6: fld qword ptr [0x4f21f8]
+004434ec: push esi
+004434ed: call 0x4e2000
+004434f2: fmul dword ptr [0x500850]
+004434f8: fmul qword ptr [0x4f21e8]
+004434fe: fld dword ptr [0x500858]
+00443504: fsub qword ptr [0x4f21d8]
+0044350a: faddp st(1)
+0044350c: fld qword ptr [0x4f2208]
+00443512: fld qword ptr [0x4f21c8]
+00443518: call 0x4e2000
+0044351d: fld dword ptr [0x500850]
+00443523: fmul dword ptr [0x500850]
+00443529: mov al, byte ptr [0x500880]
+0044352e: push 0x4ff69c
+00443533: cmp al, 1
+00443535: fmulp st(1)
+00443537: fmul qword ptr [0x4f21b8]
+0044353d: fsubp st(1)
+0044353f: fmul dword ptr [0x50084c]
+00443545: fmul qword ptr [0x4f21a8]
+0044354b: fst dword ptr [0x589898]
+00443551: fmul qword ptr [0x4f22e8]
+00443557: fst dword ptr [0x5898a0]
+0044355d: fmul qword ptr [0x4f2198]
+00443563: fstp dword ptr [0x589880]
+00443569: fld dword ptr [0x589898]
+0044356f: fmul qword ptr [0x4f2120]
+00443575: fstp dword ptr [0x5898a4]
+0044357b: jne 0x4435db
+0044357d: mov eax, dword ptr [0x589898]
+00443582: mov esi, dword ptr [esp + 0xc]
+00443586: push eax
+00443587: push 0xd5a
+0044358c: push esi
+0044358d: call 0x4017e9
+00443592: mov ecx, dword ptr [0x5898a0]
+00443598: push 0x4ff69c
+0044359d: push ecx
+0044359e: push 0x454
+004435a3: push esi
+004435a4: call 0x4017e9
+004435a9: mov edx, dword ptr [0x589880]
+004435af: push 0x4ff69c
+004435b4: push edx
+004435b5: push 0xd5f
+004435ba: push esi
+004435bb: call 0x4017e9
+004435c0: mov eax, dword ptr [0x5898a4]
+004435c5: push 0x4ff69c
+004435ca: push eax
+004435cb: push 0xd60
+004435d0: push esi
+004435d1: call 0x4017e9
+004435d6: add esp, 0x40
+004435d9: jmp 0x443656
+004435db: fld dword ptr [0x589898]
+004435e1: mov esi, dword ptr [esp + 0xc]
+004435e5: push ecx
+004435e6: fadd st(0), st(0)
+004435e8: fstp dword ptr [esp]
+004435eb: push 0xd5a
+004435f0: push esi
+004435f1: call 0x4017e9
+004435f6: fld dword ptr [0x5898a0]
+004435fc: add esp, 0x10
+004435ff: fadd st(0), st(0)
+00443601: push 0x4ff69c
+00443606: push ecx
+00443607: fstp dword ptr [esp]
+0044360a: push 0x454
+0044360f: push esi
+00443610: call 0x4017e9
+00443615: fld dword ptr [0x589880]
+0044361b: add esp, 0x10
+0044361e: fadd st(0), st(0)
+00443620: push 0x4ff69c
+00443625: push ecx
+00443626: fstp dword ptr [esp]
+00443629: push 0xd5f
+0044362e: push esi
+0044362f: call 0x4017e9
+00443634: fld dword ptr [0x5898a4]
+0044363a: add esp, 0x10
+0044363d: fadd st(0), st(0)
+0044363f: push 0x4ff69c
+00443644: push ecx
+00443645: fstp dword ptr [esp]
+00443648: push 0xd60
+0044364d: push esi
+0044364e: call 0x4017e9
+00443653: add esp, 0x10
+00443656: fld dword ptr [0x500860]
+0044365c: fmul qword ptr [0x4f2268]
+00443662: push 0x4ff69c
+00443667: fadd qword ptr [0x4f2258]
+0044366d: fmul dword ptr [0x500858]
+00443673: fld dword ptr [0x500860]
+00443679: fmul qword ptr [0x4f2248]
+0044367f: fadd qword ptr [0x4f2238]
+00443685: fsubp st(1)
+00443687: fld dword ptr [0x500860]
+0044368d: fmul dword ptr [0x500860]
+00443693: fmul qword ptr [0x4f2228]
+00443699: faddp st(1)
+0044369b: fld dword ptr [0x500858]
+004436a1: fmul dword ptr [0x500858]
+004436a7: fmul qword ptr [0x4f2218]
+004436ad: fsubp st(1)
+004436af: fst dword ptr [0x515b64]
+004436b5: mov ecx, dword ptr [0x515b64]
+004436bb: fmul qword ptr [0x4f2060]
+004436c1: fstp dword ptr [0x515b68]
+004436c7: push ecx
+004436c8: push 0x455
+004436cd: push esi
+004436ce: call 0x4017e9
+004436d3: mov edx, dword ptr [0x515b68]
+004436d9: push 0x4ff69c
+004436de: push edx
+004436df: push 0x456
+004436e4: push esi
+004436e5: call 0x4017e9
+004436ea: add esp, 0x20
+004436ed: pop esi
+004436ee: ret 
+004436ef: nop 
+004436f0: int3 
+004436f1: int3 
+004436f2: int3 
+004436f3: int3 
+004436f4: int3 
+004436f5: int3 
+004436f6: int3 
+004436f7: int3 
+004436f8: int3 
+004436f9: int3 
+004436fa: int3 
+004436fb: int3 
+004436fc: int3 
+004436fd: int3 
+004436fe: int3 
+004436ff: int3 
+00443700: int3 
+00443701: int3 
+00443702: int3 
+00443703: int3 
+00443704: int3 
+00443705: int3 
+00443706: int3 
+00443707: int3 
+00443708: int3 
+00443709: int3 
+0044370a: int3 
+0044370b: int3 
+0044370c: int3 
+0044370d: int3 
+0044370e: int3 
+0044370f: int3 
+00443710: int3 
+00443711: int3 
+00443712: int3 
+00443713: int3 
+00443714: int3 
+00443715: int3 
+00443716: int3 
+00443717: int3 
+00443718: int3 
+00443719: int3 
+0044371a: int3 
+0044371b: int3 
+0044371c: int3 
+0044371d: int3 
+0044371e: int3 
+0044371f: int3 
+00443720: int3 
+00443721: int3 
+00443722: int3 
+00443723: int3 
+00443724: int3 
+00443725: int3 
+00443726: int3 
+00443727: int3 
+00443728: int3 
+00443729: int3 
+0044372a: int3 
+0044372b: int3 
+0044372c: int3 
+0044372d: int3 
+0044372e: int3 
+0044372f: int3 
+00443730: int3 
+00443731: int3 
+00443732: int3 
+00443733: int3 
+00443734: int3 
+00443735: int3 
+00443736: int3 
+00443737: int3 
+00443738: int3 
+00443739: int3 
+0044373a: int3 
+0044373b: int3 
+0044373c: int3 
+0044373d: int3 
+0044373e: int3 
+0044373f: int3 
+00443740: int3 
+00443741: int3 
+00443742: int3 
+00443743: int3 
+00443744: int3 
+00443745: int3 
+00443746: int3 
+00443747: int3 
+00443748: int3 
+00443749: int3 
+0044374a: int3 
+0044374b: int3 
+0044374c: int3 
+0044374d: int3 
+0044374e: int3 
+0044374f: int3 
+00443750: int3 
+00443751: int3 
+00443752: int3 
+00443753: int3 
+00443754: int3 
+00443755: int3 
+00443756: int3 
+00443757: int3 
+00443758: int3 
+00443759: int3 
+0044375a: int3 
+0044375b: int3 
+0044375c: int3 
+0044375d: int3 
+0044375e: int3 
+0044375f: int3 
+00443760: int3 
+00443761: int3 
+00443762: int3 
+00443763: int3 
+00443764: int3 
+00443765: int3 
+00443766: int3 
+00443767: int3 
+00443768: int3 
+00443769: int3 
+0044376a: int3 
+0044376b: int3 
+0044376c: int3 
+0044376d: int3 
+0044376e: int3 
+0044376f: int3 
+00443770: int3 
+00443771: int3 
+00443772: int3 
+00443773: int3 
+00443774: int3 
+00443775: int3 
+00443776: int3 
+00443777: int3 
+00443778: int3 
+00443779: int3 
+0044377a: int3 
+0044377b: int3 
+0044377c: int3 
+0044377d: int3 
+0044377e: int3 
+0044377f: int3 
+Range 00448d70..00449b00
+00448d70: mov eax, dword ptr [esp + 8]
+00448d74: sub esp, 0x40
+00448d77: cmp eax, 0x111
+00448d7c: push ebx
+00448d7d: push ebp
+00448d7e: push esi
+00448d7f: push edi
+00448d80: ja 0x4495b0
+00448d86: je 0x448f56
+00448d8c: sub eax, 0xf
+00448d8f: je 0x448ede
+00448d95: dec eax
+00448d96: je 0x448ea1
+00448d9c: sub eax, 0x100
+00448da1: jne 0x449765
+00448da7: mov eax, dword ptr [0x500878]
+00448dac: push eax
+00448dad: call 0x4019fb
+00448db2: mov ecx, dword ptr [0x50087c]
+00448db8: fstp dword ptr [0x515b74]
+00448dbe: push ecx
+00448dbf: call 0x4019fb
+00448dc4: mov edx, dword ptr [0x50087c]
+00448dca: mov eax, dword ptr [0x500878]
+00448dcf: fstp dword ptr [0x515b78]
+00448dd5: push edx
+00448dd6: push eax
+00448dd7: call 0x4015e1
+00448ddc: fstp dword ptr [0x5898a8]
+00448de2: mov ecx, dword ptr [0x50087c]
+00448de8: mov edx, dword ptr [0x5898a8]
+00448dee: push ecx
+00448def: push edx
+00448df0: call 0x4011ae
+00448df5: mov eax, dword ptr [0x500878]
+00448dfa: mov esi, dword ptr [esp + 0x6c]
+00448dfe: fstp dword ptr [0x5898ac]
+00448e04: push 0x4ff73c
+00448e09: push eax
+00448e0a: push 0x490
+00448e0f: push esi
+00448e10: call 0x4017e9
+00448e15: mov ecx, dword ptr [0x515b74]
+00448e1b: push 0x4ff73c
+00448e20: push ecx
+00448e21: push 0x492
+00448e26: push esi
+00448e27: call 0x4017e9
+00448e2c: mov edx, dword ptr [0x50087c]
+00448e32: push 0x4ff73c
+00448e37: push edx
+00448e38: push 0x46f
+00448e3d: push esi
+00448e3e: call 0x4017e9
+00448e43: mov eax, dword ptr [0x515b78]
+00448e48: add esp, 0x48
+00448e4b: push 0x4ff73c
+00448e50: push eax
+00448e51: push 0x476
+00448e56: push esi
+00448e57: call 0x4017e9
+00448e5c: mov ecx, dword ptr [0x5898a8]
+00448e62: push 0x4ff69c
+00448e67: push ecx
+00448e68: push 0x494
+00448e6d: push esi
+00448e6e: call 0x4017e9
+00448e73: mov edx, dword ptr [0x5898ac]
+00448e79: push 0x4ff69c
+00448e7e: push edx
+00448e7f: push 0x495
+00448e84: push esi
+00448e85: call 0x4017e9
+00448e8a: add esp, 0x30
+00448e8d: mov eax, 1
+00448e92: mov byte ptr [0x515bb4], al
+00448e97: pop edi
+00448e98: pop esi
+00448e99: pop ebp
+00448e9a: pop ebx
+00448e9b: add esp, 0x40
+00448e9e: ret 0x10
+00448ea1: mov eax, dword ptr [0x588198]
+00448ea6: push 0
+00448ea8: push 0x177e
+00448ead: push 0x111
+00448eb2: push eax
+00448eb3: mov byte ptr [0x515bb4], 0
+00448eba: mov byte ptr [0x500884], 1
+00448ec1: call dword ptr [0x59d688]
+00448ec7: mov ecx, dword ptr [esp + 0x54]
+00448ecb: push ecx
+00448ecc: call dword ptr [0x59d664]
+00448ed2: pop edi
+00448ed3: pop esi
+00448ed4: pop ebp
+00448ed5: xor eax, eax
+00448ed7: pop ebx
+00448ed8: add esp, 0x40
+00448edb: ret 0x10
+00448ede: mov ebp, dword ptr [esp + 0x54]
+00448ee2: lea edx, [esp + 0x10]
+00448ee6: push edx
+00448ee7: push ebp
+00448ee8: call dword ptr [0x59d69c]
+00448eee: mov eax, dword ptr [esp + 0x14]
+00448ef2: test eax, eax
+00448ef4: je 0x448f3e
+00448ef6: push 1
+00448ef8: call dword ptr [0x59d498]
+00448efe: mov edi, dword ptr [0x59d46c]
+00448f04: mov esi, eax
+00448f06: mov eax, dword ptr [esp + 0x10]
+00448f0a: push esi
+00448f0b: push eax
+00448f0c: call edi
+00448f0e: mov ebx, eax
+00448f10: mov ecx, dword ptr [esp + 0x24]
+00448f14: mov edx, dword ptr [esp + 0x20]
+00448f18: mov eax, dword ptr [esp + 0x1c]
+00448f1c: push ecx
+00448f1d: mov ecx, dword ptr [esp + 0x1c]
+00448f21: push edx
+00448f22: mov edx, dword ptr [esp + 0x18]
+00448f26: push eax
+00448f27: push ecx
+00448f28: push edx
+00448f29: call dword ptr [0x59d468]
+00448f2f: push ebx
+00448f30: mov eax, dword ptr [esp + 0x14]
+00448f34: push eax
+00448f35: call edi
+00448f37: push esi
+00448f38: call dword ptr [0x59d464]
+00448f3e: lea ecx, [esp + 0x10]
+00448f42: push ecx
+00448f43: push ebp
+00448f44: call dword ptr [0x59d698]
+00448f4a: pop edi
+00448f4b: pop esi
+00448f4c: pop ebp
+00448f4d: xor eax, eax
+00448f4f: pop ebx
+00448f50: add esp, 0x40
+00448f53: ret 0x10
+00448f56: mov ecx, dword ptr [esp + 0x5c]
+00448f5a: mov eax, ecx
+00448f5c: and eax, 0xffff
+00448f61: cmp eax, 0x490
+00448f66: jg 0x4493bf
+00448f6c: je 0x449272
+00448f72: cmp eax, 0x19f
+00448f77: jg 0x448ffe
+00448f7d: je 0x448fdb
+00448f7f: sub eax, 2
+00448f82: je 0x448fa8
+00448f84: sub eax, 0x19c
+00448f89: jne 0x449765
+00448f8f: mov edx, dword ptr [esp + 0x54]
+00448f93: push edx
+00448f94: call 0x401159
+00448f99: add esp, 4
+00448f9c: xor eax, eax
+00448f9e: pop edi
+00448f9f: pop esi
+00448fa0: pop ebp
+00448fa1: pop ebx
+00448fa2: add esp, 0x40
+00448fa5: ret 0x10
+00448fa8: push 0
+00448faa: push 0x177d
+00448faf: mov eax, dword ptr [0x588198]
+00448fb4: mov esi, dword ptr [0x59d688]
+00448fba: push 0x111
+00448fbf: push eax
+00448fc0: call esi
+00448fc2: push 0
+00448fc4: push 0
+00448fc6: mov ecx, dword ptr [esp + 0x5c]
+00448fca: push 0x10
+00448fcc: push ecx
+00448fcd: call esi
+00448fcf: pop edi
+00448fd0: pop esi
+00448fd1: pop ebp
+00448fd2: xor eax, eax
+00448fd4: pop ebx
+00448fd5: add esp, 0x40
+00448fd8: ret 0x10
+00448fdb: mov edx, dword ptr [esp + 0x54]
+00448fdf: push 0x7db
+00448fe4: push 1
+00448fe6: push 0x584e80
+00448feb: push edx
+00448fec: call dword ptr [0x59d694]
+00448ff2: pop edi
+00448ff3: pop esi
+00448ff4: pop ebp
+00448ff5: xor eax, eax
+00448ff7: pop ebx
+00448ff8: add esp, 0x40
+00448ffb: ret 0x10
+00448ffe: sub eax, 0x46f
+00449003: je 0x449142
+00449009: sub eax, 7
+0044900c: jne 0x449765
+00449012: shr ecx, 0x10
+00449015: cmp ecx, 0x400
+0044901b: jne 0x449765
+00449021: mov al, byte ptr [0x515bb4]
+00449026: test al, al
+00449028: je 0x449765
+0044902e: mov esi, dword ptr [esp + 0x54]
+00449032: push 6
+00449034: push 0x43020000
+00449039: push 0x3f800000
+0044903e: push 0x515b78
+00449043: push 0x476
+00449048: push esi
+00449049: mov byte ptr [0x515bb4], 0
+00449050: call 0x4017f3
+00449055: fld dword ptr [0x515b78]
+0044905b: fcomp qword ptr [0x4f2020]
+00449061: add esp, 0x18
+00449064: fnstsw ax
+00449066: test ah, 1
+00449069: je 0x44908d
+0044906b: push 0x4ff69c
+00449070: push 0x3f800000
+00449075: push 0x476
+0044907a: push esi
+0044907b: mov dword ptr [0x515b78], 0x3f800000
+00449085: call 0x4017e9
+0044908a: add esp, 0x10
+0044908d: fld dword ptr [0x515b78]
+00449093: fcomp qword ptr [0x4f2458]
+00449099: fnstsw ax
+0044909b: test ah, 0x41
+0044909e: jne 0x4490c2
+004490a0: push 0x4ff69c
+004490a5: push 0x43020000
+004490aa: push 0x476
+004490af: push esi
+004490b0: mov dword ptr [0x515b78], 0x43020000
+004490ba: call 0x4017e9
+004490bf: add esp, 0x10
+004490c2: mov eax, dword ptr [0x515b78]
+004490c7: push eax
+004490c8: call 0x4011e0
+004490cd: fstp dword ptr [0x50087c]
+004490d3: mov ecx, dword ptr [0x50087c]
+004490d9: push 0x4ff73c
+004490de: push ecx
+004490df: push 0x46f
+004490e4: push esi
+004490e5: call 0x4017e9
+004490ea: mov edx, dword ptr [0x50087c]
+004490f0: mov eax, dword ptr [0x500878]
+004490f5: push edx
+004490f6: push eax
+004490f7: call 0x4015e1
+004490fc: fstp dword ptr [0x5898a8]
+00449102: mov ecx, dword ptr [0x50087c]
+00449108: mov edx, dword ptr [0x5898a8]
+0044910e: push ecx
+0044910f: push edx
+00449110: call 0x4011ae
+00449115: mov eax, dword ptr [0x5898a8]
+0044911a: push 0x4ff69c
+0044911f: fstp dword ptr [0x5898ac]
+00449125: push eax
+00449126: push 0x494
+0044912b: push esi
+0044912c: call 0x4017e9
+00449131: mov ecx, dword ptr [0x5898ac]
+00449137: push 0x4ff69c
+0044913c: push ecx
+0044913d: jmp 0x44939e
+00449142: shr ecx, 0x10
+00449145: cmp ecx, 0x400
+0044914b: jne 0x449765
+00449151: mov al, byte ptr [0x515bb4]
+00449156: test al, al
+00449158: je 0x449765
+0044915e: mov esi, dword ptr [esp + 0x54]
+00449162: push 6
+00449164: push 0x40000000
+00449169: push 0x3f800000
+0044916e: push 0x50087c
+00449173: push 0x46f
+00449178: push esi
+00449179: mov byte ptr [0x515bb4], 0
+00449180: call 0x4017f3
+00449185: fld dword ptr [0x50087c]
+0044918b: fcomp qword ptr [0x4f2020]
+00449191: add esp, 0x18
+00449194: fnstsw ax
+00449196: test ah, 1
+00449199: je 0x4491bd
+0044919b: push 0x4ff73c
+004491a0: push 0x3f800000
+004491a5: push 0x46f
+004491aa: push esi
+004491ab: mov dword ptr [0x50087c], 0x3f800000
+004491b5: call 0x4017e9
+004491ba: add esp, 0x10
+004491bd: fld dword ptr [0x50087c]
+004491c3: fcomp qword ptr [0x4f23c8]
+004491c9: fnstsw ax
+004491cb: test ah, 0x41
+004491ce: jne 0x4491f2
+004491d0: push 0x4ff73c
+004491d5: push 0x40000000
+004491da: push 0x46f
+004491df: push esi
+004491e0: mov dword ptr [0x50087c], 0x40000000
+004491ea: call 0x4017e9
+004491ef: add esp, 0x10
+004491f2: mov edx, dword ptr [0x50087c]
+004491f8: push edx
+004491f9: call 0x4019fb
+004491fe: fstp dword ptr [0x515b78]
+00449204: mov eax, dword ptr [0x515b78]
+00449209: push 0x4ff69c
+0044920e: push eax
+0044920f: push 0x476
+00449214: push esi
+00449215: call 0x4017e9
+0044921a: mov ecx, dword ptr [0x50087c]
+00449220: mov edx, dword ptr [0x500878]
+00449226: push ecx
+00449227: push edx
+00449228: call 0x4015e1
+0044922d: fstp dword ptr [0x5898a8]
+00449233: mov eax, dword ptr [0x50087c]
+00449238: mov ecx, dword ptr [0x5898a8]
+0044923e: push eax
+0044923f: push ecx
+00449240: call 0x4011ae
+00449245: mov edx, dword ptr [0x5898a8]
+0044924b: push 0x4ff69c
+00449250: fstp dword ptr [0x5898ac]
+00449256: push edx
+00449257: push 0x494
+0044925c: push esi
+0044925d: call 0x4017e9
+00449262: mov eax, dword ptr [0x5898ac]
+00449267: push 0x4ff69c
+0044926c: push eax
+0044926d: jmp 0x44939e
+00449272: shr ecx, 0x10
+00449275: cmp ecx, 0x400
+0044927b: jne 0x449765
+00449281: mov al, byte ptr [0x515bb4]
+00449286: test al, al
+00449288: je 0x449765
+0044928e: mov esi, dword ptr [esp + 0x54]
+00449292: push 6
+00449294: push 0x40000000
+00449299: push 0x3f800000
+0044929e: push 0x500878
+004492a3: push 0x490
+004492a8: push esi
+004492a9: mov byte ptr [0x515bb4], 0
+004492b0: call 0x4017f3
+004492b5: fld dword ptr [0x500878]
+004492bb: fcomp qword ptr [0x4f2020]
+004492c1: add esp, 0x18
+004492c4: fnstsw ax
+004492c6: test ah, 1
+004492c9: je 0x4492ed
+004492cb: push 0x4ff73c
+004492d0: push 0x3f800000
+004492d5: push 0x490
+004492da: push esi
+004492db: mov dword ptr [0x500878], 0x3f800000
+004492e5: call 0x4017e9
+004492ea: add esp, 0x10
+004492ed: fld dword ptr [0x500878]
+004492f3: fcomp qword ptr [0x4f23c8]
+004492f9: fnstsw ax
+004492fb: test ah, 0x41
+004492fe: jne 0x449322
+00449300: push 0x4ff73c
+00449305: push 0x40000000
+0044930a: push 0x490
+0044930f: push esi
+00449310: mov dword ptr [0x500878], 0x40000000
+0044931a: call 0x4017e9
+0044931f: add esp, 0x10
+00449322: mov ecx, dword ptr [0x500878]
+00449328: push ecx
+00449329: call 0x4019fb
+0044932e: fstp dword ptr [0x515b74]
+00449334: mov edx, dword ptr [0x515b74]
+0044933a: push 0x4ff69c
+0044933f: push edx
+00449340: push 0x492
+00449345: push esi
+00449346: call 0x4017e9
+0044934b: mov eax, dword ptr [0x50087c]
+00449350: mov ecx, dword ptr [0x500878]
+00449356: push eax
+00449357: push ecx
+00449358: call 0x4015e1
+0044935d: fstp dword ptr [0x5898a8]
+00449363: mov edx, dword ptr [0x50087c]
+00449369: mov eax, dword ptr [0x5898a8]
+0044936e: push edx
+0044936f: push eax
+00449370: call 0x4011ae
+00449375: mov ecx, dword ptr [0x5898a8]
+0044937b: push 0x4ff69c
+00449380: fstp dword ptr [0x5898ac]
+00449386: push ecx
+00449387: push 0x494
+0044938c: push esi
+0044938d: call 0x4017e9
+00449392: mov edx, dword ptr [0x5898ac]
+00449398: push 0x4ff69c
+0044939d: push edx
+0044939e: push 0x495
+004493a3: push esi
+004493a4: call 0x4017e9
+004493a9: add esp, 0x44
+004493ac: mov byte ptr [0x515bb4], 1
+004493b3: xor eax, eax
+004493b5: pop edi
+004493b6: pop esi
+004493b7: pop ebp
+004493b8: pop ebx
+004493b9: add esp, 0x40
+004493bc: ret 0x10
+004493bf: cmp eax, 0x495
+004493c4: jg 0x449599
+004493ca: je 0x449554
+004493d0: sub eax, 0x492
+004493d5: je 0x449424
+004493d7: sub eax, 2
+004493da: jne 0x449765
+004493e0: mov al, byte ptr [0x515bb4]
+004493e5: test al, al
+004493e7: je 0x449765
+004493ed: mov eax, dword ptr [0x5898a8]
+004493f2: mov ecx, dword ptr [esp + 0x54]
+004493f6: push 0x4ff69c
+004493fb: push eax
+004493fc: push 0x494
+00449401: push ecx
+00449402: mov byte ptr [0x515bb4], 0
+00449409: call 0x4017e9
+0044940e: add esp, 0x10
+00449411: mov byte ptr [0x515bb4], 1
+00449418: xor eax, eax
+0044941a: pop edi
+0044941b: pop esi
+0044941c: pop ebp
+0044941d: pop ebx
+0044941e: add esp, 0x40
+00449421: ret 0x10
+00449424: shr ecx, 0x10
+00449427: cmp ecx, 0x400
+0044942d: jne 0x449765
+00449433: mov al, byte ptr [0x515bb4]
+00449438: test al, al
+0044943a: je 0x449765
+00449440: mov esi, dword ptr [esp + 0x54]
+00449444: push 6
+00449446: push 0x43020000
+0044944b: push 0x3f800000
+00449450: push 0x515b74
+00449455: push 0x492
+0044945a: push esi
+0044945b: mov byte ptr [0x515bb4], 0
+00449462: call 0x4017f3
+00449467: fld dword ptr [0x515b74]
+0044946d: fcomp qword ptr [0x4f2020]
+00449473: add esp, 0x18
+00449476: fnstsw ax
+00449478: test ah, 1
+0044947b: je 0x44949f
+0044947d: push 0x4ff69c
+00449482: push 0x3f800000
+00449487: push 0x492
+0044948c: push esi
+0044948d: mov dword ptr [0x515b74], 0x3f800000
+00449497: call 0x4017e9
+0044949c: add esp, 0x10
+0044949f: fld dword ptr [0x515b74]
+004494a5: fcomp qword ptr [0x4f2458]
+004494ab: fnstsw ax
+004494ad: test ah, 0x41
+004494b0: jne 0x4494d4
+004494b2: push 0x4ff69c
+004494b7: push 0x43020000
+004494bc: push 0x492
+004494c1: push esi
+004494c2: mov dword ptr [0x515b74], 0x43020000
+004494cc: call 0x4017e9
+004494d1: add esp, 0x10
+004494d4: mov edx, dword ptr [0x515b74]
+004494da: push edx
+004494db: call 0x4011e0
+004494e0: fstp dword ptr [0x500878]
+004494e6: mov eax, dword ptr [0x500878]
+004494eb: push 0x4ff73c
+004494f0: push eax
+004494f1: push 0x490
+004494f6: push esi
+004494f7: call 0x4017e9
+004494fc: mov ecx, dword ptr [0x50087c]
+00449502: mov edx, dword ptr [0x500878]
+00449508: push ecx
+00449509: push edx
+0044950a: call 0x4015e1
+0044950f: fstp dword ptr [0x5898a8]
+00449515: mov eax, dword ptr [0x50087c]
+0044951a: mov ecx, dword ptr [0x5898a8]
+00449520: push eax
+00449521: push ecx
+00449522: call 0x4011ae
+00449527: mov edx, dword ptr [0x5898a8]
+0044952d: push 0x4ff69c
+00449532: fstp dword ptr [0x5898ac]
+00449538: push edx
+00449539: push 0x494
+0044953e: push esi
+0044953f: call 0x4017e9
+00449544: mov eax, dword ptr [0x5898ac]
+00449549: push 0x4ff69c
+0044954e: push eax
+0044954f: jmp 0x44939e
+00449554: mov al, byte ptr [0x515bb4]
+00449559: test al, al
+0044955b: je 0x449765
+00449561: mov ecx, dword ptr [0x5898ac]
+00449567: mov edx, dword ptr [esp + 0x54]
+0044956b: push 0x4ff69c
+00449570: push ecx
+00449571: push 0x495
+00449576: push edx
+00449577: mov byte ptr [0x515bb4], 0
+0044957e: call 0x4017e9
+00449583: add esp, 0x10
+00449586: mov byte ptr [0x515bb4], 1
+0044958d: xor eax, eax
+0044958f: pop edi
+00449590: pop esi
+00449591: pop ebp
+00449592: pop ebx
+00449593: add esp, 0x40
+00449596: ret 0x10
+00449599: cmp eax, 0x274c
+0044959e: jne 0x449765
+004495a4: push 0
+004495a6: push 0x177e
+004495ab: jmp 0x448faf
+004495b0: sub eax, 0x115
+004495b5: je 0x44967b
+004495bb: sub eax, 0x1e
+004495be: jne 0x449765
+004495c4: mov esi, dword ptr [esp + 0x54]
+004495c8: mov edi, dword ptr [0x59d678]
+004495ce: push 0x494
+004495d3: push esi
+004495d4: call edi
+004495d6: mov ebx, dword ptr [esp + 0x60]
+004495da: cmp ebx, eax
+004495dc: je 0x44964c
+004495de: push 0x495
+004495e3: push esi
+004495e4: call edi
+004495e6: cmp ebx, eax
+004495e8: je 0x44964c
+004495ea: push 0x490
+004495ef: push esi
+004495f0: call edi
+004495f2: cmp ebx, eax
+004495f4: je 0x44961e
+004495f6: push 0x492
+004495fb: push esi
+004495fc: call edi
+004495fe: cmp ebx, eax
+00449600: je 0x44961e
+00449602: push 0x46f
+00449607: push esi
+00449608: call edi
+0044960a: cmp ebx, eax
+0044960c: je 0x44961e
+0044960e: push 0x476
+00449613: push esi
+00449614: call edi
+00449616: cmp ebx, eax
+00449618: jne 0x449765
+0044961e: mov edx, dword ptr [0x5023ac]
+00449624: mov esi, dword ptr [esp + 0x5c]
+00449628: push edx
+00449629: push esi
+0044962a: call dword ptr [0x59d460]
+00449630: mov eax, dword ptr [0x5023a8]
+00449635: push eax
+00449636: push esi
+00449637: call dword ptr [0x59d45c]
+0044963d: mov eax, dword ptr [0x58454c]
+00449642: pop edi
+00449643: pop esi
+00449644: pop ebp
+00449645: pop ebx
+00449646: add esp, 0x40
+00449649: ret 0x10
+0044964c: mov ecx, dword ptr [0x50238c]
+00449652: mov esi, dword ptr [esp + 0x5c]
+00449656: push ecx
+00449657: push esi
+00449658: call dword ptr [0x59d460]
+0044965e: mov edx, dword ptr [0x502388]
+00449664: push edx
+00449665: push esi
+00449666: call dword ptr [0x59d45c]
+0044966c: mov eax, dword ptr [0x585908]
+00449671: pop edi
+00449672: pop esi
+00449673: pop ebp
+00449674: pop ebx
+00449675: add esp, 0x40
+00449678: ret 0x10
+0044967b: mov esi, dword ptr [esp + 0x54]
+0044967f: mov ebx, dword ptr [0x59d678]
+00449685: push 0x491
+0044968a: push esi
+0044968b: call ebx
+0044968d: mov ebp, dword ptr [esp + 0x60]
+00449691: mov edi, dword ptr [esp + 0x5c]
+00449695: cmp ebp, eax
+00449697: jne 0x4496c3
+00449699: push 0x4ff73c
+0044969e: push edi
+0044969f: push 6
+004496a1: push 0x3a83126f
+004496a6: push 0x40000000
+004496ab: push 0x3f800000
+004496b0: push 0x500878
+004496b5: push 0x490
+004496ba: push esi
+004496bb: call 0x401965
+004496c0: add esp, 0x24
+004496c3: push 0x493
+004496c8: push esi
+004496c9: call ebx
+004496cb: cmp ebp, eax
+004496cd: jne 0x4496f9
+004496cf: push 0x4ff69c
+004496d4: push edi
+004496d5: push 6
+004496d7: push 0x3dcccccd
+004496dc: push 0x42c80000
+004496e1: push 0x3f800000
+004496e6: push 0x515b74
+004496eb: push 0x492
+004496f0: push esi
+004496f1: call 0x401965
+004496f6: add esp, 0x24
+004496f9: push 0x470
+004496fe: push esi
+004496ff: call ebx
+00449701: cmp ebp, eax
+00449703: jne 0x44972f
+00449705: push 0x4ff73c
+0044970a: push edi
+0044970b: push 6
+0044970d: push 0x3a83126f
+00449712: push 0x40000000
+00449717: push 0x3f800000
+0044971c: push 0x50087c
+00449721: push 0x46f
+00449726: push esi
+00449727: call 0x401965
+0044972c: add esp, 0x24
+0044972f: push 0x477
+00449734: push esi
+00449735: call ebx
+00449737: cmp ebp, eax
+00449739: jne 0x449765
+0044973b: push 0x4ff69c
+00449740: push edi
+00449741: push 6
+00449743: push 0x3dcccccd
+00449748: push 0x42c80000
+0044974d: push 0x3f800000
+00449752: push 0x515b78
+00449757: push 0x476
+0044975c: push esi
+0044975d: call 0x401965
+00449762: add esp, 0x24
+00449765: pop edi
+00449766: pop esi
+00449767: pop ebp
+00449768: xor eax, eax
+0044976a: pop ebx
+0044976b: add esp, 0x40
+0044976e: ret 0x10
+00449771: nop 
+00449772: nop 
+00449773: nop 
+00449774: nop 
+00449775: nop 
+00449776: nop 
+00449777: nop 
+00449778: nop 
+00449779: nop 
+0044977a: nop 
+0044977b: nop 
+0044977c: nop 
+0044977d: nop 
+0044977e: nop 
+0044977f: nop 
+00449780: int3 
+00449781: int3 
+00449782: int3 
+00449783: int3 
+00449784: int3 
+00449785: int3 
+00449786: int3 
+00449787: int3 
+00449788: int3 
+00449789: int3 
+0044978a: int3 
+0044978b: int3 
+0044978c: int3 
+0044978d: int3 
+0044978e: int3 
+0044978f: int3 
+00449790: int3 
+00449791: int3 
+00449792: int3 
+00449793: int3 
+00449794: int3 
+00449795: int3 
+00449796: int3 
+00449797: int3 
+00449798: int3 
+00449799: int3 
+0044979a: int3 
+0044979b: int3 
+0044979c: int3 
+0044979d: int3 
+0044979e: int3 
+0044979f: int3 
+004497a0: int3 
+004497a1: int3 
+004497a2: int3 
+004497a3: int3 
+004497a4: int3 
+004497a5: int3 
+004497a6: int3 
+004497a7: int3 
+004497a8: int3 
+004497a9: int3 
+004497aa: int3 
+004497ab: int3 
+004497ac: int3 
+004497ad: int3 
+004497ae: int3 
+004497af: int3 
+004497b0: int3 
+004497b1: int3 
+004497b2: int3 
+004497b3: int3 
+004497b4: int3 
+004497b5: int3 
+004497b6: int3 
+004497b7: int3 
+004497b8: int3 
+004497b9: int3 
+004497ba: int3 
+004497bb: int3 
+004497bc: int3 
+004497bd: int3 
+004497be: int3 
+004497bf: int3 
+004497c0: int3 
+004497c1: int3 
+004497c2: int3 
+004497c3: int3 
+004497c4: int3 
+004497c5: int3 
+004497c6: int3 
+004497c7: int3 
+004497c8: int3 
+004497c9: int3 
+004497ca: int3 
+004497cb: int3 
+004497cc: int3 
+004497cd: int3 
+004497ce: int3 
+004497cf: int3 
+004497d0: int3 
+004497d1: int3 
+004497d2: int3 
+004497d3: int3 
+004497d4: int3 
+004497d5: int3 
+004497d6: int3 
+004497d7: int3 
+004497d8: int3 
+004497d9: int3 
+004497da: int3 
+004497db: int3 
+004497dc: int3 
+004497dd: int3 
+004497de: int3 
+004497df: int3 
+004497e0: int3 
+004497e1: int3 
+004497e2: int3 
+004497e3: int3 
+004497e4: int3 
+004497e5: int3 
+004497e6: int3 
+004497e7: int3 
+004497e8: int3 
+004497e9: int3 
+004497ea: int3 
+004497eb: int3 
+004497ec: int3 
+004497ed: int3 
+004497ee: int3 
+004497ef: int3 
+004497f0: int3 
+004497f1: int3 
+004497f2: int3 
+004497f3: int3 
+004497f4: int3 
+004497f5: int3 
+004497f6: int3 
+004497f7: int3 
+004497f8: int3 
+004497f9: int3 
+004497fa: int3 
+004497fb: int3 
+004497fc: int3 
+004497fd: int3 
+004497fe: int3 
+004497ff: int3 
+00449800: int3 
+00449801: int3 
+00449802: int3 
+00449803: int3 
+00449804: int3 
+00449805: int3 
+00449806: int3 
+00449807: int3 
+00449808: int3 
+00449809: int3 
+0044980a: int3 
+0044980b: int3 
+0044980c: int3 
+0044980d: int3 
+0044980e: int3 
+0044980f: int3 
+00449810: int3 
+00449811: int3 
+00449812: int3 
+00449813: int3 
+00449814: int3 
+00449815: int3 
+00449816: int3 
+00449817: int3 
+00449818: int3 
+00449819: int3 
+0044981a: int3 
+0044981b: int3 
+0044981c: int3 
+0044981d: int3 
+0044981e: int3 
+0044981f: int3 
+00449820: int3 
+00449821: int3 
+00449822: int3 
+00449823: int3 
+00449824: int3 
+00449825: int3 
+00449826: int3 
+00449827: int3 
+00449828: int3 
+00449829: int3 
+0044982a: int3 
+0044982b: int3 
+0044982c: int3 
+0044982d: int3 
+0044982e: int3 
+0044982f: int3 
+00449830: int3 
+00449831: int3 
+00449832: int3 
+00449833: int3 
+00449834: int3 
+00449835: int3 
+00449836: int3 
+00449837: int3 
+00449838: int3 
+00449839: int3 
+0044983a: int3 
+0044983b: int3 
+0044983c: int3 
+0044983d: int3 
+0044983e: int3 
+0044983f: int3 
+00449840: int3 
+00449841: int3 
+00449842: int3 
+00449843: int3 
+00449844: int3 
+00449845: int3 
+00449846: int3 
+00449847: int3 
+00449848: int3 
+00449849: int3 
+0044984a: int3 
+0044984b: int3 
+0044984c: int3 
+0044984d: int3 
+0044984e: int3 
+0044984f: int3 
+00449850: int3 
+00449851: int3 
+00449852: int3 
+00449853: int3 
+00449854: int3 
+00449855: int3 
+00449856: int3 
+00449857: int3 
+00449858: int3 
+00449859: int3 
+0044985a: int3 
+0044985b: int3 
+0044985c: int3 
+0044985d: int3 
+0044985e: int3 
+0044985f: int3 
+00449860: int3 
+00449861: int3 
+00449862: int3 
+00449863: int3 
+00449864: int3 
+00449865: int3 
+00449866: int3 
+00449867: int3 
+00449868: int3 
+00449869: int3 
+0044986a: int3 
+0044986b: int3 
+0044986c: int3 
+0044986d: int3 
+0044986e: int3 
+0044986f: int3 
+00449870: int3 
+00449871: int3 
+00449872: int3 
+00449873: int3 
+00449874: int3 
+00449875: int3 
+00449876: int3 
+00449877: int3 
+00449878: int3 
+00449879: int3 
+0044987a: int3 
+0044987b: int3 
+0044987c: int3 
+0044987d: int3 
+0044987e: int3 
+0044987f: int3 
+00449880: int3 
+00449881: int3 
+00449882: int3 
+00449883: int3 
+00449884: int3 
+00449885: int3 
+00449886: int3 
+00449887: int3 
+00449888: int3 
+00449889: int3 
+0044988a: int3 
+0044988b: int3 
+0044988c: int3 
+0044988d: int3 
+0044988e: int3 
+0044988f: int3 
+00449890: int3 
+00449891: int3 
+00449892: int3 
+00449893: int3 
+00449894: int3 
+00449895: int3 
+00449896: int3 
+00449897: int3 
+00449898: int3 
+00449899: int3 
+0044989a: int3 
+0044989b: int3 
+0044989c: int3 
+0044989d: int3 
+0044989e: int3 
+0044989f: int3 
+004498a0: int3 
+004498a1: int3 
+004498a2: int3 
+004498a3: int3 
+004498a4: int3 
+004498a5: int3 
+004498a6: int3 
+004498a7: int3 
+004498a8: int3 
+004498a9: int3 
+004498aa: int3 
+004498ab: int3 
+004498ac: int3 
+004498ad: int3 
+004498ae: int3 
+004498af: int3 
+004498b0: int3 
+004498b1: int3 
+004498b2: int3 
+004498b3: int3 
+004498b4: int3 
+004498b5: int3 
+004498b6: int3 
+004498b7: int3 
+004498b8: int3 
+004498b9: int3 
+004498ba: int3 
+004498bb: int3 
+004498bc: int3 
+004498bd: int3 
+004498be: int3 
+004498bf: int3 
+004498c0: int3 
+004498c1: int3 
+004498c2: int3 
+004498c3: int3 
+004498c4: int3 
+004498c5: int3 
+004498c6: int3 
+004498c7: int3 
+004498c8: int3 
+004498c9: int3 
+004498ca: int3 
+004498cb: int3 
+004498cc: int3 
+004498cd: int3 
+004498ce: int3 
+004498cf: int3 
+004498d0: int3 
+004498d1: int3 
+004498d2: int3 
+004498d3: int3 
+004498d4: int3 
+004498d5: int3 
+004498d6: int3 
+004498d7: int3 
+004498d8: int3 
+004498d9: int3 
+004498da: int3 
+004498db: int3 
+004498dc: int3 
+004498dd: int3 
+004498de: int3 
+004498df: int3 
+004498e0: int3 
+004498e1: int3 
+004498e2: int3 
+004498e3: int3 
+004498e4: int3 
+004498e5: int3 
+004498e6: int3 
+004498e7: int3 
+004498e8: int3 
+004498e9: int3 
+004498ea: int3 
+004498eb: int3 
+004498ec: int3 
+004498ed: int3 
+004498ee: int3 
+004498ef: int3 
+004498f0: int3 
+004498f1: int3 
+004498f2: int3 
+004498f3: int3 
+004498f4: int3 
+004498f5: int3 
+004498f6: int3 
+004498f7: int3 
+004498f8: int3 
+004498f9: int3 
+004498fa: int3 
+004498fb: int3 
+004498fc: int3 
+004498fd: int3 
+004498fe: int3 
+004498ff: int3 
+00449900: int3 
+00449901: int3 
+00449902: int3 
+00449903: int3 
+00449904: int3 
+00449905: int3 
+00449906: int3 
+00449907: int3 
+00449908: int3 
+00449909: int3 
+0044990a: int3 
+0044990b: int3 
+0044990c: int3 
+0044990d: int3 
+0044990e: int3 
+0044990f: int3 
+00449910: int3 
+00449911: int3 
+00449912: int3 
+00449913: int3 
+00449914: int3 
+00449915: int3 
+00449916: int3 
+00449917: int3 
+00449918: int3 
+00449919: int3 
+0044991a: int3 
+0044991b: int3 
+0044991c: int3 
+0044991d: int3 
+0044991e: int3 
+0044991f: int3 
+00449920: int3 
+00449921: int3 
+00449922: int3 
+00449923: int3 
+00449924: int3 
+00449925: int3 
+00449926: int3 
+00449927: int3 
+00449928: int3 
+00449929: int3 
+0044992a: int3 
+0044992b: int3 
+0044992c: int3 
+0044992d: int3 
+0044992e: int3 
+0044992f: int3 
+00449930: int3 
+00449931: int3 
+00449932: int3 
+00449933: int3 
+00449934: int3 
+00449935: int3 
+00449936: int3 
+00449937: int3 
+00449938: int3 
+00449939: int3 
+0044993a: int3 
+0044993b: int3 
+0044993c: int3 
+0044993d: int3 
+0044993e: int3 
+0044993f: int3 
+00449940: int3 
+00449941: int3 
+00449942: int3 
+00449943: int3 
+00449944: int3 
+00449945: int3 
+00449946: int3 
+00449947: int3 
+00449948: int3 
+00449949: int3 
+0044994a: int3 
+0044994b: int3 
+0044994c: int3 
+0044994d: int3 
+0044994e: int3 
+0044994f: int3 
+00449950: int3 
+00449951: int3 
+00449952: int3 
+00449953: int3 
+00449954: int3 
+00449955: int3 
+00449956: int3 
+00449957: int3 
+00449958: int3 
+00449959: int3 
+0044995a: int3 
+0044995b: int3 
+0044995c: int3 
+0044995d: int3 
+0044995e: int3 
+0044995f: int3 
+00449960: int3 
+00449961: int3 
+00449962: int3 
+00449963: int3 
+00449964: int3 
+00449965: int3 
+00449966: int3 
+00449967: int3 
+00449968: int3 
+00449969: int3 
+0044996a: int3 
+0044996b: int3 
+0044996c: int3 
+0044996d: int3 
+0044996e: int3 
+0044996f: int3 
+00449970: int3 
+00449971: int3 
+00449972: int3 
+00449973: int3 
+00449974: int3 
+00449975: int3 
+00449976: int3 
+00449977: int3 
+00449978: int3 
+00449979: int3 
+0044997a: int3 
+0044997b: int3 
+0044997c: int3 
+0044997d: int3 
+0044997e: int3 
+0044997f: int3 
+00449980: int3 
+00449981: int3 
+00449982: int3 
+00449983: int3 
+00449984: int3 
+00449985: int3 
+00449986: int3 
+00449987: int3 
+00449988: int3 
+00449989: int3 
+0044998a: int3 
+0044998b: int3 
+0044998c: int3 
+0044998d: int3 
+0044998e: int3 
+0044998f: int3 
+00449990: int3 
+00449991: int3 
+00449992: int3 
+00449993: int3 
+00449994: int3 
+00449995: int3 
+00449996: int3 
+00449997: int3 
+00449998: int3 
+00449999: int3 
+0044999a: int3 
+0044999b: int3 
+0044999c: int3 
+0044999d: int3 
+0044999e: int3 
+0044999f: int3 
+004499a0: int3 
+004499a1: int3 
+004499a2: int3 
+004499a3: int3 
+004499a4: int3 
+004499a5: int3 
+004499a6: int3 
+004499a7: int3 
+004499a8: int3 
+004499a9: int3 
+004499aa: int3 
+004499ab: int3 
+004499ac: int3 
+004499ad: int3 
+004499ae: int3 
+004499af: int3 
+004499b0: int3 
+004499b1: int3 
+004499b2: int3 
+004499b3: int3 
+004499b4: int3 
+004499b5: int3 
+004499b6: int3 
+004499b7: int3 
+004499b8: int3 
+004499b9: int3 
+004499ba: int3 
+004499bb: int3 
+004499bc: int3 
+004499bd: int3 
+004499be: int3 
+004499bf: int3 
+004499c0: int3 
+004499c1: int3 
+004499c2: int3 
+004499c3: int3 
+004499c4: int3 
+004499c5: int3 
+004499c6: int3 
+004499c7: int3 
+004499c8: int3 
+004499c9: int3 
+004499ca: int3 
+004499cb: int3 
+004499cc: int3 
+004499cd: int3 
+004499ce: int3 
+004499cf: int3 
+004499d0: int3 
+004499d1: int3 
+004499d2: int3 
+004499d3: int3 
+004499d4: int3 
+004499d5: int3 
+004499d6: int3 
+004499d7: int3 
+004499d8: int3 
+004499d9: int3 
+004499da: int3 
+004499db: int3 
+004499dc: int3 
+004499dd: int3 
+004499de: int3 
+004499df: int3 
+004499e0: int3 
+004499e1: int3 
+004499e2: int3 
+004499e3: int3 
+004499e4: int3 
+004499e5: int3 
+004499e6: int3 
+004499e7: int3 
+004499e8: int3 
+004499e9: int3 
+004499ea: int3 
+004499eb: int3 
+004499ec: int3 
+004499ed: int3 
+004499ee: int3 
+004499ef: int3 
+004499f0: int3 
+004499f1: int3 
+004499f2: int3 
+004499f3: int3 
+004499f4: int3 
+004499f5: int3 
+004499f6: int3 
+004499f7: int3 
+004499f8: int3 
+004499f9: int3 
+004499fa: int3 
+004499fb: int3 
+004499fc: int3 
+004499fd: int3 
+004499fe: int3 
+004499ff: int3 
+00449a00: int3 
+00449a01: int3 
+00449a02: int3 
+00449a03: int3 
+00449a04: int3 
+00449a05: int3 
+00449a06: int3 
+00449a07: int3 
+00449a08: int3 
+00449a09: int3 
+00449a0a: int3 
+00449a0b: int3 
+00449a0c: int3 
+00449a0d: int3 
+00449a0e: int3 
+00449a0f: int3 
+00449a10: push esi
+00449a11: push 0x4f4f18
+00449a16: push 0x500d0c
+00449a1b: call 0x4e1ed3
+00449a20: mov esi, eax
+00449a22: add esp, 8
+00449a25: test esi, esi
+00449a27: je 0x449a9e
+00449a29: push esi
+00449a2a: push 1
+00449a2c: push 4
+00449a2e: push 0x500888
+00449a33: call 0x4e1da9
+00449a38: push esi
+00449a39: push 1
+00449a3b: push 4
+00449a3d: push 0x50088c
+00449a42: call 0x4e1da9
+00449a47: push esi
+00449a48: push 1
+00449a4a: push 4
+00449a4c: push 0x500890
+00449a51: call 0x4e1da9
+00449a56: push esi
+00449a57: push 1
+00449a59: push 4
+00449a5b: push 0x500898
+00449a60: call 0x4e1da9
+00449a65: add esp, 0x40
+00449a68: push esi
+00449a69: push 1
+00449a6b: push 4
+00449a6d: push 0x50089c
+00449a72: call 0x4e1da9
+00449a77: push esi
+00449a78: push 1
+00449a7a: push 4
+00449a7c: push 0x5008a0
+00449a81: call 0x4e1da9
+00449a86: push esi
+00449a87: push 1
+00449a89: push 4
+00449a8b: push 0x5008a4
+00449a90: call 0x4e1da9
+00449a95: push esi
+00449a96: call 0x4e1d53
+00449a9b: add esp, 0x34
+00449a9e: pop esi
+00449a9f: ret 
+00449aa0: int3 
+00449aa1: int3 
+00449aa2: int3 
+00449aa3: int3 
+00449aa4: int3 
+00449aa5: int3 
+00449aa6: int3 
+00449aa7: int3 
+00449aa8: int3 
+00449aa9: int3 
+00449aaa: int3 
+00449aab: int3 
+00449aac: int3 
+00449aad: int3 
+00449aae: int3 
+00449aaf: int3 
+00449ab0: int3 
+00449ab1: int3 
+00449ab2: int3 
+00449ab3: int3 
+00449ab4: int3 
+00449ab5: int3 
+00449ab6: int3 
+00449ab7: int3 
+00449ab8: int3 
+00449ab9: int3 
+00449aba: int3 
+00449abb: int3 
+00449abc: int3 
+00449abd: int3 
+00449abe: int3 
+00449abf: int3 
+00449ac0: int3 
+00449ac1: int3 
+00449ac2: int3 
+00449ac3: int3 
+00449ac4: int3 
+00449ac5: int3 
+00449ac6: int3 
+00449ac7: int3 
+00449ac8: int3 
+00449ac9: int3 
+00449aca: int3 
+00449acb: int3 
+00449acc: int3 
+00449acd: int3 
+00449ace: int3 
+00449acf: int3 
+00449ad0: push esi
+00449ad1: push 0x4f4f20
+00449ad6: push 0x500d0c
+00449adb: call 0x4e1ed3
+00449ae0: mov esi, eax
+00449ae2: add esp, 8
+00449ae5: test esi, esi
+00449ae7: je 0x449b5e
+00449ae9: push esi
+00449aea: push 1
+00449aec: push 4
+00449aee: push 0x500888
+00449af3: call 0x4e1ee6
+00449af8: push esi
+00449af9: push 1
+00449afb: push 4

@@ -25,9 +25,11 @@ preserving actual OG/FG, brewer names, session notes and other session-only
 records. Grain weight changes update Water Needed grain pounds, mash volume at
 the saved ratio, absorption and net sparge; boil changes update its time.
 Rename and unchanged acceptance do not rewrite saved water values. The old
-read-only session recipe summary is gone. The picker is still disabled: original
-command `0x9c44` calls `00459500` and reinitializes the parent, so replacement
-reset behavior must be traced separately before implementation.
+read-only session recipe summary is gone. The picker is still disabled. New
+analysis corrected an earlier misidentification: `Pick Recipe` is control 8037
+(`0x1f65`), calling `00459190` for `.rec` selection. Command `0x9c44` calls
+`00459500` for `.brw` selection and parent reinitialization. Exact recipe
+replacement state handling still needs instruction-level analysis.
 
 Final Win32 Release `build.ps1` passed, including all nine CTest suites. Added
 session regression for unchanged acceptance and rename isolation on all four
@@ -48,9 +50,9 @@ accepted it unchanged while the session stayed clean. The preview was closed.
 All 174 `Promash/` files match inventory sizes and hashes. No source original
 or user preference was modified in this milestone.
 
-Next after the v0.15 commit: investigate `00459500` and parent `0x9c44`
-selection/reinitialization, distinguishing fresh session creation from recipe
-replacement within an existing session. Test Cancel/rollback and which
+Next after the v0.15 commit: trace control 8037 and `00459190` through the
+original parent, distinguishing fresh session creation from recipe replacement
+within an existing session. Test Cancel/rollback and which
 session-only fields reset. Preserve opaque bytes and measured readings unless
 the original proves otherwise; never copy another brewer's `.brw` as defaults.
 Then implement replacement as its own milestone with build, nine suites,
@@ -187,7 +189,7 @@ regression and the preceding v0.13 native session no-op check passed.
    Run the nine CTest suites and inspect failures before new implementation.
    Use ignored Saved Recipes/ for UI copies; do not write into Promash/.
 3. Next coherent milestone: trace session recipe replacement through original
-   `0043eea0` command `0x9c44`, `00459500`, and parent `WM_INITDIALOG` before
+   `0043eea0` control 8037 (`0x1f65`) and `.rec` picker `00459190` before
    enabling Pick Recipe. Start from analysis/SESSION_RECIPE_EDITING.md,
    NEW_SESSIONS.md, SESSION_FORMAT.md, RECIPE_FORMAT.md and MASH_FORMAT.md.
    Determine exactly which session-specific records are retained or reset,

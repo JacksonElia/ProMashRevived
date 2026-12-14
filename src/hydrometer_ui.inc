@@ -2,6 +2,7 @@ struct HydrometerDialog {
     float reading, calibrationF, sampleF, result=0;
     int temperatureControl=1130;
     bool updating=false;
+    bool standalone=false;
 };
 void updateHydrometer(HWND w,HydrometerDialog& d) {
     auto reading=editedQuantity(field(w,1128),d.reading,1,3,.85,2);
@@ -35,11 +36,13 @@ INT_PTR CALLBACK HydrometerProc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         }
         if(msg!=WM_COMMAND)return FALSE;
         const int id=LOWORD(wp);
-        if(id==10060){updateHydrometer(w,*d);
+        if(id==10060){if(d->standalone){EndDialog(w,IDOK);return TRUE;}updateHydrometer(w,*d);
             if(d->result<1||d->result>2)throw std::runtime_error("The corrected SG must be 1.000-2.000 to use it as a session measurement.");
             EndDialog(w,IDOK);return TRUE;
         }
-        if(id==415){MessageBoxA(w,"Enter the observed SG and sample temperature in either F or C. Both temperature displays stay linked. Plato is read-only. Calibration comes from Settings (shown in F there).\n\nOK copies the full-precision corrected SG into the selected fermentation measurement. Cancel leaves it unchanged. Fermentation OK and Save are still needed to keep the session change. Printing remains unfinished.","Hydrometer correction",MB_OK|MB_ICONINFORMATION);return TRUE;}
+        if(id==415){MessageBoxA(w,d->standalone?
+            "Enter the observed SG and sample temperature in either F or C. Both temperature displays stay linked. Plato is read-only. Calibration comes from Settings. Results update as you type; a dash means an incomplete or unsupported input.\n\nThis standalone calculator does not change a recipe, brewing session or settings. Close it when finished. Printing remains unfinished.":
+            "Enter the observed SG and sample temperature in either F or C. Both temperature displays stay linked. Plato is read-only. Calibration comes from Settings (shown in F there).\n\nOK copies the full-precision corrected SG into the selected measurement. Cancel leaves it unchanged. Accept the parent dialog and Save to keep the session change. Printing remains unfinished.","Hydrometer correction",MB_OK|MB_ICONINFORMATION);return TRUE;}
         if(HIWORD(wp)==EN_CHANGE&&!d->updating&&(id==1128||id==1130||id==1133)){
             if(id!=1128)d->temperatureControl=id;
             try{updateHydrometer(w,*d);}catch(const std::exception&){

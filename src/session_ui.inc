@@ -1,4 +1,4 @@
-// Session fields are staged independently of the read-only recipe projection.
+// Each linked editor stages its changes independently of the session document.
 #include "fermentation_ui.inc"
 #include "bottling_ui.inc"
 #include "water_usage_ui.inc"
@@ -55,7 +55,7 @@ void fillSession(HWND w,SessionDocument& d){
     readonly(w,{9214,8048,8028,8045,8007,8016,8017,8052,1166,1167,8018,8053,8055,8056,8046});styleFields(w,r);
     for(int id:{9050,9051,9052}){CheckDlgButton(w,id,BST_UNCHECKED);EnableWindow(GetDlgItem(w,id),FALSE);}
     CheckDlgButton(w,r.header[125]==2?9051:r.header[125]==1?9052:9050,BST_CHECKED);
-    disable(w,{8037,9213,9211,9210,414});dateButton(w,1457);
+    disable(w,{9213,9211,9210,414});dateButton(w,1457);
     EnableWindow(GetDlgItem(w,9215),r.header[125]!=2);
     set(w,9200,"Edit Ingredients");set(w,9206,"Mash Graph");
     // The original Mash Program button is an automatic check box; use a regular button.
@@ -81,6 +81,22 @@ INT_PTR CALLBACK SessionProc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
         if(msg!=WM_COMMAND)return FALSE;
         switch(LOWORD(wp)){
         case 8004:saveSession(w,*d);return TRUE;
+        case 8037:{
+            fs::path path;if(!chooseFile(w,false,path))return TRUE;
+            auto next=d->session;next.replaceRecipe(Recipe::parse(read(path)),waterParameters);
+            // Prepare and validate the complete replacement before offering it.
+            // Pending names and the document's destination survive either choice.
+            next.names(field(w,9204),field(w,9203));
+            const auto message="Replace the session recipe with \""+next.recipe().name()+"\"?\n\n"
+                "This replaces ingredients, recipe notes, style, yeast, water profile and mash schedule. "
+                "Mash-water amounts and estimated results follow the new recipe.\n\n"
+                "As in ProMash, Actual OG changes from "+fmt(get<float>(d->session.tail,Session::ActualOG),4)+
+                " to the new recipe estimate "+fmt(get<float>(next.tail,Session::ActualOG),4)+
+                ". Enter your measured OG again if needed.\n\n"
+                "FG, brewer names, dates, brew-day notes, fermentation, packaging, measured efficiency and equipment losses are kept.\n\n"
+                "Save the session to keep this replacement.";
+            if(MessageBoxA(w,message.c_str(),"Replace session recipe?",MB_OKCANCEL|MB_ICONQUESTION|MB_DEFBUTTON2)!=IDOK)return TRUE;
+            if(next.serialize()!=d->session.serialize()){d->session=std::move(next);d->dirty=true;fillSession(w,*d);}return TRUE;}
         case 9215:{commitSessionNames(w,*d);EfficiencyDialog draft{d->session,waterParameters.coolingShrinkage,d->session.efficiencyMeasurement().gravity,false,suppliedWortEqualsBatch,waterParameters};
             auto result=DialogBoxParamA(instance,"BATCHEFFDIALOG",w,EfficiencyProc,reinterpret_cast<LPARAM>(&draft));
             if(result==-1)throw std::runtime_error("Could not open session efficiency.");

@@ -36,6 +36,7 @@ struct Session {
     static constexpr size_t BottlingOffset=9628;
     static constexpr size_t Notes=9757, NoteSize=4096, Detail=31933;
     static constexpr size_t WaterUsage=30283;
+    static constexpr size_t SimpleInfusionsEnabled=30238,SimpleInfusionTemperatures=30243,SimpleInfusionAmounts=30263;
     static constexpr size_t EfficiencyLocation=52172,EfficiencyVolume=52237,EfficiencyGravity=52241;
     Bytes prefix,tail;
     static Session parse(const Bytes&);
@@ -47,6 +48,9 @@ struct Session {
     Recipe recipe() const;
     // Accept an edited recipe draft without replacing session-only records.
     void applyRecipe(const Recipe&,const WaterParameters&);
+    // Explicit recipe selection follows the original reset of Actual OG to the
+    // new estimate. The UI previews that change before accepting this transaction.
+    void replaceRecipe(const Recipe&,const WaterParameters&);
     std::string brewer() const { return text(tail,Brewer,255); }
     std::string assistant() const { return text(tail,Assistant,255); }
     void names(const std::string& brewer,const std::string& assistant);

@@ -70,12 +70,9 @@ Session Session::parse(const Bytes& bytes) {
     Session s{Bytes(bytes.begin(),bytes.begin()+prefix),Bytes(bytes.begin()+prefix,bytes.end())};
     s.validate();return s;
 }
-Session Session::create(const Recipe& source,const SessionDate& date,const Bytes& waterDefaults,float grainAbsorption) {
-    source.validate();date.validate();
-    if(waterDefaults.size()!=60||!std::isfinite(grainAbsorption)||grainAbsorption<=0||grainAbsorption>100)
-        throw std::runtime_error("Invalid new-session water defaults.");
-    for(size_t i=0;i<60;i+=4)if(!std::isfinite(get<float>(waterDefaults,i))||get<float>(waterDefaults,i)<0||get<float>(waterDefaults,i)>100000)
-        throw std::runtime_error("Invalid new-session water defaults.");
+namespace {
+Recipe prepareSessionRecipe(const Recipe& source) {
+    source.validate();
     auto recipe=source;
     // 00440027 and 004aef60: recipe selection sets grain F to 80 and recalculates
     // gravity, narrowing each contribution and each running sum. Hops/IBU stay saved.
@@ -92,6 +89,69 @@ Session Session::create(const Recipe& source,const SessionDate& date,const Bytes
     // Preserve inactive detailed data under the existing revived preservation policy.
     if(mash.complex())mash.recalculate(mashedGrainWeight(recipe));
     mash.apply(recipe);
+    return recipe;
+}
+void transferRecipe(Session& session,const Recipe& recipe) {
+    const auto bytes=recipe.serialize();
+    session.prefix.assign(bytes.begin(),bytes.end()-Recipe::TailSize);
+    std::copy(recipe.tail.begin(),recipe.tail.begin()+757,session.tail.begin());
+    std::copy(recipe.tail.begin()+757,recipe.tail.begin()+9068,session.tail.begin()+789);
+    std::copy(recipe.tail.begin()+9068,recipe.tail.end(),session.tail.begin()+Session::Detail);
+}
+float checkedMashWater(double value) {
+    if(!std::isfinite(value)||value<0||value>100000)
+        throw std::runtime_error("The selected recipe produces invalid mash water or absorption.");
+    return static_cast<float>(value);
+}
+// 0049e730: single infusion computes only mash-out. Multiple infusion finds
+// the previous enabled rest and accumulates earlier additions with float stores.
+// Session temperatures/results remain outside the recipe's shared ranges.
+void refreshSimpleInfusions(Session& session,const Recipe& recipe,const Mash& mash) {
+    const bool single=mash.summary[0]==2;
+    auto temperature=[&](int rest){return get<int32_t>(mash.summary,9+rest*8);};
+    auto enabled=[&](int rest){return temperature(rest)!=0&&get<int32_t>(mash.summary,13+rest*8)!=0;};
+    for(int rest=single?4:1;rest<=4;++rest){
+        const auto offset=Session::SimpleInfusionAmounts+(rest-1)*4;
+        const int waterF=get<int32_t>(session.tail,Session::SimpleInfusionTemperatures+(rest-1)*4);
+        int previous=rest-1;
+        if(!single)while(previous>=0&&!enabled(previous))--previous;
+        float result=0;
+        if(enabled(rest)&&previous>=0&&enabled(previous)&&waterF!=0){
+            float water=mash.quarts();
+            if(!single)for(int prior=rest-1;prior>=1;--prior)if(enabled(prior))
+                water+=get<float>(session.tail,Session::SimpleInfusionAmounts+(prior-1)*4);
+            const double target=temperature(rest),delta=target-temperature(previous),denominator=double(waterF)-target;
+            if(denominator==0||(delta>0&&denominator<0))
+                throw std::runtime_error("Saved simple-infusion water must be hotter than the selected recipe's target rest. Edit the mash schedule or use a new session.");
+            result=checkedMashWater(std::max(0.0,delta*(double(recipe.grainWeight())*.2+water)/denominator));
+        }
+        put<float>(session.tail,offset,result);
+    }
+}
+float selectedMashGallons(const Session& session,const Mash& mash) {
+    if(mash.complex()){
+        double quarts=0;
+        for(size_t i=0;i<mash.count();++i){const auto step=mash.step(i);if(!step[Mash::Heat])quarts+=get<float>(step,Mash::Amount);}
+        return checkedMashWater(quarts*.25);
+    }
+    float gallons=checkedMashWater(double(mash.quarts())*.25);
+    if(session.tail[Session::SimpleInfusionsEnabled]==1){
+        for(int rest=mash.summary[0]==2?4:1;rest<=4;++rest)
+            if(get<int32_t>(mash.summary,9+rest*8)!=0&&get<int32_t>(mash.summary,13+rest*8)!=0)
+                gallons=checkedMashWater(double(gallons)+double(get<float>(session.tail,Session::SimpleInfusionAmounts+(rest-1)*4))*.25);
+    }
+    return gallons;
+}
+}
+Session Session::create(const Recipe& source,const SessionDate& date,const Bytes& waterDefaults,float grainAbsorption) {
+    source.validate();date.validate();
+    if(waterDefaults.size()!=60||!std::isfinite(grainAbsorption)||grainAbsorption<=0||grainAbsorption>100)
+        throw std::runtime_error("Invalid new-session water defaults.");
+    for(size_t i=0;i<60;i+=4)if(!std::isfinite(get<float>(waterDefaults,i))||get<float>(waterDefaults,i)<0||get<float>(waterDefaults,i)>100000)
+        throw std::runtime_error("Invalid new-session water defaults.");
+    const auto recipe=prepareSessionRecipe(source);
+    const auto mash=Mash::fromRecipe(recipe);
+    const float points=get<float>(recipe.header,105);
     auto bytes=recipe.serialize();
     Session next{Bytes(bytes.begin(),bytes.end()-Recipe::TailSize),Bytes(TailSize)};
     // Shared regions of the recipe reader and session writer, including opaque bytes.
@@ -152,10 +212,7 @@ void Session::applyRecipe(const Recipe& edited,const WaterParameters& parameters
     const auto original=recipe();
     if(bytes==original.serialize())return;
     Session staged=*this;
-    staged.prefix.assign(bytes.begin(),bytes.end()-Recipe::TailSize);
-    std::copy(edited.tail.begin(),edited.tail.begin()+757,staged.tail.begin());
-    std::copy(edited.tail.begin()+757,edited.tail.begin()+9068,staged.tail.begin()+789);
-    std::copy(edited.tail.begin()+9068,edited.tail.end(),staged.tail.begin()+Detail);
+    transferRecipe(staged,edited);
     // 0043eea0 command 5000 calls 00439400 after the recipe dialog closes.
     // That path recomputes mashed pounds and retains the prior mash ratio.
     const float pounds=mashedGrainWeight(edited);
@@ -179,6 +236,31 @@ void Session::applyRecipe(const Recipe& edited,const WaterParameters& parameters
         }
     }
     if(edited.boil()!=original.boil())put<float>(staged.tail,WaterUsage+36,static_cast<float>(edited.boil()));
+    staged.validate();*this=std::move(staged);
+}
+void Session::replaceRecipe(const Recipe& selected,const WaterParameters& parameters) {
+    validate();parameters.validate();
+    const auto prepared=prepareSessionRecipe(selected);
+    const auto mash=Mash::fromRecipe(prepared);
+    Session staged=*this;
+    transferRecipe(staged,prepared);
+    // 00440070 resets OG on selection, even within a measured brewing session.
+    put<float>(staged.tail,ActualOG,static_cast<float>(double(get<float>(prepared.header,105))*.001+1));
+    // Preserve inactive simple caches for detailed mode, as we preserve inactive
+    // detailed caches for simple mode. The original visits both calculation paths.
+    if(!mash.complex())refreshSimpleInfusions(staged,prepared,mash);
+    const float pounds=mashedGrainWeight(prepared),gallons=selectedMashGallons(staged,mash);
+    put<float>(staged.tail,WaterUsage+12,pounds);
+    put<float>(staged.tail,WaterUsage+16,gallons);
+    if(pounds!=0)put<float>(staged.tail,WaterUsage+20,checkedMashWater(double(gallons)*4/pounds));
+    put<float>(staged.tail,WaterUsage+36,static_cast<float>(prepared.boil()));
+    // 00466cb0 leaves these two saved values alone for extract recipes.
+    if(prepared.header[125]!=2){
+        const float net=get<float>(staged.tail,WaterUsage)-get<float>(staged.tail,WaterUsage+4);
+        if(!std::isfinite(net))throw std::runtime_error("The saved sparge-water inputs are invalid.");
+        put<float>(staged.tail,WaterUsage+8,net);
+        put<float>(staged.tail,WaterUsage+24,checkedMashWater(double(parameters.grainAbsorption)*pounds));
+    }
     staged.validate();*this=std::move(staged);
 }
 Bytes Session::serialize() const {
